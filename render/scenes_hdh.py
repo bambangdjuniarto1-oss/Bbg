@@ -222,7 +222,7 @@ def h05(n, A):
     pop_in(lg, fr(sid, 15.4), 1.0, 8)
     pp = D.pipe("pp", (-1.05, -.2, 3.1), (1.3, -.2, 3.1), .22)
     pop_in(pp, fr(sid, 15.3), 1.0, 6)
-    sg = sign("sg", "DANA HADIAH", (2.3, -1.4, .15), .28, "hd_navy", em=.9)
+    sg = sign("sg", "DANA HADIAH", (2.25, -1.4, .15), .3, "hd_gold", "hd_ink", em=1.0, txt_em=.3)
     pop_in(sg, fr(sid, 15.5), 1.0, 7)
     for k in range(3):
         c = P.coin(f"cn{k}", (-.8, -.2, 3.1), .38)
@@ -414,7 +414,7 @@ def h12(n, A):
         key(q, "scale", f + 3, (.86, .86, .86))
     no = sign("no", "TIDAK PASTI", (1.85, -1.4, 5.6), .33, "hd_red", em=1.2)
     pop_in(no, fr(sid, 39.2), 1.0, 7)
-    sd = sign("sd", "SUMBER DANA", (2.1, -1.4, .15), .26, "hd_navy", em=.9)
+    sd = sign("sd", "SUMBER DANA", (2.1, -1.4, .15), .3, "hd_gold", "hd_ink", em=1.0, txt_em=.3)
     pop_in(sd, fr(sid, 38.95), 1.0, 7)
     camera(sid, [(36.70, (0, 0, 3.9), -82, 6, 14.6), (38.6, (0, 0, 3.9), -90, 5, 14.0), (40.43, (.3, 0, 3.9), -97, 6, 13.6)],
            lens=24)
