@@ -36,10 +36,10 @@ PARADE_Y = 1.0                 # lajur bus pawai di Jl. Asia Afrika (BLV pertama
 # palet tegas: biru Persib, emas, putih, merah jelas, hijau jelas (tanpa ungu/pink)
 lp.PAL.update({
     "vp_floor": "#050A17", "vp_dome": "#071230", "hd_grid": "#2F64FF", "bd_dark": "#0C1630", "bd_dark2": "#132249",
-    "n_gold": "#FFC21A", "n_cyan": "#3FC6FF", "n_red": "#FF3B3B", "n_green": "#2EE06F", "n_white": "#F4F7FF",
+    "n_gold": "#FFC21B", "n_cyan": "#3FC6FF", "n_red": "#FF3B3C", "n_green": "#2EE06F", "n_white": "#F4F7FF",
     "n_blue": "#2F6BFF",
-    "hd_blue": "#1F56E8", "hd_gold": "#F5B400", "hd_red": "#E3262E", "hd_green": "#18B85A", "hd_white": "#FEFEFD",
-    "hd_navy": "#0E1E4A", "hd_ink": "#0B1330", "hd_line": "#FDFEFE",
+    "hd_blue": "#1F56E8", "hd_gold": "#F5B402", "hd_red": "#E3262F", "hd_green": "#18B85A", "hd_white": "#FEFEFD",
+    "hd_navy": "#0E1E4B", "hd_ink": "#0B1330", "hd_line": "#FDFEFE",
     "bri_glass": "#0F3F86", "bri_blue": "#00529C", "bri_white": "#F4F7FB", "ilg_glass": "#1C2A44", "ilg_red": "#E3262E",
     "idx_glass": "#24324A", "idx_white": "#EEF1F5", "bus_blue": "#1F4FD1", "bus_dark": "#14254F", "bus_win": "#9CC8F0",
     "rail": "#F2F4F7", "conf_g": "#FFD23F", "conf_w": "#FCFDFE", "conf_b": "#3E7BFF", "safe_body": "#5B6E8F",

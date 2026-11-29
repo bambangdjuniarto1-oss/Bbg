@@ -387,9 +387,9 @@ def h11(n, A):
     bl["set"](f_drop + 6, 0.0)
     bl["set"](f_drop + 12, -.3)
     bl["set"](f_drop + 16, -.26)
-    bp = sign("bp", "BUKAN PERSIB", (1.7, -1.4, 6.5), .27, "hd_red", em=1.2)
+    bp = sign("bp", "BUKAN PERSIB", (1.7, -1.4, 6.5), .27, "hd_red", em=1.2, pad=.22)
     pop_in(bp, fr(sid, 33.5), 1.0, 7)
-    tg = sign("tg", "YANG TANDA TANGAN", (-1.0, -1.6, 7.25), .27, "hd_gold", "hd_ink", em=1.0, txt_em=.3)
+    tg = sign("tg", "YANG TANDA TANGAN", (-1.0, -1.6, 7.25), .27, "hd_gold", "hd_ink", em=1.0, txt_em=.3, pad=.22)
     pop_in(tg, fr(sid, 35.3), 1.0, 7)
     camera(sid, [(33.28, (0, 0, 4.6), -82, 5, 15.5), (35.0, (0, 0, 4.6), -90, 5, 14.8), (36.70, (0, 0, 4.4), -96, 6, 14.6)],
            lens=24)
@@ -508,7 +508,7 @@ def h16(n, A):
     pop_in(ms, fr(sid, 53.95), 1.0, 8)
     pk = sign("pk", "P", (-1.9, .4, 4.1), .7, "hd_blue", em=1.2)
     pop_in(pk, fr(sid, 54.4), 1.0, 7)
-    bg = sign("bg", "BUNGA 6%", (1.2, -1.4, 5.05), .4, "hd_gold", "hd_ink", em=1.7, txt_em=.3)
+    bg = sign("bg", "BUNGA 6%", (1.2, -1.4, 5.05), .4, "hd_gold", "hd_ink", em=1.0, txt_em=.3)
     pop_in(bg, fr(sid, 55.9), 1.0, 7)
     col = W.MB("coins")
     for k in range(16):

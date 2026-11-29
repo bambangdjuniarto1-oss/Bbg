@@ -61,8 +61,14 @@ SPEC = {
     "bbt_id": dict(logo="bbt/tex/lg_persib.png", card_imgs=["bbt/full/B08/frames/0160.png", "bbt/full/B14/frames/0120.png"],
                    tile_glob=["bbt/full/B0[1-9]/frames/00[4-9]0.png", "bbt/full/B1[0-9]/frames/00[4-9]0.png"],
                    title="Sponsor Terbesar Persib: Kamu.", foot="Bedah Bisnis", accent="#2D6BFF", bg="#06122E"),
+    "hdh": dict(logo="hdh/tex/lg_persib.png", card_imgs=["hdh/full/H01/frames/0078.png", "hdh/full/H04/frames/0079.png"],
+                tile_glob=["hdh/full/H0[1-9]/frames/00[4-9]0.png", "hdh/full/H1[0-6]/frames/00[4-9]0.png"],
+                title="Rp10.5 Billion Prize, Still Unpaid.", accent="#F5B400", bg="#06122E"),
+    "hdh_id": dict(logo="hdh/tex/lg_persib.png", card_imgs=["hdh/full/H01/frames/0078.png", "hdh/full/H04/frames/0079.png"],
+                   tile_glob=["hdh/full/H0[1-9]/frames/00[4-9]0.png", "hdh/full/H1[0-6]/frames/00[4-9]0.png"],
+                   title="Hadiah Rp10,5 Miliar Belum Dibayar.", foot="Bedah Bisnis", accent="#F5B400", bg="#06122E"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id"]      # nomor lama tetap; Part 2 = 15, FOOM = 16
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id"]
 
 
 def hexrgb(h):
