@@ -55,6 +55,9 @@ lp.PAL.update({
     "q_wall2": "#E7D8BE", "q_wall3": "#DCE3EA", "q_wall4": "#F3DCC8", "q_wall5": "#E4E9DA", "q_wall6": "#EADFE6",
     "q_win": "#5C7EA6", "q_sky": "#0B1838", "q_cloth1": "#E04A6A", "q_cloth2": "#3E8EDB", "q_cloth3": "#F2B233",
     "q_cloth4": "#2FB57A", "q_lamp": "#FFE7A6", "q_scan": "#33E07A", "q_led": "#0D1428",
+    "kk_maroon": "#8A1824", "kk_white": "#F6F6F3", "kk_glass": "#1B2630", "kk_grey": "#8D8F92", "kk_grey2": "#B9BBBE",
+    "kk_tent": "#E9EAE6", "kk_apron": "#C9C6BE", "kk_line": "#F2C300", "kk_helm1": "#17181B", "kk_helm2": "#ECECEA",
+    "kk_helm3": "#B23A2E",
 })
 WALLS = ("q_wall1", "q_wall2", "q_wall3", "q_wall4", "q_wall5", "q_wall6")
 
@@ -83,7 +86,7 @@ KINDS = {
     "geprek": ("AYAM GEPREK", "q_red2", "q_white"),
     "elektronik": ("ELEKTRONIK", "q_navy", "q_white"),
 }
-ROW_N_KINDS = ["bengkel", "minimarket", "warung", "kopi", "apotek", "laundry", "barber",           # barat -> timur
+ROW_N_KINDS = ["bengkel", "minimarket", "warung", "kopikenangan", "apotek", "laundry", "barber",           # barat -> timur
                "kelontong", "bakso", "pulsa", "roti", "buah", "sate", "fotokopi"]
 ROW_S_KINDS = ["baju", "martabak", "sayur", "padang", "esteh", "salon", "geprek",
                "elektronik", "kopi", "bengkel", "minimarket", "warung", "bakso", "kelontong"]
@@ -393,12 +396,14 @@ def umkm_street(n_frames, seed=21, people=True):
     shops = []
     xs = sorted(XS_W + XS_E)
     for k, kind in enumerate(ROW_N_KINDS):
-        shops.append(shop(f"qn{k}", kind, xs[k], -1, rnd))
+        shops.append(kk_outlet(f"qn{k}", xs[k], rnd) if kind == "kopikenangan" else shop(f"qn{k}", kind, xs[k], -1, rnd))
     for k, kind in enumerate(ROW_S_KINDS):
         shops.append(shop(f"qs{k}", kind, xs[k], +1, rnd))
     looks = ["mahasiswa", "hijab", "cewek", "cowok", "hijab2", "bapak", "staf", "pekerja"]
     if people:
         for k, s in enumerate(shops):
+            if s.get("kk"):
+                continue
             sgn = -1 if s["facing"] < 0 else 1
             # pembeli di depan kasir, menghadap toko, memegang HP
             px = s["stand"][0] + rnd.uniform(-.3, .3)
@@ -415,11 +420,117 @@ def umkm_street(n_frames, seed=21, people=True):
         if AVE[0][0] - 3 < x < AVE[0][1] + 3 or rnd.random() < .35:
             continue
         for yy, rz in ((UMKM[1] + .9, math.pi / 2), (UMKM[0] - .9, -math.pi / 2)):
+            if yy > UMKM[1] and abs(x + 49) < 7:
+                continue
             if rnd.random() < .55:
                 R.motor(f"q_pm{k}", (x + rnd.uniform(-.6, .6), yy, G0 + .1), rz + rnd.uniform(-.2, .2),
                         rnd.choice(R.BIKE_COLS), .9)
                 k += 1
     return shops
+
+
+# ------------------------------------------------------------------ outlet Kopi Kenangan (mengikuti foto referensi)
+def kk_outlet(name, cx, rnd):
+    """ruko 3 lantai fasad putih: lantai dasar terbuka + pita papan nama marun bertulisan 'kopi kenangan' + banner
+    Now Open; lantai 2 kaca gelap + pagar kaca; lantai 3 kotak putih menonjol berkaca gelap dengan logo hati besar;
+    atap: pagar putih + kanopi tenda. Papan tiang hati di kanan depan, pelataran parkir garis kuning berisi dua
+    baris motor matic (mayoritas hitam, ada helm). Muka menghadap -y (deret utara)."""
+    w, d = 10.4, 8.0
+    y0 = ROW_N
+    root = bpy.data.objects.new(name + "_root", None)
+    lp._link(root)
+    mb = W.MB(name)
+    # pelataran parkir + garis kuning
+    mb.box(-w / 2 - .3, -6.6, 0, w / 2 + .3, 0, .14, "kk_apron")
+    for k in range(10):
+        x = -w / 2 + .2 + k * 1.1
+        mb.box(x - .05, -6.4, .14, x + .05, -.6, .16, "kk_line")
+    mb.box(-w / 2, -3.55, .14, w / 2, -3.45, .16, "kk_line")
+    # badan gedung
+    h1, h2, h3 = 4.5, 8.1, 11.4
+    mb.box(-w / 2, 0, 0, -w / 2 + .9, d, h3, "kk_grey")                       # pilar abu kiri
+    mb.box(w / 2 - .6, 0, 0, w / 2, d, h2, "kk_white")                         # pilar putih kanan
+    mb.box(-w / 2, d - .3, 0, w / 2, d, h3, "kk_white")
+    mb.box(-w / 2 + .9, .4, .14, w / 2 - .6, d - .3, .16, "q_floor")
+    mb.box(-w / 2 + .9, d - .32, .16, w / 2 - .6, d - .3, h1 - .3, "q_int3")    # interior gelap
+    mb.box(-w / 2 + 1.2, d - 2.2, .16, w / 2 - 1.4, d - 1.5, 1.05, "q_wood")    # meja bar
+    for k in range(4):                                                         # kursi/pengunjung samar
+        mb.cyl(-2.6 + k * 1.6, 3.2, .16, .75, .22, "q_wood2", n=10)
+    # kaca + pintu lantai dasar (kiri), sisanya terbuka
+    mb.box(-w / 2 + .9, .3, .16, -1.2, .36, 3.6, "q_glass")
+    mb.box(-1.25, .25, .16, -1.15, .4, 3.6, "kk_white")
+    # pita papan nama marun + kanopi putih di bawahnya
+    mb.box(-w / 2 + .9, -.55, 3.55, w / 2, .1, h1 + .25, "kk_maroon")
+    mb.box(-w / 2 + .9, -.6, 3.45, w / 2, .1, 3.58, "kk_white")
+    mb.box(-w / 2 + .9, 0, h1 + .25, w / 2, d, h1 + .45, "kk_white")
+    # lantai 2: kaca gelap mundur + pagar kaca + plafon
+    mb.box(-w / 2 + .9, .9, h1 + .45, w / 2 - .6, 1.0, h2 - .25, "kk_glass")
+    mb.box(-w / 2 + .9, .05, h1 + .45, w / 2 - .6, .12, h1 + 1.5, "q_glass")
+    mb.box(-w / 2 + .9, 0, h1 + 1.5, w / 2 - .6, .14, h1 + 1.58, "kk_white")
+    for x in (-2.0, 1.4):
+        mb.box(x - .04, .9, h1 + .45, x + .04, 1.02, h2 - .25, "kk_white")
+    # lantai 3: kotak putih menonjol + kaca gelap + logo hati
+    mb.box(-w / 2 + .9, -.5, h2 - .3, w / 2 - .3, d, h2, "kk_white")          # lis bawah
+    mb.box(-w / 2 + .9, -.5, h3 - .25, w / 2 - .3, d, h3, "kk_white")         # lis atas
+    mb.box(-w / 2 + .9, -.5, h2, -w / 2 + 1.15, d, h3, "kk_white")
+    mb.box(w / 2 - .55, -.5, h2, w / 2 - .3, d, h3, "kk_white")
+    mb.box(-w / 2 + 1.15, -.42, h2, w / 2 - .55, -.36, h3 - .25, "kk_glass")
+    for x in (-1.0, 1.9):
+        mb.box(x - .04, -.46, h2, x + .04, -.4, h3 - .25, "kk_grey2")
+    # atap: pagar putih + kanopi tenda pelana
+    mb.box(-w / 2 + .9, .2, h3, w / 2 - .3, .3, h3 + .9, "kk_white")
+    for k in range(14):
+        x = -w / 2 + 1.0 + k * .66
+        mb.box(x - .03, .2, h3, x + .03, .3, h3 + .9, "kk_white")
+    mb.prism_x([(.4, h3 + 1.9), (d / 2, h3 + 2.9), (d - .2, h3 + 1.9), (d - .2, h3 + 1.75), (d / 2, h3 + 2.75),
+                (.4, h3 + 1.75)], -w / 2 + 1.0, w / 2 - .4, "kk_tent")
+    for x in (-w / 2 + 1.1, 0.0, w / 2 - .5):
+        mb.box(x - .06, .4, h3, x + .06, .52, h3 + 1.9, "kk_grey2")
+    mb.box(-w / 2 - .02, 1.2, 2.6, -w / 2 + .02, 2.4, 3.3, "kk_white")          # unit AC di pilar
+    mb.box(-w / 2 + .1, -.4, 2.5, -w / 2 + .85, 0, 3.2, "kk_white")
+    shell = mb.build()
+    shell.parent = root
+    V.glow(shell, {"kk_maroon": .25, "q_int3": .2})
+    # tiang papan nama kanan
+    pole = W.MB(name + "_pole")
+    pole.box(w / 2 + .05, -2.8, .14, w / 2 + .2, -2.65, 4.2, "kk_grey2")
+    pole.box(w / 2 - .5, -2.84, 4.15, w / 2 + .75, -2.6, 6.1, "kk_white")
+    po = pole.build()
+    po.parent = root
+    for nm, img, kw in (("_tx", "kk_text_w", dict(w=5.4, loc=(.4, -.58, 3.66))),
+                        ("_bn", "kk_banner", dict(w=2.7, loc=(.6, -.63, 2.45))),
+                        ("_hr", "kk_heart_solid", dict(h=2.55, loc=(-2.65, -.46, h2 + .3))),
+                        ("_pl", "kk_pole", dict(h=1.85, loc=(w / 2 + .12, -2.87, 4.2)))):
+        ip = G.img_plane(name + nm, img, em=1.0 if nm != "_hr" else 1.15, **kw)
+        ip.parent = root
+    sk = G.img_plane(name + "_qk", "qstick2", h=.9, loc=(-2.0, .26, 1.3), em=.8)
+    sk.parent = root
+    root.location = (cx, y0, G0)
+    # dua baris motor matic menghadap toko (+y) + helm
+    cols = ["bk_blk"] * 9 + ["bk_wht", "bk_grey", "bk_red"]
+    hm = W.MB(name + "_helm")
+    k = 0
+    for row, yy in enumerate((-2.25, -5.0)):
+        for j in range(9):
+            x = -w / 2 + .75 + j * 1.1
+            if row == 1 and j in (3,):
+                continue
+            rz = math.pi / 2 + rnd.uniform(-.1, .1)
+            col = rnd.choice(cols)
+            R.motor(f"{name}_m{k}", (cx + x, y0 + yy, G0 + .14), rz, col, .92)
+            k += 1
+            if rnd.random() < .65:                     # helm di jok
+                hx, hy = cx + x - math.cos(rz) * .55, y0 + yy - math.sin(rz) * .55
+                hm.sphere(hx, hy, G0 + .14 + 1.17, .2, rnd.choice(("kk_helm1", "kk_helm1", "kk_helm2", "kk_helm3")),
+                          sz=.17)
+    hm.build()
+    for j, (px, py, rot, lk) in enumerate(((-2.4, -.7, 0.4, "hijab"), (-1.7, -.9, 2.8, "mahasiswa"),
+                                           (2.8, -.6, 3.3, "cewek"))):
+        L.character(f"{name}_v{j}", lk, (cx + px, y0 + py, G0 + .14), rot, hold="phone" if j != 1 else None)
+    stand = (cx + 1.6, y0 + 1.0, G0 + 1.5)
+    return {"root": root, "kind": "kopikenangan", "label": "KOPI KENANGAN", "cx": cx, "facing": -1, "stand": stand,
+            "sign": (cx, y0 - .6, G0 + 4.0), "front": (cx, y0 - 2.0, G0 + 1.2), "sticker": (cx - 2.0, y0 + .2, G0 + 1.7),
+            "w": w, "kk": True}
 
 
 # ------------------------------------------------------------------ billboard QRIS + BI
@@ -586,7 +697,7 @@ def dressing(n_frames, seed=9):
     walkers = []
     for k in range(10):
         x = rnd.uniform(UX[0] + 6, UX[1] - 6)
-        while AVE[0][0] - 3 < x < AVE[0][1] + 3 or any(abs(x - c) < 9 for c in (-58.0, 23.0)):
+        while AVE[0][0] - 3 < x < AVE[0][1] + 3 or any(abs(x - c) < 9 for c in (-58.0, 23.0, -49.0)):
             x = rnd.uniform(UX[0] + 6, UX[1] - 6)
         yy = UMKM[1] + 1.4 if k % 2 == 0 else UMKM[0] - 1.4
         p = L.character(f"q_wk{k}", looks[k % len(looks)], (x, yy, G0 + .1), math.pi / 2 if k % 2 else -math.pi / 2,

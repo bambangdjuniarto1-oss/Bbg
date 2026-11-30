@@ -279,6 +279,78 @@ def receipt(out, amount, fee, W=520, H=760, tag="MDR 0%"):
     im.save(out)
 
 
+def kopi_kenangan(dl, out_dir):
+    """aset outlet Kopi Kenangan dari logo resmi (Wikimedia Commons, File:Kopi Kenangan.svg): hati merah bergaris,
+    tulisan script satu baris (putih), papan tiang (putih + hati + pita marun), banner 'Now Open'."""
+    import numpy as np
+    im = Image.open(os.path.join(dl, "kk_logo.png")).convert("RGBA")
+    a = np.array(im).astype(int)
+    al = a[..., 3] > 40
+    red = al & (a[..., 0] > 120) & (a[..., 1] < 110)
+    blk = al & ~red
+
+    def crop(mask, box=None):
+        m = mask.copy()
+        if box:
+            x0, y0, x1, y1 = box
+            mm = np.zeros_like(m)
+            mm[y0:y1, x0:x1] = m[y0:y1, x0:x1]
+            m = mm
+        arr = np.array(im)
+        arr[..., 3] = np.where(m, arr[..., 3], 0)
+        o = Image.fromarray(arr.astype("uint8"), "RGBA")
+        return o.crop(o.getbbox())
+    heart = crop(red)
+    heart.save(os.path.join(out_dir, "kk_heart.png"))
+    # hati padat untuk kaca gedung: siluet ditutup (closing) lalu diisi putih di bawah garis merah
+    from PIL import ImageOps
+    ring = heart.split()[3].point(lambda v: 255 if v > 40 else 0)
+    pad = ImageOps.expand(ring, 4, 0).convert("RGB")
+    ImageDraw.floodfill(pad, (0, 0), (128, 128, 128))              # luar hati = abu; sisanya (garis + celah) = dalam
+    outside = pad.split()[1].point(lambda v: 255 if v == 128 else 0)
+    sil = ImageOps.invert(outside).crop((4, 4, 4 + heart.width, 4 + heart.height))
+    solid = Image.new("RGBA", heart.size, (0, 0, 0, 0))
+    solid.paste((250, 250, 248, 255), (0, 0), sil)
+    solid.alpha_composite(heart)
+    solid.save(os.path.join(out_dir, "kk_heart_solid.png"))
+    kopi = tint(crop(blk, (0, 0, im.width, 410)), (255, 255, 255))
+    ken = tint(crop(blk, (0, 410, im.width, im.height)), (255, 255, 255))
+    gap = 70
+    W = kopi.width + gap + ken.width
+    H = max(kopi.height, ken.height)
+    line = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    line.alpha_composite(kopi, (0, (H - kopi.height) // 2 - 10))
+    line.alpha_composite(ken, (kopi.width + gap, (H - ken.height) // 2 + 10))
+    line.save(os.path.join(out_dir, "kk_text_w.png"))
+    # papan tiang: putih, hati di atas, pita marun bertulisan putih
+    PW, PH = 520, 760
+    pole = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(pole)
+    d.rounded_rectangle([0, 0, PW - 1, PH - 1], 30, fill=(250, 250, 248, 255))
+    d.rectangle([0, PH - 230, PW - 1, PH - 1], fill=(138, 24, 36, 255))
+    d.rounded_rectangle([0, PH - 60, PW - 1, PH - 1], 30, fill=(138, 24, 36, 255))
+    hh = heart.copy()
+    hh.thumbnail((360, 380))
+    pole.alpha_composite(hh, ((PW - hh.width) // 2, 70))
+    tl = line.copy()
+    tl.thumbnail((PW - 60, 160))
+    pole.alpha_composite(tl, ((PW - tl.width) // 2, PH - 115 - tl.height // 2))
+    pole.save(os.path.join(out_dir, "kk_pole.png"))
+    # banner Now Open
+    BW, BH = 1100, 300
+    bn = Image.new("RGBA", (BW, BH), (138, 24, 36, 255))
+    d = ImageDraw.Draw(bn)
+    d.rectangle([0, 0, BW - 1, 14], fill=(250, 250, 248))
+    d.rectangle([0, BH - 15, BW - 1, BH - 1], fill=(250, 250, 248))
+    d.text((60, 80), "Now Open", font=font(118), fill="white")
+    d.ellipse([760, 50, 960, 250], fill=(196, 150, 104))
+    d.ellipse([790, 80, 930, 220], fill=(236, 214, 186))
+    h2 = heart.copy()
+    h2.thumbnail((110, 110))
+    bn.alpha_composite(h2, (860 - h2.width // 2, 150 - h2.height // 2))
+    bn.save(os.path.join(out_dir, "kk_banner.png"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -314,6 +386,8 @@ def main():
             im.crop((0, top, im.width, min(im.height, top + 2600))).save(os.path.join(a.out, n + ".jpg"), quality=90)
     for k, (m, c, dt, t) in enumerate(NEWS, 1):
         news_card(m, c, dt, t, os.path.join(a.out, f"news{k:02d}.png"))
+    if os.path.exists(os.path.join(a.dl, "kk_logo.png")):
+        kopi_kenangan(a.dl, a.out)
     print("ok", len(os.listdir(a.out)))
 
 
