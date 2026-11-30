@@ -423,8 +423,10 @@ def umkm_street(n_frames, seed=21, people=True):
             if yy > UMKM[1] and abs(x + 49) < 7:
                 continue
             if rnd.random() < .55:
-                R.motor(f"q_pm{k}", (x + rnd.uniform(-.6, .6), yy, G0 + .1), rz + rnd.uniform(-.2, .2),
-                        rnd.choice(R.BIKE_COLS), .9)
+                mx, mr, mc = x + rnd.uniform(-.6, .6), rz + rnd.uniform(-.2, .2), rnd.choice(R.BIKE_COLS)
+                if yy > UMKM[1] and abs(mx + 60) < 6:  # jangan menghalangi close-up warung (Q09)
+                    continue
+                R.motor(f"q_pm{k}", (mx, yy, G0 + .1), mr, mc, .9)
                 k += 1
     return shops
 
