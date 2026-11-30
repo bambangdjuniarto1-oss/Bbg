@@ -619,7 +619,7 @@ def q19(n, A):
     key(lo, "scale", f0 - 4, (.001,) * 3)
     key(lo, "scale", f0 - 1, (1, 1, 1))
     key(lo, "scale", f0 + 2, (.001,) * 3)
-    bi = sign("bi", "BIAYA 1-3%", (-1.45, -1.3, 2.75), .46, "hd_red", em=1.25)
+    bi = sign("bi", "BIAYA 1-3%", (-1.05, -1.3, 2.75), .42, "hd_red", em=1.25)
     stamp_in(bi, fr(sid, 77.3), 1.0, 6)
     camera(sid, [(73.44, (0, 0, 3.3), -84, 6, 13.6), (75.8, (0, 0, 3.3), -90, 6, 13.0), (77.88, (0, 0, 3.3), -95, 6,
                                                                                           12.8)], lens=24)
@@ -641,7 +641,7 @@ def q20(n, A):
     key(cd, "scale", 1, (.001,) * 3)
     key(cd, "scale", fr(sid, 78.8), (.001,) * 3)
     key(cd, "scale", fr(sid, 78.9), (1, 1, 1))
-    tag = sign("tag", "Rp3-5 JUTA", (1.55, -1.0, 2.6), .44, "hd_gold", "hd_ink", em=1.0, txt_em=.3, rot_z=-.1)
+    tag = sign("tag", "Rp3-5 JUTA", (1.3, -1.0, 2.6), .42, "hd_gold", "hd_ink", em=1.0, txt_em=.3, rot_z=-.1)
     stamp_in(tag, fr(sid, 80.2), 1.0, 6)
     camera(sid, [(77.88, (0, 0, 3.4), -82, 8, 13.8), (79.4, (0, 0, 3.4), -90, 6, 13.2), (80.94, (0, 0, 3.4), -96, 6,
                                                                                           12.8)], lens=24)

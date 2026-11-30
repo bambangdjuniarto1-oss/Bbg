@@ -121,7 +121,7 @@ S = [
     ("Q13", "MDR **dibagi 4 pihak**"),
     ("Q14", "**BI** ambil **Rp0**"),
     ("Q15", "Uang besar **dari belakang**"),
-    ("Q16", "Data → **tawaran pinjaman**"),
+    ("Q16", "Data jadi **tawaran pinjaman**"),
     ("Q17", "Strategi **loss leader**"),
     ("Q18", "Kenapa **Amerika protes**?"),
     ("Q19", "Kartu: biaya **1-3%**"),
@@ -146,7 +146,7 @@ HERO = [
 
 COMMENTS = [dict(t=95.2, text="QRIS dong, receh juga bisa", y=1400),
             dict(t=96.0, text="Cash, biar nggak boros", y=1550),
-            dict(t=96.8, text="QRIS! dompet ketinggalan aman", y=1700)]
+            dict(t=96.8, text="QRIS! lupa dompet aman", y=1700)]
 
 PUNCH = [(0.05, .9), (0.6, .3), (1.2, .3), (1.9, .4), (2.65, .5), (4.45, .6), (7.35, .5), (8.72, 1.1), (10.1, .4),
          (12.0, .5), (13.9, .6), (14.3, .9), (17.3, .5), (18.75, .7), (19.43, .8), (20.85, .5), (22.07, .9),

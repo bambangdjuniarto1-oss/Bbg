@@ -107,7 +107,7 @@
   },
   {
    "id": "Q16",
-   "bubble": "Data → **tawaran pinjaman**",
+   "bubble": "Data jadi **tawaran pinjaman**",
    "labels": [],
    "tilt": 0,
    "theme": "neon"
@@ -259,7 +259,7 @@
   },
   {
    "t": 96.8,
-   "text": "QRIS! dompet ketinggalan aman",
+   "text": "QRIS! lupa dompet aman",
    "y": 1700
   }
  ],
