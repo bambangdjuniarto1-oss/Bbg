@@ -345,10 +345,8 @@ def q11(n, A):
     V.disc_ped("pd", 1.7, "n_red", (-1.3, .4, 0), h=.5)
     st = Q.standee3d("st", "qstand_big", 4.4, (-1.3, .4, .5))
     pop_in(st, 1, 1.0, 5)
-    gr = C.stamp("gr", "GRATIS", .75, "hd_green")
-    gr.location = (-1.3, -.4, 4.1)
-    gr.rotation_euler.y = -.18
-    V.glow(gr, {"hd_green": 2.0})
+    gr = sign("gr", "GRATIS", (-1.3, -.6, 5.6), .55, "hd_green", "hd_white", em=1.2, txt_em=1.4, rot_z=0)
+    gr.rotation_euler.y = -.14
     stamp_in(gr, fr(sid, 36.9), 1.0, 6)
     qm = V.qmark("qm", (1.85, -.3, 1.4), 1.5, "n_red", 5.5)
     pop_in(qm, fr(sid, 37.8), 1.0, 7)
@@ -425,7 +423,7 @@ def q14(n, A):
     terpental keluar; pelat Rp0."""
     sid = "Q14"
     neon(rig_c=(0, 0, 3.4), rig_s=1.5)
-    lg = P.logo_card("lg", "lg_bi", 1.3, (0, 0, 4.55), 0.0, pad=.3, em=1.1, plate_em=3.2)
+    lg = P.logo_card("lg", "lg_bi", .95, (0, 0, 4.7), 0.0, pad=.3, em=1.1, plate_em=3.2)
     pop_in(lg, fr(sid, 49.65), 1.0, 8)
     bx = V.pillar("bx", 2.4, 2.4, 1.8, "n_blue", .4, 4.0, (0, .2, 1.4))
     pop_in(bx, fr(sid, 49.7), 1.0, 7)
