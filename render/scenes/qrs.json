@@ -1,0 +1,1054 @@
+{
+ "scenes": [
+  {
+   "id": "Q01",
+   "bubble": "**800** scan per detik",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q02",
+   "bubble": "Semua orang **scan QRIS**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q03",
+   "bubble": "Buatan **Bank Indonesia**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q04",
+   "bubble": "Sempat bikin **AS protes**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q05",
+   "bubble": "Data **semester I 2026**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q06",
+   "bubble": "**Rp3,3 T** lewat tiap hari",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q07",
+   "bubble": "Hampir **72 juta** pengguna",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q08",
+   "bubble": "**51 juta** merchant",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q09",
+   "bubble": "Rata-rata cuma **Rp48 ribu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q10",
+   "bubble": "Mulai Oktober: **MDR 0%**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q11",
+   "bubble": "Gratis? **Bisnisnya dari mana?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q12",
+   "bubble": "**MDR** cuma di transaksi besar",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q13",
+   "bubble": "MDR **dibagi 4 pihak**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q14",
+   "bubble": "**BI** ambil **Rp0**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q15",
+   "bubble": "Uang besar **dari belakang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q16",
+   "bubble": "Data → **tawaran pinjaman**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q17",
+   "bubble": "Strategi **loss leader**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q18",
+   "bubble": "Kenapa **Amerika protes**?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q19",
+   "bubble": "Kartu: biaya **1-3%**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q20",
+   "bubble": "Mesin **EDC Rp3-5 juta**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q21",
+   "bubble": "QRIS: cukup **stiker**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q22",
+   "bubble": "Lewat kartu: **Rp6-18 T**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q23",
+   "bubble": "**QRIS** atau **cash**?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q24",
+   "bubble": "Next: **cashback** dompet digital",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  }
+ ],
+ "hero": [
+  {
+   "t0": 0.1,
+   "t1": 2.55,
+   "text": "**800**x / detik",
+   "sub": "transaksi QRIS tiap detik • semester I 2026",
+   "style": "red",
+   "size": 124,
+   "y": 1480,
+   "count": {
+    "t0": 0.1,
+    "t1": 1.3,
+    "frm": 0,
+    "to": 800,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 14.3,
+   "t1": 18.6,
+   "text": "Rp**3,3** T / hari",
+   "sub": "Rp600,7 triliun dibagi 181 hari (Jan-Jun 2026)",
+   "style": "gold",
+   "size": 116,
+   "y": 1480
+  },
+  {
+   "t0": 19.4,
+   "t1": 20.75,
+   "text": "**72** juta",
+   "sub": "pengguna QRIS",
+   "style": "blue",
+   "size": 124,
+   "y": 1480,
+   "count": {
+    "t0": 19.4,
+    "t1": 20.0,
+    "frm": 0,
+    "to": 72,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 22.05,
+   "t1": 25.4,
+   "text": "**51** juta",
+   "sub": "merchant • hampir sebanyak penggunanya",
+   "style": "red",
+   "size": 124,
+   "y": 1480,
+   "count": {
+    "t0": 22.05,
+    "t1": 22.8,
+    "frm": 0,
+    "to": 51,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 29.1,
+   "t1": 30.9,
+   "text": "Rp**48** ribu",
+   "sub": "rata-rata per transaksi (Rp600,7 T / 12,55 miliar)",
+   "style": "green",
+   "size": 116,
+   "y": 1480
+  },
+  {
+   "t0": 88.7,
+   "t1": 91.1,
+   "text": "Rp**6-18** T",
+   "sub": "biaya kartu 1-3% dari Rp600,7 T (6 bulan)",
+   "style": "red",
+   "size": 116,
+   "y": 1480
+  }
+ ],
+ "comments": [
+  {
+   "t": 95.2,
+   "text": "QRIS dong, receh juga bisa",
+   "y": 1400
+  },
+  {
+   "t": 96.0,
+   "text": "Cash, biar nggak boros",
+   "y": 1550
+  },
+  {
+   "t": 96.8,
+   "text": "QRIS! dompet ketinggalan aman",
+   "y": 1700
+  }
+ ],
+ "comment_scene": "Q24",
+ "bisubs": [
+  [
+   0,
+   2.565,
+   "**800 kali** setiap detik,",
+   ""
+  ],
+  [
+   2.565,
+   4.361,
+   "orang Indonesia scan **QRIS**,",
+   ""
+  ],
+  [
+   4.361,
+   6.584,
+   "dan sistem pembayaran buatan",
+   ""
+  ],
+  [
+   6.584,
+   7.861,
+   "**Bank Indonesia** ini sempat",
+   ""
+  ],
+  [
+   7.861,
+   9.972,
+   "bikin **Amerika protes**.",
+   ""
+  ],
+  [
+   9.972,
+   11.954,
+   "Kalau dihitung dari data",
+   ""
+  ],
+  [
+   11.954,
+   13.806,
+   "**semester pertama** tahun ini,",
+   ""
+  ],
+  [
+   13.806,
+   16.084,
+   "ada sekitar **Rp3,3 triliun**",
+   ""
+  ],
+  [
+   16.084,
+   18.653,
+   "yang lewat QRIS **setiap hari**.",
+   ""
+  ],
+  [
+   18.653,
+   20.727,
+   "Penggunanya hampir **72 juta** orang,",
+   ""
+  ],
+  [
+   20.727,
+   23.431,
+   "dan **merchantnya** sudah **51 juta**,",
+   ""
+  ],
+  [
+   23.431,
+   25.394,
+   "hampir sebanyak penggunanya sendiri.",
+   ""
+  ],
+  [
+   25.394,
+   26.824,
+   "Tapi yang bikin **penasaran**,",
+   ""
+  ],
+  [
+   26.824,
+   28.361,
+   "rata-rata sekali transaksi QRIS",
+   ""
+  ],
+  [
+   28.361,
+   30.898,
+   "cuma sekitar **48 ribu**,",
+   ""
+  ],
+  [
+   30.898,
+   32.306,
+   "dan sejak **Oktober**,",
+   ""
+  ],
+  [
+   32.306,
+   34.158,
+   "semua transaksi sampai **100 ribu**",
+   ""
+  ],
+  [
+   34.158,
+   35.584,
+   "potongannya **0%**.",
+   ""
+  ],
+  [
+   35.584,
+   37.75,
+   "Jadi kalau kebanyakan **gratis**,",
+   ""
+  ],
+  [
+   37.75,
+   39.176,
+   "**bisnisnya dari mana?**",
+   ""
+  ],
+  [
+   39.176,
+   40.306,
+   "Potongan atau **MDR**",
+   ""
+  ],
+  [
+   40.306,
+   41.565,
+   "baru berlaku di transaksi",
+   ""
+  ],
+  [
+   41.565,
+   42.472,
+   "yang **lebih besar**,",
+   ""
+  ],
+  [
+   42.472,
+   44.361,
+   "**0,3 sampai 0,7%**,",
+   ""
+  ],
+  [
+   44.361,
+   46.565,
+   "dan dibagi ke **bank penerbit**,",
+   ""
+  ],
+  [
+   46.565,
+   47.232,
+   "**bank penerima**,",
+   ""
+  ],
+  [
+   47.232,
+   48.38,
+   "**lembaga switching**,",
+   ""
+  ],
+  [
+   48.38,
+   49.546,
+   "sampai **asosiasi**.",
+   ""
+  ],
+  [
+   49.546,
+   50.565,
+   "**Bank Indonesia** sendiri",
+   ""
+  ],
+  [
+   50.565,
+   52.283,
+   "nggak ambil **sepeser pun**.",
+   ""
+  ],
+  [
+   52.283,
+   53.153,
+   "Uang yang **lebih besar**",
+   ""
+  ],
+  [
+   53.153,
+   54.986,
+   "justru datang **dari belakang**,",
+   ""
+  ],
+  [
+   54.986,
+   56.412,
+   "dari **saldo** yang **mengendap**",
+   ""
+  ],
+  [
+   56.412,
+   58.894,
+   "di **dompet digital** dan **rekening**,",
+   ""
+  ],
+  [
+   58.894,
+   60.153,
+   "sampai **data transaksi**",
+   ""
+  ],
+  [
+   60.153,
+   61.597,
+   "yang bisa dipakai untuk",
+   ""
+  ],
+  [
+   61.597,
+   63.486,
+   "menawarkan **pinjaman**.",
+   ""
+  ],
+  [
+   63.486,
+   64.486,
+   "Dalam bisnis,",
+   ""
+  ],
+  [
+   64.486,
+   65.968,
+   "ini namanya **loss leader**,",
+   ""
+  ],
+  [
+   65.968,
+   67.375,
+   "layanan dibuat **murah**",
+   ""
+  ],
+  [
+   67.375,
+   68.597,
+   "supaya orang masuk",
+   ""
+  ],
+  [
+   68.597,
+   70.713,
+   "ke **ekosistemnya**.",
+   ""
+  ],
+  [
+   70.713,
+   71.787,
+   "Dan ini alasan",
+   ""
+  ],
+  [
+   71.787,
+   73.38,
+   "**Amerika** sempat **protes**.",
+   ""
+  ],
+  [
+   73.38,
+   74.954,
+   "Pembayaran lewat **jaringan kartu**",
+   ""
+  ],
+  [
+   74.954,
+   75.843,
+   "bisa kena biaya",
+   ""
+  ],
+  [
+   75.843,
+   77.824,
+   "**1 sampai 3%**,",
+   ""
+  ],
+  [
+   77.824,
+   79.121,
+   "ditambah **mesin EDC**",
+   ""
+  ],
+  [
+   79.121,
+   80.88,
+   "**3 sampai 5 juta**,",
+   ""
+  ],
+  [
+   80.88,
+   82.417,
+   "sementara pedagang **QRIS**",
+   ""
+  ],
+  [
+   82.417,
+   84.366,
+   "cukup **tempel stiker**.",
+   ""
+  ],
+  [
+   84.366,
+   85.903,
+   "Kalau transaksi semester pertama",
+   ""
+  ],
+  [
+   85.903,
+   87.125,
+   "tadi lewat **kartu**,",
+   ""
+  ],
+  [
+   87.125,
+   89.44,
+   "biayanya bisa **6 sampai 18 triliun**",
+   ""
+  ],
+  [
+   89.44,
+   91.074,
+   "dalam **6 bulan**.",
+   ""
+  ],
+  [
+   91.074,
+   92.32,
+   "Kamu sendiri lebih sering",
+   ""
+  ],
+  [
+   92.32,
+   94.084,
+   "bayar pakai **QRIS** atau **cash**?",
+   ""
+  ],
+  [
+   94.084,
+   94.861,
+   "Tulis di komentar.",
+   ""
+  ],
+  [
+   94.861,
+   95.959,
+   "Terus **follow** akun ini,",
+   ""
+  ],
+  [
+   95.959,
+   96.94,
+   "karena video berikutnya",
+   ""
+  ],
+  [
+   96.94,
+   98.366,
+   "kita bedah **dompet digital**",
+   ""
+  ],
+  [
+   98.366,
+   100.57,
+   "yang bagi-bagi **cashback** tiap hari,",
+   ""
+  ],
+  [
+   100.57,
+   101.863,
+   "**uangnya dari mana**.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.05,
+    0.9
+   ],
+   [
+    0.6,
+    0.3
+   ],
+   [
+    1.2,
+    0.3
+   ],
+   [
+    1.9,
+    0.4
+   ],
+   [
+    2.65,
+    0.5
+   ],
+   [
+    4.45,
+    0.6
+   ],
+   [
+    7.35,
+    0.5
+   ],
+   [
+    8.72,
+    1.1
+   ],
+   [
+    10.1,
+    0.4
+   ],
+   [
+    12.0,
+    0.5
+   ],
+   [
+    13.9,
+    0.6
+   ],
+   [
+    14.3,
+    0.9
+   ],
+   [
+    17.3,
+    0.5
+   ],
+   [
+    18.75,
+    0.7
+   ],
+   [
+    19.43,
+    0.8
+   ],
+   [
+    20.85,
+    0.5
+   ],
+   [
+    22.07,
+    0.9
+   ],
+   [
+    25.5,
+    0.5
+   ],
+   [
+    27.5,
+    0.7
+   ],
+   [
+    29.16,
+    0.9
+   ],
+   [
+    31.4,
+    0.5
+   ],
+   [
+    32.4,
+    0.4
+   ],
+   [
+    33.4,
+    0.5
+   ],
+   [
+    34.77,
+    1.2
+   ],
+   [
+    36.9,
+    0.9
+   ],
+   [
+    37.8,
+    1.0
+   ],
+   [
+    39.3,
+    0.4
+   ],
+   [
+    40.0,
+    0.5
+   ],
+   [
+    41.6,
+    0.5
+   ],
+   [
+    42.55,
+    1.0
+   ],
+   [
+    44.5,
+    0.4
+   ],
+   [
+    46.09,
+    0.5
+   ],
+   [
+    46.79,
+    0.5
+   ],
+   [
+    47.57,
+    0.5
+   ],
+   [
+    48.68,
+    0.6
+   ],
+   [
+    49.7,
+    0.5
+   ],
+   [
+    51.05,
+    1.0
+   ],
+   [
+    52.4,
+    0.4
+   ],
+   [
+    54.38,
+    0.6
+   ],
+   [
+    55.36,
+    0.5
+   ],
+   [
+    56.0,
+    0.6
+   ],
+   [
+    59.0,
+    0.4
+   ],
+   [
+    59.4,
+    0.4
+   ],
+   [
+    61.65,
+    0.9
+   ],
+   [
+    62.25,
+    0.5
+   ],
+   [
+    64.95,
+    1.2
+   ],
+   [
+    66.0,
+    0.5
+   ],
+   [
+    67.05,
+    0.6
+   ],
+   [
+    69.1,
+    0.6
+   ],
+   [
+    70.8,
+    0.5
+   ],
+   [
+    71.85,
+    0.7
+   ],
+   [
+    72.8,
+    1.0
+   ],
+   [
+    74.4,
+    0.6
+   ],
+   [
+    76.0,
+    0.8
+   ],
+   [
+    77.3,
+    1.0
+   ],
+   [
+    78.4,
+    1.1
+   ],
+   [
+    79.5,
+    0.5
+   ],
+   [
+    80.2,
+    0.9
+   ],
+   [
+    81.0,
+    0.4
+   ],
+   [
+    83.1,
+    1.1
+   ],
+   [
+    84.5,
+    0.5
+   ],
+   [
+    85.6,
+    0.5
+   ],
+   [
+    86.9,
+    0.7
+   ],
+   [
+    87.78,
+    0.8
+   ],
+   [
+    88.76,
+    1.1
+   ],
+   [
+    89.8,
+    0.5
+   ],
+   [
+    91.2,
+    0.5
+   ],
+   [
+    92.86,
+    0.9
+   ],
+   [
+    93.6,
+    0.9
+   ],
+   [
+    95.0,
+    0.5
+   ],
+   [
+    97.4,
+    0.8
+   ],
+   [
+    98.6,
+    0.6
+   ]
+  ],
+  "flash": [
+   [
+    0.05,
+    0.2,
+    "w"
+   ],
+   [
+    8.72,
+    0.18,
+    "r"
+   ],
+   [
+    14.3,
+    0.16,
+    "w"
+   ],
+   [
+    34.77,
+    0.2,
+    "w"
+   ],
+   [
+    37.8,
+    0.2,
+    "r"
+   ],
+   [
+    42.55,
+    0.16,
+    "r"
+   ],
+   [
+    51.05,
+    0.16,
+    "w"
+   ],
+   [
+    61.65,
+    0.16,
+    "w"
+   ],
+   [
+    64.95,
+    0.22,
+    "r"
+   ],
+   [
+    72.8,
+    0.2,
+    "r"
+   ],
+   [
+    77.3,
+    0.18,
+    "r"
+   ],
+   [
+    78.4,
+    0.16,
+    "w"
+   ],
+   [
+    83.1,
+    0.2,
+    "w"
+   ],
+   [
+    88.76,
+    0.22,
+    "r"
+   ],
+   [
+    97.4,
+    0.16,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    0.05,
+    0.3
+   ],
+   [
+    8.72,
+    0.35
+   ],
+   [
+    37.8,
+    0.3
+   ],
+   [
+    64.95,
+    0.35
+   ],
+   [
+    72.8,
+    0.3
+   ],
+   [
+    88.76,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
