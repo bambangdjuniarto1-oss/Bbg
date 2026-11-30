@@ -686,26 +686,26 @@ def q22(n, A):
     anim(to, "scale", fr(sid, 84.5), fr(sid, 85.6), (1, 1, .001), (1, 1, 1), "out")
     sx = sign("sx", "Rp600,7 T", (-1.65, -1.0, 5.75), .42, "hd_gold", "hd_ink", em=1.0, txt_em=.3)
     pop_in(sx, fr(sid, 85.2), 1.0, 7)
-    sm = sign("sm", "SEMESTER I", (-1.65, -1.15, .5), .3, "hd_navy", em=1.0)
+    sm = sign("sm", "SEMESTER I", (-1.65, -1.15, .45), .34, "hd_navy", em=1.0)
     pop_in(sm, fr(sid, 85.3), 1.0, 6)
     cd = Q.card3d("cd", "card", 1.7, (0, 0, 0), (0, 0, 0))
     arc_move(cd, fr(sid, 86.2), fr(sid, 86.9), (-6, -1.5, 7.0), (-1.65, -1.0, 6.7), 1.0, "out")
     key(cd, "rotation_euler", fr(sid, 86.2), (0, .6, -.5))
     key(cd, "rotation_euler", fr(sid, 86.9), (0, -.1, .1))
     vanish(cd, fr(sid, 87.6), 6)
-    for k, (x, hh, lb, pc, t) in enumerate(((.85, 1.2, "Rp6 T", "1%", 87.78), (2.35, 4.0, "Rp18 T", "3%", 88.76))):
+    for k, (x, hh, lb, pc, t) in enumerate(((.5, 1.3, "Rp6 T", "1%", 87.78), (2.2, 4.0, "Rp18 T", "3%", 88.76))):
         col = W.MB(f"fc{k}")
-        L.rbox(col, -.6, -.6, 0, .6, .6, hh, "hd_red", c=.06)
+        L.rbox(col, -.55, -.5, 0, .55, .5, hh, "hd_red", c=.06)
         co = col.build((x, 0, .1))
         V.glow(co, {"hd_red": 1.2})
         f0 = fr(sid, t)
         key(co, "scale", 1, (1, 1, .001))
         key(co, "scale", f0, (1, 1, .001))
         anim(co, "scale", f0, f0 + 12, (1, 1, .001), (1, 1, 1), "out")
-        sg = sign(f"fs{k}", lb, (x, -.85, hh + .4), .34, "hd_red", em=1.25)
+        sg = sign(f"fs{k}", lb, (x, -.75, hh + .35), .32, "hd_red", em=1.25)
         pop_in(sg, f0 + 10, 1.0, 6)
-        pt = sign(f"fp{k}", pc, (x, -.85, .25), .3, "hd_navy", em=1.0)
-        pop_in(pt, f0 + 4, 1.0, 6)
+        pt = D._text(f"fp{k}", pc, (x, -.62, .3), .5, "hd_white", 2.2, depth=.06)
+        pop_in(pt, f0 + 12, 1.0, 6)
     bl = sign("bl", "6 BULAN", (1.6, -1.3, 6.15), .36, "hd_blue", em=1.2)
     pop_in(bl, fr(sid, 89.8), 1.0, 7)
     camera(sid, [(84.43, (0, 0, 3.2), -84, 7, 13.8), (87.5, (0, 0, 3.2), -90, 6, 13.2), (91.13, (0, 0, 3.2), -96, 6,
@@ -717,14 +717,14 @@ def q23(n, A):
     """Kamu lebih sering bayar pakai QRIS atau cash? Dua tombol: QRIS (merah) & CASH (hijau, tumpukan uang)."""
     sid = "Q23"
     neon(rig_c=(0, 0, 2.5), rig_s=1.5)
-    for k, (body, x, col, t) in enumerate((("QRIS", -1.95, "hd_red", 92.86), ("CASH", 1.95, "hd_green", 93.6))):
-        bt = D.button(f"bt{k}", body, (x, 0, 0), col, .64)
+    for k, (body, x, col, t) in enumerate((("QRIS", -1.3, "hd_red", 92.86), ("CASH", 1.3, "hd_green", 93.6))):
+        bt = D.button(f"bt{k}", body, (x, 0, 0), col, .52)
         pop_in(bt, fr(sid, 91.2 + .15 * k), 1.0, 8)
         f0 = fr(sid, t)
         key(bt, "scale", f0, (1, 1, 1))
         key(bt, "scale", f0 + 3, (1.06, 1.06, .7))
         key(bt, "scale", f0 + 8, (1, 1, 1))
-    ms, h = R.money_stack("ms", 3, (1.95, 0, .8), "money_red", 2, 1, .5)
+    ms, h = R.money_stack("ms", 3, (1.3, 0, .7), "money_red", 2, 1, .5)
     pop_in(ms, fr(sid, 91.7), 1.0, 7)
     camera(sid, [(91.13, (0, 0, 1.6), -84, 12, 11.8), (94.92, (0, 0, 1.6), -95, 11, 11.0)], lens=24)
 
