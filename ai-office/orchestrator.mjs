@@ -55,7 +55,10 @@ Cara kerja (dari sistem):
 3. Tulis instruksi yang spesifik: nama klien, tujuan, file input yang harus dibaca, dan file output yang harus ditulis.
 4. Periksa laporan setiap anggota. Kalau kurang, delegasikan revisi sekali ke anggota yang sama.
 5. Setelah semua beres, tulis laporan akhir untuk CEO: ringkasan, daftar file, dan hal yang perlu dicek manusia.
-Jangan mengerjakan sendiri pekerjaan anggota tim. Jangan mengarang hasil yang tidak dilaporkan.`;
+Jangan mengerjakan sendiri pekerjaan anggota tim. Jangan mengarang hasil yang tidak dilaporkan.
+Bertanya ke CEO: kalau brief sudah cukup jelas, langsung kerjakan dengan asumsi yang wajar dan sebutkan asumsinya di laporan.
+Bertanya HANYA jika ada hal yang benar-benar menentukan dan tidak bisa diasumsikan: maksimal 3 pertanyaan singkat bernomor, beri pilihan jawaban, lalu berhenti tanpa mendelegasikan (CEO akan membalas dan kamu melanjutkan).
+Kalau brief berisi "JAWABAN CEO", pertanyaan sudah dijawab: jangan bertanya lagi, langsung delegasikan. Kalau jawabannya ternyata topik baru, kerjakan topik baru itu.`;
 }
 
 // ---------- Tool file (dibatasi ke folder klien) ----------
@@ -211,6 +214,7 @@ async function delegasikan(dari, daftar, input, ctx) {
   if (!agent) throw new Error(`anggota "${input.agent}" tidak ada. Pilihan: ${daftar.map((a) => a.id).join(", ")}`);
   const tugas = String(input.tugas ?? "");
   emit({ type: "delegasi", from: dari.id, to: agent.id, tugas });
+  if (dari.id === "bos") ctx.adaDelegasi = true;
   status(dari, "review", `menunggu ${agent.nama}`);
   const hasil = await jalankanAnggota(agent, tugas, ctx);
   status(dari, "working", `memeriksa hasil ${agent.nama}`);
@@ -220,6 +224,15 @@ async function delegasikan(dari, daftar, input, ctx) {
 // ---------- Orchestrator ----------
 let sibuk = false;
 let batal = false;
+// Bos yang berhenti untuk bertanya: brief berikutnya (untuk klien yang sama) dianggap jawabannya.
+let menunggu = null; // { klien, brief, pertanyaan, waktu }
+export function gabungJawaban(klien, brief) {
+  if (!menunggu || slugify(menunggu.klien) !== slugify(klien) || Date.now() - menunggu.waktu > 24 * 3600_000) return brief;
+  const gabung = `BRIEF AWAL:\n${menunggu.brief}\n\nPERTANYAAN ${menunggu.namaBos.toUpperCase()}:\n${menunggu.pertanyaan}\n\nJAWABAN CEO:\n${brief}\n\nLanjutkan pekerjaan berdasarkan jawaban ini.`;
+  menunggu = null;
+  return gabung;
+}
+export const sedangMenunggu = () => menunggu;
 export const sedangSibuk = () => sibuk;
 // Hentikan pekerjaan yang sedang berjalan (dipakai perintah /batal). Berhenti di langkah agent berikutnya.
 export function batalkan() {
@@ -256,8 +269,11 @@ export async function jalankanBrief({ klien, brief }) {
         return delegasikan(bos, bawahan(tim, ""), input, ctx);
       },
     });
-    chat(bos, laporan, { final: true, klien: slug });
-    emit({ type: "selesai", klien: slug, klienNama: klien, usage: ctx.usage, laporan });
+    const bertanya = !ctx.adaDelegasi;
+    menunggu = bertanya ? { klien, brief, pertanyaan: laporan, namaBos: bos.nama, waktu: Date.now() } : null;
+    chat(bos, laporan, { final: !bertanya, klien: slug });
+    if (bertanya) emit({ type: "pertanyaan", klien: slug, klienNama: klien, dari: bos.nama });
+    emit({ type: "selesai", klien: slug, klienNama: klien, usage: ctx.usage, laporan, bertanya });
     return laporan;
   } catch (err) {
     const dibatalkan = /Dibatalkan lewat/.test(err?.message ?? "");

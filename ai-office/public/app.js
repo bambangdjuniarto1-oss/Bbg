@@ -809,9 +809,12 @@ function tanganiEvent(ev, replay = false) {
     case "usage":
       elToken.textContent = `${(ev.input + ev.output).toLocaleString("id-ID")} token`;
       break;
+    case "pertanyaan":
+      tambahSistem(`❓ ${esc(ev.dari)} menunggu jawabanmu. Tulis jawaban di kolom brief (klien yang sama), lalu kirim.`);
+      break;
     case "selesai":
       elKirim.disabled = false;
-      tambahSistem(ev.error ? "⛔ Pekerjaan berhenti karena error" : "✅ Pekerjaan selesai");
+      if (!ev.bertanya) tambahSistem(ev.error ? "⛔ Pekerjaan berhenti karena error" : "✅ Pekerjaan selesai");
       break;
   }
 }

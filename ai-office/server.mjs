@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
-import { bus, jalankanBrief, sedangSibuk, CLIENTS_DIR } from "./orchestrator.mjs";
+import { bus, jalankanBrief, sedangSibuk, gabungJawaban, CLIENTS_DIR } from "./orchestrator.mjs";
 import { jalankanDemo, demoSibuk } from "./demo.mjs";
 import { ambil, simpan, untukBrowser, bersihkanTim, PROVIDER } from "./settings.mjs";
 import { PRESET_TIM } from "./presets.mjs";
@@ -99,6 +99,7 @@ export async function terimaBrief({ klien, brief }) {
   brief = String(brief || "").trim().slice(0, 20_000);
   if (!klien || !brief) throw new Error("Nama klien dan brief wajib diisi.");
   if (sibuk()) throw new Error("Tim masih mengerjakan brief lain.");
+  if (!modeDemo()) brief = gabungJawaban(klien, brief); // jawaban atas pertanyaan bos digabung dengan brief awal
   (modeDemo() ? jalankanDemo : jalankanBrief)({ klien, brief }).catch((err) => console.error("[brief]", err.message));
 }
 

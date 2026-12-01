@@ -8,7 +8,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { ambil } from "./settings.mjs";
-import { CLIENTS_DIR, slugify, batalkan, sedangSibuk } from "./orchestrator.mjs";
+import { CLIENTS_DIR, slugify, batalkan, sedangSibuk, sedangMenunggu } from "./orchestrator.mjs";
 
 // Alamat API Telegram (bisa diganti untuk pengujian lewat variabel TELEGRAM_API_BASE)
 const BASE = process.env.TELEGRAM_API_BASE || "https://api.telegram.org";
@@ -169,6 +169,14 @@ async function tanganiPesan(m) {
 
   // revisi: membalas pesan hasil / pesan permintaan revisi
   const dibalas = m.reply_to_message?.message_id && pesanHasil.get(m.reply_to_message.message_id);
+  if (dibalas?.jawab) {
+    try {
+      await ctxApp.terimaBrief({ klien: dibalas.klienNama, brief: isiBrief });
+      return kirim("👍 Jawaban diterima, tim lanjut bekerja.");
+    } catch (err) {
+      return kirim(`⚠️ ${err.message}`);
+    }
+  }
   if (dibalas) {
     try {
       await ctxApp.terimaBrief({
@@ -185,7 +193,7 @@ async function tanganiPesan(m) {
   const i = isiBrief.indexOf(":");
   const awalan = i > 0 ? isiBrief.slice(0, i).trim() : "";
   const pakaiAwalan = awalan && awalan.length <= 40 && !/^(topik|brief|tema|judul|isu|berita)$/i.test(awalan);
-  const klien = pakaiAwalan ? awalan : t().klienDefault || "KnowByHours";
+  const klien = pakaiAwalan ? awalan : sedangMenunggu()?.klien || t().klienDefault || "KnowByHours";
   const brief = pakaiAwalan ? isiBrief.slice(i + 1).trim() : isiBrief;
   try {
     await ctxApp.terimaBrief({ klien, brief });
@@ -253,7 +261,11 @@ export function aturTelegram({ terimaBrief, bus, ambilStatus }) {
       if (ev.type === "brief") job = { slug: ev.slug, klienNama: ev.klien, render: null };
       if (ev.type === "render" && job && ev.klien === job.slug) job.render = ev;
       if (ev.type === "chat") kirim(`[${namaAgent(ev.from)}]\n${ev.text}`);
-      if (ev.type === "selesai" && !ev.error) kirimHasil(ev).catch((e) => console.error("[telegram] kirim hasil:", e.message));
+      if (ev.type === "pertanyaan") {
+        kirim(`❓ ${ev.dari} menunggu jawabanmu. Balas pesan ini (atau kirim pesan biasa) untuk menjawab, lalu tim langsung lanjut bekerja.`, { reply_markup: { force_reply: true } })
+          .then((r) => ingat(r.result?.message_id, { slug: ev.klien, klienNama: ev.klienNama, jawab: true }));
+      }
+      if (ev.type === "selesai" && !ev.error && !ev.bertanya) kirimHasil(ev).catch((e) => console.error("[telegram] kirim hasil:", e.message));
     });
   }
 
