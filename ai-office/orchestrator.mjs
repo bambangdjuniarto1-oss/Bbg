@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { EventEmitter } from "node:events";
 import { ambil } from "./settings.mjs";
 import { buatSesi, dukungWebSearch } from "./providers.mjs";
+import { renderCarousel, PANDUAN_RENDER } from "./render-knowbyhours.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const CLIENTS_DIR = path.join(here, "clients");
@@ -91,6 +92,27 @@ const TOOLS_FILE = [
   },
 ];
 
+const TOOL_RENDER = {
+  name: "render_carousel",
+  description: "Render carousel KnowByHours (IG/FB 1080x1350 + TikTok 1080x1920) dari config slide berformat JSON.",
+  parameters: objek({
+    nama: { type: "string", description: "slug pendek, contoh: kasus-malang" },
+    config_json: { type: "string", description: "JSON string: {theme:{...}, slides:[...]}" },
+  }),
+};
+
+async function jalankanRender(input, ctx, agent) {
+  status(agent, "working", "merender slide KnowByHours");
+  const r = await renderCarousel({ nama: input.nama, configJson: input.config_json, root: ctx.root, amankanPath });
+  const url = (p) => `/files/${ctx.slug}/${p}`;
+  emit({ type: "render", agent: agent.id, klien: ctx.slug, dir: r.dir, ig: r["IG-FB_1080x1350"], tiktok: r["TikTok_1080x1920"] });
+  chat(agent, `Slide jadi ✅ ${r["IG-FB_1080x1350"].length} slide IG/FB + ${r["TikTok_1080x1920"].length} slide TikTok\n📄 ${r.dir}/`, {
+    klien: ctx.slug,
+    images: r["IG-FB_1080x1350"].slice(0, 6).map(url),
+  });
+  return `Render selesai. IG/FB: ${r["IG-FB_1080x1350"].join(", ")}. TikTok: ${r["TikTok_1080x1920"].length} slide di ${r.dir}/TikTok_1080x1920. Periksa jumlah slide dan isinya sudah sesuai naskah.`;
+}
+
 async function jalankanToolFile(nama, input, ctx, agent) {
   if (input?.__rusak !== undefined) throw new Error("argumen tool bukan JSON yang valid, coba lagi");
   if (nama === "daftar_file") {
@@ -121,6 +143,7 @@ const chat = (agent, text, extra = {}) => text?.trim() && emit({ type: "chat", f
 async function loopAgent({ agent, sesi, pesanAwal, ctx, jalankanTool, tampilkanCatatan = false }) {
   let isi = pesanAwal;
   for (let langkah = 0; langkah < MAKS_LANGKAH; langkah++) {
+    if (batal) throw new Error("Dibatalkan lewat perintah /batal");
     const r = await sesi.kirim(isi);
     ctx.usage.input += r.usage.input;
     ctx.usage.output += r.usage.output;
@@ -159,8 +182,8 @@ async function jalankanAnggota(agent, tugas, ctx) {
 - Beri instruksi spesifik (file input dan output), periksa laporannya, lalu gabungkan.`
       : "";
     const sesi = buatSesi({
-      system: agent.instruksi + aturanTim + ATURAN_TIM + catatanWeb,
-      tools: anak.length ? [...TOOLS_FILE, toolDelegasi(anak)] : TOOLS_FILE,
+      system: agent.instruksi + aturanTim + ATURAN_TIM + catatanWeb + (agent.render ? "\n" + PANDUAN_RENDER : ""),
+      tools: [...TOOLS_FILE, ...(anak.length ? [toolDelegasi(anak)] : []), ...(agent.render ? [TOOL_RENDER] : [])],
       webSearch: pakaiWeb,
       peran: "tim",
       effort: "medium",
@@ -172,7 +195,9 @@ async function jalankanAnggota(agent, tugas, ctx) {
       pesanAwal: `Klien: ${ctx.klien}\n\nTugas dari ${atasan.nama}:\n${tugas}`,
       ctx,
       jalankanTool: (nama, input) =>
-        nama === "delegasikan" ? delegasikan(agent, anak, input, ctx) : jalankanToolFile(nama, input, ctx, agent),
+        nama === "delegasikan" ? delegasikan(agent, anak, input, ctx)
+        : nama === "render_carousel" && agent.render ? jalankanRender(input, ctx, agent)
+        : jalankanToolFile(nama, input, ctx, agent),
     });
     chat(agent, laporan || "(selesai tanpa laporan)");
     return laporan;
@@ -194,11 +219,19 @@ async function delegasikan(dari, daftar, input, ctx) {
 
 // ---------- Orchestrator ----------
 let sibuk = false;
+let batal = false;
 export const sedangSibuk = () => sibuk;
+// Hentikan pekerjaan yang sedang berjalan (dipakai perintah /batal). Berhenti di langkah agent berikutnya.
+export function batalkan() {
+  if (!sibuk) return false;
+  batal = true;
+  return true;
+}
 
 export async function jalankanBrief({ klien, brief }) {
   if (sibuk) throw new Error("Tim masih mengerjakan brief lain. Tunggu sampai selesai.");
   sibuk = true;
+  batal = false;
   const tim = structuredClone(ambil().tim);
   const bos = tim.orchestrator;
   const slug = slugify(klien);
@@ -207,7 +240,8 @@ export async function jalankanBrief({ klien, brief }) {
 
   try {
     await fs.mkdir(ctx.root, { recursive: true });
-    await fs.writeFile(path.join(ctx.root, "brief.md"), `# Brief: ${klien}\n\n${brief}\n`, "utf8");
+    // riwayat brief (revisi ditambahkan di bawah, file lama tidak dihapus)
+    await fs.appendFile(path.join(ctx.root, "brief.md"), `\n## Brief ${new Date().toLocaleString("id-ID")}\n\n${brief}\n`, "utf8");
     emit({ type: "brief", klien, slug, brief });
     status(bos, "working", "menyusun rencana");
 
@@ -223,10 +257,11 @@ export async function jalankanBrief({ klien, brief }) {
       },
     });
     chat(bos, laporan, { final: true, klien: slug });
-    emit({ type: "selesai", klien: slug, usage: ctx.usage });
+    emit({ type: "selesai", klien: slug, klienNama: klien, usage: ctx.usage, laporan });
     return laporan;
   } catch (err) {
-    chat(bos, `⚠️ Gagal: ${err.message ?? err}\n\nCek Pengaturan → Koneksi AI, lalu klik "Tes koneksi".`, { error: true });
+    const dibatalkan = /Dibatalkan lewat/.test(err?.message ?? "");
+    chat(bos, dibatalkan ? "⛔ Pekerjaan dihentikan atas permintaan." : `⚠️ Gagal: ${err.message ?? err}\n\nCek Pengaturan → Koneksi AI, lalu klik "Tes koneksi".`, { error: true });
     emit({ type: "selesai", klien: slug, usage: ctx.usage, error: true });
     throw err;
   } finally {

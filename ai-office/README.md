@@ -87,6 +87,41 @@ Aturan kerja dasar (menyimpan file, melapor, tidak mengarang data) ditambahkan o
 
 Klik **⚙️ Pengaturan → Telegram**, ikuti 3 langkah di sana, isi token bot dan chat ID, centang *Aktifkan*, lalu klik **Kirim pesan tes**. Setelah itu kirim brief di grup dengan format `Nama Klien: isi brief`.
 
+## Newsroom KnowByHours (carousel siap posting)
+
+Template tim **Newsroom KnowByHours** (Pengaturan → Tim & Persona → Pakai template):
+
+| Agent | Tugas | Hasil |
+|---|---|---|
+| Dimas · Pemimpin Redaksi | Membagi tugas, memeriksa, melapor | laporan akhir |
+| Rani · Pencari Berita | Riset fakta, kutipan, sumber | `output/riset.md` |
+| Tara · Penulis Naskah | Naskah per slide bergaya KnowByHours | `output/naskah.md` |
+| Faris · Fact-checker | Cek fakta, inisial tersangka, sumber | `output/cek-fakta.md` |
+| Kiki · Desainer Slide | Merender slide dengan mesin KnowByHours (`../knowbyhours/stabilo`) | `output/carousel/<nama>/IG-FB_1080x1350` & `TikTok_1080x1920` |
+| Sinta · Admin Sosmed | Caption IG/FB, TikTok, Threads + jadwal | `output/caption.md` |
+
+Persiapan render (sekali saja, di folder `ai-office`):
+
+```bash
+npm install
+npm run siapkan-render
+```
+
+Foto untuk slide cover/story ditaruh di `clients/<klien>/bahan/` atau dikirim lewat Telegram.
+
+## Mengendalikan tim dari Telegram
+
+Atur di Pengaturan → Telegram (token bot, chat ID, centang Aktifkan). Opsional: **Klien bawaan** dan **Folder arsip**.
+
+- **Kirim topik** sebagai pesan biasa, contoh: `Kasus siswi SMA Malang, fokus perkembangan terbaru` (atau `Nama Klien: isi brief`).
+- Hasil dikirim ke grup: **album slide IG/FB**, **caption & jadwal**, lalu tombol **✅ Setuju · ✏️ Revisi · ❌ Batal**.
+- **✅ Setuju** menyalin slide IG/FB, TikTok, dan caption ke `Folder arsip/YYYY-MM-DD/01 Carousel – …`. Isi Folder arsip dengan folder Google Drive di laptop (Google Drive for desktop) supaya otomatis masuk Drive.
+- **✏️ Revisi**: balas pesan dari bot dengan catatan revisi; tim memperbaiki dan mengirim ulang.
+- **Kirim foto** (dengan keterangan, misalnya "pakai buat cover") untuk disimpan sebagai bahan.
+- Perintah: `/status` (siapa yang bekerja), `/batal` (hentikan pekerjaan), `/tim`, `/bantuan`.
+
+Laptop harus menyala dan `npm start` tetap berjalan supaya bot bisa menjawab.
+
 ## Pengaturan lanjutan (opsional)
 
 | Variabel | Default | Fungsi |

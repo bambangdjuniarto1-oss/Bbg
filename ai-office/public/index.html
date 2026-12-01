@@ -136,7 +136,7 @@
 
     <!-- Telegram -->
     <section data-panel="telegram" class="dlg-body" hidden>
-      <p class="bantu">Kirim brief dari Telegram dengan format <code>Nama Klien: isi brief</code>. Laporan tim dikirim balik ke chat yang sama.</p>
+      <p class="bantu">Kirim topik langsung dari Telegram (atau <code>Nama Klien: isi brief</code>). Hasil slide, caption, dan tombol ✅ Setuju / ✏️ Revisi / ❌ Batal dikirim ke chat yang sama. Perintah: <code>/status</code> <code>/batal</code> <code>/tim</code> <code>/bantuan</code>.</p>
       <ol class="langkah">
         <li>Buat bot di <b>@BotFather</b> (perintah <code>/newbot</code>) dan salin tokennya.</li>
         <li>Masukkan bot ke grup. Di BotFather, matikan <i>Group Privacy</i> bot supaya bisa membaca pesan grup.</li>
@@ -144,6 +144,10 @@
       </ol>
       <label class="baris">Token bot <input id="tg-token" type="password" autocomplete="off" spellcheck="false"></label>
       <label class="baris">Chat ID <input id="tg-chat" spellcheck="false" placeholder="contoh: -1001234567890"></label>
+      <label class="baris">Klien bawaan <small>(dipakai kalau pesan Telegram langsung berisi topik tanpa "Nama Klien:")</small>
+        <input id="tg-klien" spellcheck="false" placeholder="KnowByHours"></label>
+      <label class="baris">Folder arsip <small>(opsional: hasil yang disetujui ✅ disalin ke sini, misalnya folder Google Drive di laptop)</small>
+        <input id="tg-arsip" spellcheck="false" placeholder="contoh: G:\My Drive\KnowByHours – Konten Harian  atau  /Users/nama/Google Drive/KnowByHours – Konten Harian"></label>
       <label class="cek"><input type="checkbox" id="tg-aktif"> Aktifkan Telegram</label>
       <div class="aksi">
         <button type="button" id="tes-telegram" class="tombol">Kirim pesan tes</button>

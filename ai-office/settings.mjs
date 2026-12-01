@@ -37,6 +37,8 @@ function bawaan() {
       aktif: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID),
       token: process.env.TELEGRAM_BOT_TOKEN || "",
       chatId: process.env.TELEGRAM_CHAT_ID || "",
+      klienDefault: "KnowByHours",
+      arsipFolder: "",
     },
   };
 }
@@ -85,7 +87,13 @@ export function untukBrowser() {
       keyTersimpan: Object.fromEntries(Object.entries(s.koneksi.apiKey).filter(([, v]) => v).map(([p, v]) => [p, sensor(v)])),
     },
     tim: s.tim,
-    telegram: { aktif: s.telegram.aktif, chatId: s.telegram.chatId, tokenTersimpan: sensor(s.telegram.token) },
+    telegram: {
+      aktif: s.telegram.aktif,
+      chatId: s.telegram.chatId,
+      tokenTersimpan: sensor(s.telegram.token),
+      klienDefault: s.telegram.klienDefault ?? "KnowByHours",
+      arsipFolder: s.telegram.arsipFolder ?? "",
+    },
     provider: PROVIDER,
     preset: Object.fromEntries(Object.entries(PRESET_TIM).map(([id, p]) => [id, { nama: p.nama, deskripsi: p.deskripsi }])),
     maksAnggota: MAKS_ANGGOTA,
@@ -121,6 +129,7 @@ export function bersihkanTim(tim) {
       warna: WARNA_OK.test(a.warna) ? a.warna : "#5dade2",
       instruksi: teks(a.instruksi, 8000),
       webSearch: Boolean(a.webSearch),
+      render: Boolean(a.render),
     };
   });
   if (anggota.length === 0) throw new Error("Tim minimal punya 1 anggota selain orchestrator.");

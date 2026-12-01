@@ -217,7 +217,7 @@ function kartuPersona(a, i) {
       ${bos ? '<span class="badge">Bos</span>' : `<button type="button" class="hapus" data-hapus="${i}" title="Hapus anggota">✕</button>`}
     </div>
     <textarea data-f="instruksi" rows="${bos ? 5 : 4}" placeholder="${bos ? "Gaya memimpin, urutan kerja, isi laporan akhir…" : "Peran, keahlian, apa yang harus dihasilkan, dan nama file output (contoh: output/riset.md)"}">${esc(a.instruksi)}</textarea>
-    ${bos ? "" : `<div class="persona-kaki"><label class="cek"><input type="checkbox" data-f="webSearch" ${a.webSearch ? "checked" : ""}> Boleh mencari di internet</label>${pilihanAtasan(a)}</div>`}
+    ${bos ? "" : `<div class="persona-kaki"><label class="cek"><input type="checkbox" data-f="webSearch" ${a.webSearch ? "checked" : ""}> Boleh mencari di internet</label><label class="cek"><input type="checkbox" data-f="render" ${a.render ? "checked" : ""}> Boleh render slide KnowByHours</label>${pilihanAtasan(a)}</div>`}
   </div>`;
 }
 
@@ -285,11 +285,19 @@ function renderTelegram() {
   const t = data.telegram;
   $("#tg-aktif").checked = t.aktif;
   $("#tg-chat").value = t.chatId;
+  $("#tg-klien").value = t.klienDefault ?? "";
+  $("#tg-arsip").value = t.arsipFolder ?? "";
   $("#tg-token").value = "";
   $("#tg-token").placeholder = t.tokenTersimpan ? `Tersimpan: ${t.tokenTersimpan} (kosongkan bila tidak diganti)` : "Token dari @BotFather";
 }
 async function simpanTelegram() {
-  await api("/api/pengaturan/telegram", { aktif: $("#tg-aktif").checked, token: $("#tg-token").value, chatId: $("#tg-chat").value });
+  await api("/api/pengaturan/telegram", {
+    aktif: $("#tg-aktif").checked,
+    token: $("#tg-token").value,
+    chatId: $("#tg-chat").value,
+    klienDefault: $("#tg-klien").value,
+    arsipFolder: $("#tg-arsip").value,
+  });
   data = await api("/api/pengaturan");
   renderTelegram();
 }

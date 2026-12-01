@@ -167,8 +167,15 @@ const server = http.createServer(async (req, res) => {
       if (b.hapusToken) s.telegram.token = "";
       s.telegram.chatId = String(b.chatId ?? "").trim().slice(0, 40);
       s.telegram.aktif = Boolean(b.aktif);
+      s.telegram.klienDefault = String(b.klienDefault ?? "").trim().slice(0, 80) || "KnowByHours";
+      const arsip = String(b.arsipFolder ?? "").trim();
+      if (arsip) {
+        const st = await fs.stat(arsip).catch(() => null);
+        if (!st?.isDirectory()) throw new Error(`Folder arsip tidak ditemukan: ${arsip}. Salin alamat folder yang sudah ada (misalnya folder Google Drive di laptop).`);
+      }
+      s.telegram.arsipFolder = arsip;
       simpan(s);
-      aturTelegram({ terimaBrief, bus });
+      aturTelegram({ terimaBrief, bus, ambilStatus: () => statusAgent });
       return json(res, { ok: true });
     }
     if (req.method === "POST" && p === "/api/tes-koneksi") {
@@ -270,5 +277,5 @@ server.listen(PORT, HOST, () => {
   console.log(modeDemo()
     ? "   Belum ada koneksi AI → mode DEMO. Buka aplikasi lalu klik ⚙️ Pengaturan untuk menghubungkan AI."
     : `   Koneksi: ${PROVIDER[ambil().koneksi.provider].label}, model ${konfigurasi().modelBos}`);
-  aturTelegram({ terimaBrief, bus });
+  aturTelegram({ terimaBrief, bus, ambilStatus: () => statusAgent });
 });
