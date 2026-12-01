@@ -43,6 +43,38 @@ function klienClaude(c) {
 // Fitur yang hanya dikenali model Claude tertentu
 const dukungEffort = (m) => /^claude-(fable|mythos|opus-5|sonnet-5|haiku-5|opus-4-[6-9]|sonnet-4-6)/.test(m);
 const dukungFallback = (m) => /^claude-(fable-5-[12]|opus-5-5|opus-5$|sonnet-5-5)/.test(m);
+// Fitur opsional dimatikan otomatis bila akun/model menolaknya, supaya koneksi tetap jalan.
+const fiturMati = { fallback: false, effort: false };
+
+// Terjemahkan error Claude API jadi pesan yang jelas untuk pengguna awam.
+export function jelaskanErrorClaude(err, model) {
+  const pesan = String(err?.message ?? err);
+  if (err instanceof Anthropic.AuthenticationError) {
+    return "API key Claude ditolak. Pastikan key dibuat di platform.claude.com → API Keys (berawalan sk-ant-) dan disalin utuh. Catatan: langganan Claude Pro/Max di claude.ai tidak bisa dipakai di sini; API ditagih terpisah.";
+  }
+  if (err instanceof Anthropic.PermissionDeniedError) {
+    return `Akun API tidak punya izin untuk permintaan ini (${pesan}). Cek workspace dan izin API key di platform.claude.com.`;
+  }
+  if (err instanceof Anthropic.NotFoundError) {
+    return `Model "${model}" tidak tersedia untuk akun ini. Buka Pengaturan → Koneksi AI → "Muat daftar model" lalu pilih model yang ada.`;
+  }
+  if (err instanceof Anthropic.RateLimitError) {
+    return "Kena batas pemakaian (rate limit) Claude API. Tunggu sebentar lalu coba lagi, atau naikkan batas di platform.claude.com.";
+  }
+  if (/credit balance|billing|insufficient/i.test(pesan)) {
+    return "Saldo kredit Claude API habis atau belum diisi. Isi di platform.claude.com → Billing, lalu coba lagi.";
+  }
+  if (err instanceof Anthropic.APIConnectionError || /ENOTFOUND|ECONNREFUSED|ETIMEDOUT|fetch failed/i.test(pesan)) {
+    return "Tidak bisa terhubung ke server Claude (api.anthropic.com). Cek koneksi internet, VPN, proxy, atau firewall komputer ini.";
+  }
+  if (/Could not resolve authentication|no credential|profile/i.test(pesan)) {
+    return "Belum login. Untuk mode \"login akun Claude Console\", klik \"Login dengan akun Claude\" di Pengaturan, atau pakai mode API key.";
+  }
+  if (err instanceof Anthropic.InternalServerError || /overloaded/i.test(pesan)) {
+    return "Server Claude sedang sibuk. Coba lagi beberapa saat lagi.";
+  }
+  return pesan;
+}
 const webSearchBaru = (m) => /^claude-(fable|mythos|opus-5|sonnet-5|opus-4-[6-9]|sonnet-4-6)/.test(m);
 
 function sesiClaude({ system, tools, webSearch, model, effort }, c) {
@@ -69,12 +101,25 @@ function sesiClaude({ system, tools, webSearch, model, effort }, c) {
           tools: daftarTool,
           messages,
         };
-        if (dukungEffort(model)) params.output_config = { effort };
-        if (dukungFallback(model)) {
+        if (dukungEffort(model) && !fiturMati.effort) params.output_config = { effort };
+        if (dukungFallback(model) && !fiturMati.fallback) {
           params.betas = ["server-side-fallback-2026-07-01"];
           params.fallbacks = "default";
         }
-        const res = await client.beta.messages.stream(params).finalMessage();
+        let res;
+        try {
+          res = await client.beta.messages.stream(params).finalMessage();
+        } catch (err) {
+          // Fitur opsional ditolak (akun belum mendukung beta tertentu)? Matikan lalu ulangi sekali.
+          const teks = String(err?.message ?? "");
+          if (err instanceof Anthropic.BadRequestError && (params.fallbacks || params.output_config) && /fallback|beta|output_config|effort/i.test(teks)) {
+            if (/fallback|beta/i.test(teks)) fiturMati.fallback = true;
+            if (/output_config|effort/i.test(teks)) fiturMati.effort = true;
+            console.warn("[claude] fitur opsional dimatikan:", teks.slice(0, 160));
+            continue;
+          }
+          throw new Error(jelaskanErrorClaude(err, model));
+        }
         if (res.stop_reason === "refusal") {
           throw new Error(`model menolak permintaan ini (${res.stop_details?.category ?? "tanpa kategori"})`);
         }
@@ -172,7 +217,11 @@ export async function daftarModel() {
   if (c.provider === "demo") return [];
   if (c.provider.startsWith("anthropic")) {
     const hasil = [];
-    for await (const m of klienClaude(c).models.list()) hasil.push({ id: m.id, nama: m.display_name });
+    try {
+      for await (const m of klienClaude(c).models.list()) hasil.push({ id: m.id, nama: m.display_name });
+    } catch (err) {
+      throw new Error(jelaskanErrorClaude(err, c.modelBos));
+    }
     return hasil;
   }
   const data = await panggilOpenAI(c, "/models");
