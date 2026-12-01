@@ -195,13 +195,14 @@ def do_scene(job):
             img.alpha_composite(lay)
         CF.draw_bubble_center(img, sc["bubble"], t - .05)
         if cfg.get("bisubs"):
-            for s0, s1, en, idt in cfg["bisubs"]:
+            for s0, s1, en, idt, *opt in cfg["bisubs"]:
                 if s0 <= tg < s1:
+                    sy = opt[0] if opt else cfg.get("sub_y", 1235)  # posisi per cue (opsional)
                     if cfg.get("sub_style"):
-                        C.draw_subtitle_bi2(img, C.parse_rich(en), idt, cfg.get("sub_y", 1235), tg - s0,
+                        C.draw_subtitle_bi2(img, C.parse_rich(en), idt, sy, tg - s0,
                                             **cfg["sub_style"])
                     else:
-                        C.draw_subtitle_bi(img, C.parse_rich(en), idt, cfg.get("sub_y", 1235), tg - s0)
+                        C.draw_subtitle_bi(img, C.parse_rich(en), idt, sy, tg - s0)
         else:
             cur = None
             for s0, s1, parts in subs:

@@ -37,7 +37,10 @@ for k, (nw, txt) in enumerate(CUES):
     if k + 1 < len(CUES):
         nxt = WORDS[i][0] - .06
         end = nxt if nxt - ws[-1][1] < .7 else ws[-1][1] + .45
-    SUBS.append([round(max(0, t0), 3), round(end, 3), txt, ""])
+    row = [round(max(0, t0), 3), round(end, 3), txt, ""]
+    if k >= len(CUES) - 3:  # H06-H07: laptop + tombol KETUK LINK menempati zona subtitle biasa, pindah ke celah atas
+        row.append(475)
+    SUBS.append(row)
 
 
 def hero(t0, t1, text, sub="", count=None, style="gold", size=104, y=1480):
