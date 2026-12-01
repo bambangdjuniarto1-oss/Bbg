@@ -1,0 +1,307 @@
+{
+ "scenes": [
+  {
+   "id": "H01",
+   "bubble": "Es teh jumbo **Rp5.000**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H02",
+   "bubble": "Modal cuma **Rp1.800**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H03",
+   "bubble": "Untung **Rp3.200** / gelas",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H04",
+   "bubble": "Tapi ada **biaya tetap**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H05",
+   "bubble": "Jual **39 gelas** = balik nol",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H06",
+   "bubble": "**Kalkulator HPP** siap pakai",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "H07",
+   "bubble": "**Ketuk link**, hitung HPP-mu",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  }
+ ],
+ "hero": [
+  {
+   "t0": 8.45,
+   "t1": 10.95,
+   "text": "+Rp**3.200**",
+   "sub": "Rp5.000 - Rp1.800 per gelas",
+   "style": "green",
+   "size": 120,
+   "y": 1480
+  },
+  {
+   "t0": 15.45,
+   "t1": 19.85,
+   "text": "**39** gelas / hari",
+   "sub": "Rp125rb / Rp3.200 per gelas = balik modal",
+   "style": "red",
+   "size": 116,
+   "y": 1480,
+   "count": {
+    "t0": 15.45,
+    "t1": 17.05,
+    "frm": 0,
+    "to": 39,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "comments": [],
+ "comment_scene": "H07",
+ "bisubs": [
+  [
+   0,
+   2.36,
+   "Es teh jumbo **Rp5.000**,",
+   ""
+  ],
+  [
+   2.36,
+   4.3,
+   "laku keras di **mana-mana**.",
+   ""
+  ],
+  [
+   4.3,
+   5.06,
+   "Modal per gelasnya",
+   ""
+  ],
+  [
+   5.06,
+   6.77,
+   "cuma **Rp1.800**.",
+   ""
+  ],
+  [
+   7.4,
+   9.58,
+   "Untung **Rp3.000-an**,",
+   ""
+  ],
+  [
+   9.58,
+   11.14,
+   "kelihatan **gede** kan?",
+   ""
+  ],
+  [
+   11.14,
+   12.94,
+   "Tapi ada **sewa**, **gaji**,",
+   ""
+  ],
+  [
+   12.94,
+   14.18,
+   "dan **listrik**.",
+   ""
+  ],
+  [
+   14.18,
+   18.28,
+   "Kamu harus jual **39 gelas** sehari,",
+   ""
+  ],
+  [
+   18.28,
+   20.08,
+   "cuma buat **balik nol**.",
+   ""
+  ],
+  [
+   20.08,
+   23.44,
+   "Saya hitung pakai **template** ini,",
+   ""
+  ],
+  [
+   23.44,
+   25.12,
+   "**ketuk linknya**,",
+   ""
+  ],
+  [
+   25.12,
+   26.34,
+   "hitung **punyamu**.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.05,
+    0.6
+   ],
+   [
+    1.35,
+    0.7
+   ],
+   [
+    2.9,
+    0.3
+   ],
+   [
+    4.35,
+    0.4
+   ],
+   [
+    5.8,
+    0.8
+   ],
+   [
+    7.45,
+    0.4
+   ],
+   [
+    8.45,
+    0.9
+   ],
+   [
+    9.7,
+    0.4
+   ],
+   [
+    11.1,
+    0.4
+   ],
+   [
+    11.75,
+    0.7
+   ],
+   [
+    12.45,
+    0.7
+   ],
+   [
+    13.15,
+    0.8
+   ],
+   [
+    13.55,
+    0.5
+   ],
+   [
+    14.15,
+    0.4
+   ],
+   [
+    15.45,
+    0.3
+   ],
+   [
+    17.05,
+    0.6
+   ],
+   [
+    19.15,
+    1.1
+   ],
+   [
+    20.2,
+    0.4
+   ],
+   [
+    21.0,
+    0.4
+   ],
+   [
+    23.5,
+    1.0
+   ],
+   [
+    24.6,
+    0.3
+   ],
+   [
+    25.6,
+    0.3
+   ]
+  ],
+  "flash": [
+   [
+    0.05,
+    0.14,
+    "w"
+   ],
+   [
+    5.8,
+    0.12,
+    "w"
+   ],
+   [
+    8.45,
+    0.12,
+    "w"
+   ],
+   [
+    19.15,
+    0.18,
+    "r"
+   ],
+   [
+    23.5,
+    0.14,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    11.75,
+    0.25
+   ],
+   [
+    13.15,
+    0.25
+   ],
+   [
+    19.15,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
