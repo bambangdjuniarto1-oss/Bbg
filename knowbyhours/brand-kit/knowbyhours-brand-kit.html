@@ -1,0 +1,922 @@
+<title>KnowByHours Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Sora:wght@400;600&family=Syne:wght@700;800&family=Unbounded:wght@500;700;900&display=swap">
+<style>
+/* Layout: page chrome is a quiet neutral gallery; each option is its own full-width "brand board" with a colored hero band and a 12-col spec grid underneath. */
+:root{
+  --bg:#F3F4F7; --fg:#15161C; --muted:#5B5E6E; --line:#DADCE3; --card:#FFFFFF; --chip:#E9EAF0;
+  --f-ui:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E0F14; --fg:#ECEDF2; --muted:#9A9DAD; --line:#2A2C36; --card:#16171E; --chip:#22242D; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0F14; --fg:#ECEDF2; --muted:#9A9DAD; --line:#2A2C36; --card:#16171E; --chip:#22242D; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.mono{font-family:var(--f-mono)}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+
+/* ---------- Intro ---------- */
+.intro{padding-block:56px 32px}
+.intro-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.intro h1{font-family:"Bricolage Grotesque",var(--f-ui);font-weight:800;font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.035em;margin-top:10px}
+.intro .lede{font-size:17px;color:var(--muted);max-width:60ch;margin-top:18px}
+.pillars{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pillars span{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:500}
+.refs{margin-top:22px;font-size:13.5px;color:var(--muted);max-width:60ch}
+.refs b{color:var(--fg)}
+
+.strategy{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.strategy h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:10px;overflow:hidden}
+.journey div{padding:14px 12px 12px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.journey b{font-size:13px;display:block}
+.journey small{font-size:11.5px;line-height:1.4;opacity:.85;display:block}
+.j1{background:#121A3A;color:#EEF1FA}
+.j2{background:#FF7A59;color:#1B1020}
+.j3{background:#FFB238;color:#1B1407}
+.j-step{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;opacity:.8}
+.strategy ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:6px}
+.strategy ul b{color:var(--fg)}
+
+.reco{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.reco-badge{width:72px;height:72px}
+.reco h3{font-size:17px;font-weight:800}
+.reco p{font-size:14px;color:var(--muted);margin-top:4px;max-width:85ch}
+.reco p b{color:var(--fg)}
+
+/* ---------- Sticky nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.nav a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);font-size:13px;font-weight:600;padding:6px 12px 6px 6px;border-radius:999px;background:var(--chip)}
+.nav a:hover{outline:1px solid var(--muted)}
+.nav a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.nav svg{width:22px;height:22px;flex:none}
+
+/* ---------- Option board ---------- */
+.opt{padding-bottom:72px;scroll-margin-top:60px}
+.band{background:var(--band-bg);color:var(--band-fg);position:relative;overflow:hidden}
+.band .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding-block:56px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.band h2{font-family:var(--fd);font-weight:var(--fd-w);text-transform:var(--fd-tt,none);letter-spacing:var(--fd-ls,-.02em);font-size:clamp(44px,7vw,84px);line-height:.95;margin-top:8px}
+.band .concept{font-size:16px;margin-top:14px;max-width:46ch;opacity:.9}
+.moods{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.moods span{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.85}
+.hero-logo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-self:end}
+.hero-logo .tagline{font-family:var(--fb);font-size:15px;opacity:.85;padding-left:2px}
+
+.lock{display:flex;align-items:center;gap:.32em;font-size:var(--lk,40px);line-height:1;color:var(--wm-c,currentColor)}
+.lock svg{width:1.45em;height:1.45em;flex:none}
+.wm{font-family:var(--fd);font-weight:var(--fd-w);letter-spacing:var(--wm-ls,-.03em);text-transform:var(--wm-tt,none);white-space:nowrap}
+.hero-logo .lock{--lk:clamp(30px,4.6vw,54px)}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:20px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.blk>h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.s5{grid-column:span 5}.s7{grid-column:span 7}.s12{grid-column:span 12}.s6{grid-column:span 6}
+
+.philo p{font-size:14.5px}
+.philo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px}
+.philo dt{font-weight:700}
+.philo dd{margin:0;color:var(--muted)}
+
+/* logo tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{border-radius:10px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 10px 12px;position:relative;overflow:hidden}
+.tile .cap{position:absolute;left:10px;bottom:8px;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.tile .lock{--lk:clamp(17px,2vw,22px)}
+.tile .stack{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px}
+.tile .stack svg{width:44px;height:44px}
+.tile .app{display:flex;gap:12px;align-items:flex-end}
+.tile .app svg{display:block}
+
+/* palette */
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.sw .chip{height:96px;padding:10px;display:flex;align-items:flex-end;font-family:var(--f-mono);font-size:11px;font-weight:600}
+.sw .meta{padding:10px 10px 12px;display:flex;flex-direction:column;gap:2px}
+.sw .meta b{font-size:13px}
+.sw .meta code{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.sw .meta span{font-size:12px;color:var(--muted);line-height:1.4}
+.ratio{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.ratio-legend{font-size:12px;color:var(--muted)}
+.pillar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pillar-grid div{display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0}
+.pillar-grid i{width:18px;height:18px;border-radius:5px;flex:none}
+.pillar-grid code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* typography */
+.type-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.type-row:last-of-type{border-bottom:0;padding-bottom:0}
+.aa{font-size:92px;line-height:.9;letter-spacing:-.03em}
+.type-row h4{margin:0;font-size:15px;font-weight:700}
+.type-row .use{font-size:12.5px;color:var(--muted)}
+.type-row .sample{margin-top:8px;font-size:15px}
+.scale{display:grid;gap:8px}
+.scale div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;min-width:0}
+.scale code{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+
+/* watermark */
+.wm-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.post{position:relative;aspect-ratio:4/5;width:100%;max-width:340px;border-radius:6px;overflow:hidden;isolation:isolate}
+.post .ph{position:absolute;inset:0;z-index:-1}
+.wm-specs{display:grid;gap:14px}
+.spec{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:13.5px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.spec:last-child{border-bottom:0}
+.spec dt{font-weight:700}
+.spec dd{margin:0;color:var(--muted)}
+.wm-variants{display:flex;flex-wrap:wrap;gap:10px}
+.wm-variants div{border-radius:8px;padding:10px 14px;display:flex;align-items:center}
+.wm-variants .lock{--lk:15px}
+
+/* symbol & elements */
+.sym-hero{display:flex;gap:18px;align-items:center}
+.sym-hero svg{width:112px;height:112px;flex:none}
+.sym-hero p{font-size:13.5px;color:var(--muted)}
+.elems{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pattern{height:84px;border-radius:10px}
+
+/* ---------- Option 1 · Fajar ---------- */
+.o1{--dark:#121A3A;--acc:#FFB238;--acc2:#FF7A59;--soft:#C9D3F2;--paper:#EEF1FA;
+  --fd:"Bricolage Grotesque",var(--f-ui);--fd-w:800;--fb:"Plus Jakarta Sans",var(--f-ui);
+  --band-bg:#121A3A;--band-fg:#EEF1FA;--sa:var(--dark);--sb:var(--acc);--sc:var(--paper)}
+.o1 .band::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-62%;height:100%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,178,56,.55),rgba(255,122,89,.25) 45%,transparent 70%);pointer-events:none}
+.o1 .wm em{font-style:normal;font-weight:400}
+.o1 .band .lock{--sa:var(--acc);--sb:var(--dark);--sc:var(--dark)}
+
+/* ---------- Option 2 · Stabilo ---------- */
+.o2{--dark:#0B0B0C;--acc:#FFE14D;--acc2:#2F5BFF;--soft:#8A8A8F;--paper:#FFFFFF;
+  --fd:"Anton","Archivo Narrow",Impact,sans-serif;--fd-w:400;--fd-tt:uppercase;--fd-ls:.005em;--fb:"Archivo",var(--f-ui);
+  --wm-tt:uppercase;--wm-ls:.01em;
+  --band-bg:#FFE14D;--band-fg:#0B0B0C;--sa:var(--acc);--sb:var(--dark);--sc:var(--dark)}
+.o2 .wm em{font-style:normal}
+.hl{background:linear-gradient(176deg,transparent 14%,#FFE14D 14%,#FFE14D 88%,transparent 88%);color:#0B0B0C;padding:0 .08em;margin:0 .06em 0 0}
+.o2 .band .hl{background:linear-gradient(176deg,transparent 14%,#0B0B0C 14%,#0B0B0C 88%,transparent 88%);color:#FFE14D}
+.o2 .band .lock{--sa:var(--dark);--sb:var(--acc);--sc:var(--acc)}
+
+/* ---------- Option 3 · Tanya ---------- */
+.o3{--dark:#17133A;--acc:#2433E8;--acc2:#FF7A21;--soft:#E7E6FF;--paper:#FFFFFF;
+  --fd:"Unbounded",var(--f-ui);--fd-w:700;--fd-ls:-.03em;--fb:"Manrope",var(--f-ui);--wm-tt:lowercase;--wm-ls:-.04em;
+  --band-bg:#E7E6FF;--band-fg:#17133A;--sa:var(--acc);--sb:#FFFFFF;--sc:var(--acc2)}
+.o3 .wm em{font-style:normal;color:var(--acc2)}
+
+/* ---------- Option 4 · Jam Pasir ---------- */
+.o4{--dark:#0E3A3B;--acc:#E9A92E;--acc2:#5FB08E;--soft:#E6EFEC;--paper:#1B1F1E;
+  --fd:"DM Serif Display",Georgia,serif;--fd-w:400;--fd-ls:-.01em;--fb:"DM Sans",var(--f-ui);--wm-ls:-.01em;
+  --band-bg:#0E3A3B;--band-fg:#E6EFEC;--sa:var(--dark);--sb:var(--soft);--sc:var(--acc)}
+.o4 .wm em{font-style:italic}
+.o4 .band .lock{--sa:var(--acc);--sb:var(--dark);--sc:#FFFFFF}
+
+/* ---------- Option 5 · 24 Jam ---------- */
+.o5{--dark:#131419;--paper:#F6F7F9;--acc:#2F6BDB;
+  --fd:"Syne",var(--f-ui);--fd-w:800;--fd-ls:-.02em;--fb:"Sora",var(--f-ui);--wm-tt:lowercase;--wm-ls:-.03em;
+  --band-bg:#131419;--band-fg:#F6F7F9;--sa:var(--dark);--sb:#FFFFFF}
+.o5 .wm em{font-style:normal;opacity:.55}
+.o5 .band .lock{--sa:#F6F7F9;--sb:var(--dark)}
+.o5 .band::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:conic-gradient(#2F6BDB 0 12.5%,#D9961A 0 25%,#14A08C 0 37.5%,#7A4FE0 0 50%,#3E9B47 0 62.5%,#D23B3B 0 75%,#E2639C 0 87.5%,#F0762B 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%);opacity:.35;pointer-events:none}
+
+/* ---------- Summary ---------- */
+.summary{padding-block:8px 72px}
+.summary h2{font-family:"Bricolage Grotesque",var(--f-ui);font-weight:800;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}
+.tbl-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td .dots{display:flex;gap:4px}
+td .dots i{width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
+.next{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.next div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.next b{display:block;font-size:14px;margin-bottom:4px}
+.next p{font-size:13.5px;color:var(--muted)}
+.foot{font-size:12.5px;color:var(--muted);margin-top:24px;max-width:90ch}
+
+@media (max-width:900px){
+  .intro-grid,.band .wrap,.wm-wrap{grid-template-columns:1fr}
+  .hero-logo{justify-self:start}
+  .s5,.s7,.s6{grid-column:span 12}
+  .swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .next{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:1fr}
+  .type-row{grid-template-columns:1fr}
+  .aa{font-size:72px}
+  .spec{grid-template-columns:1fr;gap:2px}
+  .journey{grid-template-columns:1fr}
+  .journey div{min-height:0}
+  .reco{grid-template-columns:1fr}
+  .scale div{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<!-- ============ SYMBOL LIBRARY ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- 1 · Fajar: matahari terbit di garis cakrawala -->
+    <symbol id="s1" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" style="fill:var(--sa)"/>
+      <path d="M18 44 A14 14 0 0 1 46 44 Z" style="fill:var(--sb)"/>
+      <g style="stroke:var(--sb)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="32" y1="24.5" x2="32" y2="18"/>
+        <line x1="18.6" y1="30.6" x2="14.3" y2="26.3"/>
+        <line x1="45.4" y1="30.6" x2="49.7" y2="26.3"/>
+      </g>
+      <line x1="11" y1="44" x2="53" y2="44" style="stroke:var(--sc)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="22" y1="51" x2="42" y2="51" style="stroke:var(--sc)" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+    </symbol>
+    <!-- 2 · Stabilo: huruf K + titik notifikasi -->
+    <symbol id="s2" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="6" style="fill:var(--sa)"/>
+      <rect x="16" y="14" width="9.5" height="36" style="fill:var(--sb)"/>
+      <polygon points="25.5,30 39.5,14 51,14 33.5,34" style="fill:var(--sb)"/>
+      <polygon points="30.5,30 51,50 39.5,50 25.5,36.5" style="fill:var(--sb)"/>
+      <rect x="47" y="6" width="8" height="8" style="fill:var(--sc)"/>
+    </symbol>
+    <!-- 3 · Tanya: interrobang ?! -->
+    <symbol id="s3" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="32" style="fill:var(--sa)"/>
+      <path d="M20.5 24 C20.5 15 26.5 10.5 33 10.5 C40 10.5 45.5 15 45.5 21.5 C45.5 28 39.5 30.5 36 33 C33.6 34.8 32 37 32 41" fill="none" style="stroke:var(--sc)" stroke-width="6" stroke-linecap="round"/>
+      <line x1="32" y1="12" x2="32" y2="41" style="stroke:var(--sb)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="32" cy="51" r="4.3" style="fill:var(--sb)"/>
+    </symbol>
+    <!-- 4 · Jam Pasir: pengetahuan mengendap -->
+    <symbol id="s4" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="10" style="fill:var(--sa)"/>
+      <rect x="15" y="8.5" width="34" height="4.5" rx="2.25" style="fill:var(--sb)"/>
+      <rect x="15" y="51" width="34" height="4.5" rx="2.25" style="fill:var(--sb)"/>
+      <path d="M20 13 L44 13 L32 32 L44 51 L20 51 L32 32 Z" fill="none" style="stroke:var(--sb)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M28.5 26.5 L35.5 26.5 L32 31 Z" style="fill:var(--sc)"/>
+      <line x1="32" y1="33" x2="32" y2="42" style="stroke:var(--sc)" stroke-width="1.7" stroke-dasharray="1.6 2.4" stroke-linecap="round"/>
+      <path d="M21.6 49.8 L42.4 49.8 L38.4 43.6 Q32 39.6 25.6 43.6 Z" style="fill:var(--sc)"/>
+    </symbol>
+    <!-- 5 · 24 Jam: dial 8 pilar konten -->
+    <symbol id="s5" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="20" style="fill:var(--sa)"/>
+      <g transform="rotate(-90 32 32)" fill="none" stroke-width="7">
+        <circle cx="32" cy="32" r="20" stroke="#2F6BDB" stroke-dasharray="12.7 112.96" stroke-dashoffset="-1.5"/>
+        <circle cx="32" cy="32" r="20" stroke="#D9961A" stroke-dasharray="12.7 112.96" stroke-dashoffset="-17.208"/>
+        <circle cx="32" cy="32" r="20" stroke="#14A08C" stroke-dasharray="12.7 112.96" stroke-dashoffset="-32.916"/>
+        <circle cx="32" cy="32" r="20" stroke="#7A4FE0" stroke-dasharray="12.7 112.96" stroke-dashoffset="-48.624"/>
+        <circle cx="32" cy="32" r="20" stroke="#3E9B47" stroke-dasharray="12.7 112.96" stroke-dashoffset="-64.332"/>
+        <circle cx="32" cy="32" r="20" stroke="#D23B3B" stroke-dasharray="12.7 112.96" stroke-dashoffset="-80.04"/>
+        <circle cx="32" cy="32" r="20" stroke="#E2639C" stroke-dasharray="12.7 112.96" stroke-dashoffset="-95.748"/>
+        <circle cx="32" cy="32" r="20" stroke="#F0762B" stroke-dasharray="12.7 112.96" stroke-dashoffset="-111.456"/>
+      </g>
+      <line x1="32" y1="32" x2="40.5" y2="23.5" style="stroke:var(--sb)" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="3.6" style="fill:var(--sb)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ INTRO ============ -->
+<header class="intro wrap">
+  <div class="intro-grid">
+    <div>
+      <div class="label">Brand Identity Exploration · Nov 2026 · untuk Bambang</div>
+      <h1>KnowByHours, lima arah identitas.</h1>
+      <p class="lede">Media informasi dan cerita yang bikin orang betah menelusuri. Lima opsi brand kit di bawah ini masing-masing lengkap: logo, watermark, tipografi, font, simbol, dan palet warna. Semua berangkat dari satu ide: perjalanan dari <b>tidak tahu</b>, ke <b>penasaran</b>, lalu <b>tahu</b>.</p>
+      <div class="pillars" aria-label="Pilar konten">
+        <span>Informasi</span><span>Wawasan</span><span>Budaya</span><span>Fenomena Sosial</span><span>Fakta Unik</span><span>Edukasi</span><span>Cerita Menarik</span><span>Politik</span><span>Lifestyle</span><span>Entertainment</span>
+      </div>
+      <p class="refs">Referensi rasa: <b>energi headline yang tegas dan cepat</b> ala Ussfeed, digabung <b>kedalaman cerita budaya dan fenomena sosial</b> ala Folkative. Yang diambil adalah semangatnya, bukan bentuk logonya, supaya KnowByHours punya wajah sendiri dan aman secara merek.</p>
+    </div>
+    <aside class="strategy" aria-label="Strategi warna">
+      <h3>Warna yang mewakili “tidak tahu → tahu”</h3>
+      <div class="journey">
+        <div class="j1"><span class="j-step">01 · TIDAK TAHU</span><span><b>Gelap & dalam</b><small>Navy / tinta. Misteri, tapi juga kredibel untuk politik dan berita.</small></span></div>
+        <div class="j2"><span class="j-step">02 · PENASARAN</span><span><b>Hangat & memancing</b><small>Coral / jingga. Warna yang bikin jempol berhenti scroll.</small></span></div>
+        <div class="j3"><span class="j-step">03 · TAHU</span><span><b>Terang & lega</b><small>Amber / kuning. Momen “aha!”, optimis, mudah diingat.</small></span></div>
+      </div>
+      <ul>
+        <li><b>Basis gelap yang tenang</b> (60%) bikin nyaman dibaca lama dan terasa terpercaya.</li>
+        <li><b>Satu aksen hangat</b> (10%) jadi pemicu rasa penasaran: tag, highlight, tombol geser.</li>
+        <li><b>Netral terang</b> (30%) untuk ruang napas, supaya konten berat tetap ringan.</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="reco">
+    <svg class="reco-badge o1" style="--sa:#121A3A;--sb:#FFB238;--sc:#EEF1FA" aria-hidden="true"><use href="#s1"/></svg>
+    <div>
+      <h3>Rekomendasi saya: Opsi 1 “Fajar”, Navy Malam + Amber Fajar</h3>
+      <p>Paling langsung menceritakan perubahan <b>gelap jadi terang</b>, cukup serius untuk konten politik, tapi tetap hangat untuk lifestyle dan entertainment. Amber di atas navy juga punya kontras tinggi di feed Instagram dan TikTok yang didominasi foto. Kalau target audiens kamu lebih Gen Z dan ingin tampil lebih “berisik”, Opsi 2 “Stabilo” adalah alternatif terkuat.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Lompat ke opsi">
+  <div class="wrap">
+    <a href="#opsi-1"><svg style="--sa:#121A3A;--sb:#FFB238;--sc:#EEF1FA" aria-hidden="true"><use href="#s1"/></svg>1 · Fajar</a>
+    <a href="#opsi-2"><svg style="--sa:#FFE14D;--sb:#0B0B0C;--sc:#0B0B0C" aria-hidden="true"><use href="#s2"/></svg>2 · Stabilo</a>
+    <a href="#opsi-3"><svg style="--sa:#2433E8;--sb:#FFFFFF;--sc:#FF7A21" aria-hidden="true"><use href="#s3"/></svg>3 · Tanya</a>
+    <a href="#opsi-4"><svg style="--sa:#0E3A3B;--sb:#E6EFEC;--sc:#E9A92E" aria-hidden="true"><use href="#s4"/></svg>4 · Jam Pasir</a>
+    <a href="#opsi-5"><svg style="--sa:#131419;--sb:#FFFFFF" aria-hidden="true"><use href="#s5"/></svg>5 · 24 Jam</a>
+  </div>
+</nav>
+
+<main>
+<!-- ======================= OPSI 1 · FAJAR ======================= -->
+<section class="opt o1" id="opsi-1">
+  <div class="band"><div class="wrap">
+    <div>
+      <div class="kicker">Opsi 1 / 5 · Rekomendasi</div>
+      <h2>Fajar</h2>
+      <p class="concept">Setiap konten adalah matahari terbit kecil: dari gelapnya “nggak tahu” ke terangnya “oh, ternyata begitu”.</p>
+      <div class="moods"><span>Hangat</span><span>Kredibel</span><span>Optimis</span><span>Tenang</span></div>
+    </div>
+    <div class="hero-logo">
+      <div class="lock"><svg aria-hidden="true"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div>
+      <div class="tagline">Dari gelap, jadi terang.</div>
+    </div>
+  </div></div>
+
+  <div class="wrap grid">
+    <article class="blk philo s5">
+      <h3>Filosofi</h3>
+      <p>Simbol matahari setengah terbit di garis cakrawala. Setengah lingkaran berarti proses: kamu belum tahu semuanya, tapi sedang menuju terang. Tiga sinar mewakili tiga lapis konten: <i>fakta, konteks, cerita</i>.</p>
+      <dl>
+        <dt>Simbol</dt><dd>Matahari terbit + cakrawala + pantulan</dd>
+        <dt>Wordmark</dt><dd>“Know” dan “Hours” tebal, “By” tipis sebagai jembatan</dd>
+        <dt>Tagline</dt><dd>Dari gelap, jadi terang.</dd>
+        <dt>Cocok untuk</dt><dd>Media serius yang tetap ramah: politik, edukasi, budaya</dd>
+      </dl>
+    </article>
+
+    <article class="blk s7">
+      <h3>Logo & variasi</h3>
+      <div class="tiles">
+        <div class="tile" style="background:#EEF1FA;--wm-c:#121A3A"><div class="lock"><svg aria-hidden="true"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div><span class="cap" style="color:#121A3A">Primary · terang</span></div>
+        <div class="tile" style="background:#121A3A;--wm-c:#EEF1FA;--sa:#FFB238;--sb:#121A3A;--sc:#121A3A"><div class="lock"><svg aria-hidden="true"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div><span class="cap" style="color:#EEF1FA">Primary · gelap</span></div>
+        <div class="tile" style="background:#FFB238;color:#121A3A"><div class="stack"><svg aria-hidden="true"><use href="#s1"/></svg><span class="wm" style="font-size:20px">Know<em>By</em>Hours</span></div><span class="cap">Stacked</span></div>
+        <div class="tile" style="background:#C9D3F2;color:#121A3A"><div class="app"><svg width="64" height="64" aria-hidden="true"><use href="#s1"/></svg><svg width="40" height="40" aria-hidden="true"><use href="#s1"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#s1"/></svg></div><span class="cap">Avatar / app icon</span></div>
+      </div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Palet warna</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#121A3A;color:#EEF1FA">Primer</div><div class="meta"><b>Malam Ink</b><code>#121A3A</code><span>Background utama, teks. Rasa “belum tahu” dan kredibel.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FFB238;color:#121A3A">Aksen</div><div class="meta"><b>Fajar Amber</b><code>#FFB238</code><span>Momen “aha!”. Highlight, simbol, angka penting.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FF7A59;color:#121A3A">Pemicu</div><div class="meta"><b>Senja Coral</b><code>#FF7A59</code><span>CTA, tombol geser, label “Baru”. Pakai hemat.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#C9D3F2;color:#121A3A">Sekunder</div><div class="meta"><b>Kabut Biru</b><code>#C9D3F2</code><span>Kartu info, latar kutipan, grafik.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#EEF1FA;color:#121A3A">Netral</div><div class="meta"><b>Langit Pagi</b><code>#EEF1FA</code><span>Latar terang, slide teks panjang.</span></div></div>
+      </div>
+      <div class="ratio" aria-hidden="true"><i style="flex:55;background:#121A3A"></i><i style="flex:25;background:#EEF1FA"></i><i style="flex:10;background:#C9D3F2"></i><i style="flex:7;background:#FFB238"></i><i style="flex:3;background:#FF7A59"></i></div>
+      <p class="ratio-legend">Proporsi pemakaian: Ink 55% · Langit 25% · Kabut 10% · Amber 7% · Coral 3%. Gradien fajar (Ink → Coral → Amber) hanya untuk cover seri dan thumbnail video.</p>
+    </article>
+
+    <article class="blk s7">
+      <h3>Tipografi & font</h3>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fd);font-weight:800">Aa</div>
+        <div><h4>Bricolage Grotesque · ExtraBold</h4><p class="use">Display: logo, headline post, judul video. Google Fonts, gratis untuk komersial.</p><p class="sample" style="font-family:var(--fd);font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em">Kenapa “jam karet” jadi kebiasaan kita?</p></div>
+      </div>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fb);font-weight:500">Aa</div>
+        <div><h4>Plus Jakarta Sans · Regular / Bold</h4><p class="use">Body: caption, isi carousel, subtitle. Dirancang oleh desainer Indonesia untuk identitas Jakarta.</p><p class="sample" style="font-family:var(--fb)">Budaya datang terlambat ternyata punya akar sejarah dan sosial yang panjang. Geser untuk tahu ceritanya.</p></div>
+      </div>
+      <div class="scale" style="font-family:var(--fb)">
+        <div><code>H1 · 72/76</code><span style="font-family:var(--fd);font-weight:800;font-size:22px;letter-spacing:-.02em">Headline post</span></div>
+        <div><code>H2 · 40/44</code><span style="font-weight:700;font-size:17px">Subjudul slide</span></div>
+        <div><code>Body · 24/34</code><span>Isi carousel dan caption</span></div>
+        <div><code>Caption · 16/22</code><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Sumber · Kategori</span></div>
+      </div>
+    </article>
+
+    <article class="blk s5">
+      <h3>Simbol & elemen grafis</h3>
+      <div class="sym-hero"><svg aria-hidden="true"><use href="#s1"/></svg><p>Grid 64 px, sudut 16 px. Sinar selalu tiga. Garis pantulan 45% opacity, boleh dihilangkan di ukuran di bawah 24 px.</p></div>
+      <div class="elems">
+        <span style="background:#FFB238;color:#121A3A;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px">BUDAYA</span>
+        <span style="background:#121A3A;color:#FFB238;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px">POLITIK</span>
+        <span style="background:#C9D3F2;color:#121A3A;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px">FAKTA UNIK</span>
+        <span style="background:#FF7A59;color:#121A3A;font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px">Geser →</span>
+      </div>
+      <div class="pattern" style="background:radial-gradient(circle at 50% 100%,#FFB238 0 18%,transparent 19%),radial-gradient(circle at 50% 100%,transparent 0 30%,rgba(255,178,56,.35) 31% 33%,transparent 34%),#121A3A;background-size:56px 36px" aria-label="Pola matahari terbit"></div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Watermark</h3>
+      <div class="wm-wrap">
+        <div class="post">
+          <div class="ph" style="background:radial-gradient(90% 55% at 65% 62%,#FFB238 0%,#FF7A59 28%,#5A3A6E 55%,#121A3A 85%)"></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:42%;background:#0B1028;clip-path:polygon(0 38%,8% 38%,8% 22%,15% 22%,15% 44%,24% 44%,24% 10%,29% 10%,29% 0,33% 0,33% 10%,38% 10%,38% 46%,52% 46%,52% 28%,60% 28%,60% 40%,72% 40%,72% 16%,80% 16%,80% 36%,90% 36%,90% 26%,100% 26%,100% 100%,0 100%)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(11,16,40,.92) 78%)"></div>
+          <div style="position:absolute;top:14px;left:14px;--lk:13px;--wm-c:#EEF1FA;opacity:.92" class="lock"><svg aria-hidden="true" style="--sa:#FFB238;--sb:#121A3A;--sc:#121A3A"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div>
+          <div style="position:absolute;left:18px;right:18px;bottom:20px;display:flex;flex-direction:column;gap:10px">
+            <span style="align-self:flex-start;background:#FFB238;color:#121A3A;font:800 10px/1 var(--fb);letter-spacing:.12em;padding:5px 9px;border-radius:999px">BUDAYA</span>
+            <p style="font-family:var(--fd);font-weight:800;color:#EEF1FA;font-size:27px;line-height:1.02;letter-spacing:-.025em">Kenapa “jam karet” jadi kebiasaan orang Indonesia?</p>
+            <span style="font:600 11px/1 var(--fb);color:#FF7A59">Geser untuk tahu →</span>
+          </div>
+        </div>
+        <div class="wm-specs">
+          <dl style="margin:0;display:grid;gap:12px">
+            <div class="spec"><dt>Posisi</dt><dd>Kiri atas untuk feed & carousel. Kanan bawah untuk video Reels/TikTok, di atas area caption.</dd></div>
+            <div class="spec"><dt>Ukuran</dt><dd>Lebar lockup 22–26% lebar kanvas (± 260 px di 1080×1350). Minimum simbol 40 px.</dd></div>
+            <div class="spec"><dt>Opacity</dt><dd>90–100% di foto gelap. Video: 70%, versi monokrom putih.</dd></div>
+            <div class="spec"><dt>Area aman</dt><dd>Jarak dari tepi = tinggi simbol × 0,5.</dd></div>
+          </dl>
+          <div class="wm-variants">
+            <div style="background:#121A3A"><div class="lock" style="--wm-c:#EEF1FA"><svg aria-hidden="true" style="--sa:#FFB238;--sb:#121A3A;--sc:#121A3A"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+            <div style="background:#3A3F55"><div class="lock" style="--wm-c:#FFFFFF;opacity:.7"><svg aria-hidden="true" style="--sa:#FFFFFF;--sb:#3A3F55;--sc:#3A3F55"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+            <div style="background:#EEF1FA"><div class="lock" style="--wm-c:#121A3A"><svg aria-hidden="true"><use href="#s1"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= OPSI 2 · STABILO ======================= -->
+<section class="opt o2" id="opsi-2">
+  <div class="band"><div class="wrap">
+    <div>
+      <div class="kicker">Opsi 2 / 5</div>
+      <h2>Stabilo</h2>
+      <p class="concept">Tahu itu seperti men-stabilo kalimat penting. Hitam-putih yang tegas, satu warna kuning yang langsung menarik mata.</p>
+      <div class="moods"><span>Berani</span><span>Cepat</span><span>Gen Z</span><span>Newsy</span></div>
+    </div>
+    <div class="hero-logo">
+      <div class="lock"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm"><span class="hl">Know</span><em>By</em>Hours</span></div>
+      <div class="tagline">Yang penting, kami tandai.</div>
+    </div>
+  </div></div>
+
+  <div class="wrap grid">
+    <article class="blk philo s5">
+      <h3>Filosofi</h3>
+      <p>Kata “KNOW” selalu berada di atas sapuan stabilo yang sedikit miring, seperti ditandai tangan. Simbol “K” dengan satu kotak kecil di pojok, mirip titik notifikasi: ada hal baru yang perlu kamu tahu.</p>
+      <dl>
+        <dt>Simbol</dt><dd>Huruf K kondens + kotak notifikasi</dd>
+        <dt>Wordmark</dt><dd>Anton uppercase, “KNOW” di-highlight</dd>
+        <dt>Tagline</dt><dd>Yang penting, kami tandai.</dd>
+        <dt>Cocok untuk</dt><dd>Fakta unik, fenomena viral, entertainment, berita cepat</dd>
+      </dl>
+    </article>
+
+    <article class="blk s7">
+      <h3>Logo & variasi</h3>
+      <div class="tiles">
+        <div class="tile" style="background:#FFFFFF;--wm-c:#0B0B0C;border:1px solid var(--line)"><div class="lock"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm"><span class="hl">Know</span>ByHours</span></div><span class="cap" style="color:#0B0B0C">Primary · terang</span></div>
+        <div class="tile" style="background:#0B0B0C;--wm-c:#FFFFFF"><div class="lock"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm"><span class="hl">Know</span>ByHours</span></div><span class="cap" style="color:#FFFFFF">Primary · gelap</span></div>
+        <div class="tile" style="background:#FFE14D;color:#0B0B0C;--sa:#0B0B0C;--sb:#FFE14D;--sc:#FFE14D"><div class="stack"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm" style="font-size:22px">KnowByHours</span></div><span class="cap">Stacked</span></div>
+        <div class="tile" style="background:#8A8A8F;color:#FFFFFF"><div class="app"><svg width="64" height="64" aria-hidden="true"><use href="#s2"/></svg><svg width="40" height="40" aria-hidden="true"><use href="#s2"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#s2"/></svg></div><span class="cap">Avatar / app icon</span></div>
+      </div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Palet warna</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0B0B0C;color:#FFE14D">Primer</div><div class="meta"><b>Tinta Hitam</b><code>#0B0B0C</code><span>Teks, latar headline, frame.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FFE14D;color:#0B0B0C">Aksen</div><div class="meta"><b>Stabilo Kuning</b><code>#FFE14D</code><span>Highlight kata kunci, simbol, tag kategori.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FFFFFF;color:#0B0B0C;box-shadow:inset 0 -1px 0 var(--line)">Netral</div><div class="meta"><b>Kertas Putih</b><code>#FFFFFF</code><span>Slide teks, thread, infografik.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#8A8A8F;color:#FFFFFF">Pendukung</div><div class="meta"><b>Abu Arsip</b><code>#8A8A8F</code><span>Sumber, tanggal, foto monokrom.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#2F5BFF;color:#FFFFFF">Spesial</div><div class="meta"><b>Biru Tautan</b><code>#2F5BFF</code><span>Hanya untuk “Baca selengkapnya” & link.</span></div></div>
+      </div>
+      <div class="ratio" aria-hidden="true"><i style="flex:45;background:#0B0B0C"></i><i style="flex:30;background:#FFFFFF"></i><i style="flex:15;background:#FFE14D"></i><i style="flex:8;background:#8A8A8F"></i><i style="flex:2;background:#2F5BFF"></i></div>
+      <p class="ratio-legend">Proporsi: Hitam 45% · Putih 30% · Kuning 15% · Abu 8% · Biru 2%. Foto selalu diolah hitam-putih supaya kuning jadi satu-satunya warna yang “berbunyi”.</p>
+    </article>
+
+    <article class="blk s7">
+      <h3>Tipografi & font</h3>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fd);text-transform:uppercase">Aa</div>
+        <div><h4>Anton · Regular</h4><p class="use">Display: logo, headline uppercase. Rapat dan kondens, muat banyak kata di satu slide.</p><p class="sample" style="font-family:var(--fd);font-size:26px;line-height:1.05;text-transform:uppercase">Indonesia punya <span class="hl">718 bahasa daerah</span></p></div>
+      </div>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fb);font-weight:600">Aa</div>
+        <div><h4>Archivo · Regular / SemiBold / ExtraBold</h4><p class="use">Body: isi carousel, caption, subtitle video.</p><p class="sample" style="font-family:var(--fb)">Menurut Badan Bahasa, jumlah ini terus diperbarui. Papua menyumbang lebih dari 400 bahasa.</p></div>
+      </div>
+      <div class="scale" style="font-family:var(--fb)">
+        <div><code>H1 · 96/92</code><span style="font-family:var(--fd);font-size:24px;text-transform:uppercase">Headline post</span></div>
+        <div><code>H2 · 44/48</code><span style="font-weight:800;font-size:17px">Subjudul slide</span></div>
+        <div><code>Body · 26/36</code><span>Isi carousel dan caption</span></div>
+        <div><code>Caption · 16/20</code><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800">Sumber · Kategori</span></div>
+      </div>
+    </article>
+
+    <article class="blk s5">
+      <h3>Simbol & elemen grafis</h3>
+      <div class="sym-hero"><svg aria-hidden="true"><use href="#s2"/></svg><p>Sudut 6 px, sengaja tajam. Kotak notifikasi selalu di kanan atas, sebesar 1/8 sisi tile.</p></div>
+      <div class="elems" style="font-family:var(--fb)">
+        <span style="background:#FFE14D;color:#0B0B0C;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px">FAKTA UNIK</span>
+        <span style="background:#0B0B0C;color:#FFE14D;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px">VIRAL</span>
+        <span style="border:2px solid #0B0B0C;background:#FFFFFF;color:#0B0B0C;font-weight:800;font-size:11px;letter-spacing:.1em;padding:3px 10px">POLITIK</span>
+        <span style="font-family:var(--fd);font-size:20px;text-transform:uppercase;color:var(--fg)"><span class="hl">Swipe</span> ›››</span>
+      </div>
+      <div class="pattern" style="background:repeating-linear-gradient(176deg,#0B0B0C 0 14px,#FFE14D 14px 30px,#0B0B0C 30px 44px)" aria-label="Pola sapuan stabilo"></div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Watermark</h3>
+      <div class="wm-wrap">
+        <div class="post">
+          <div class="ph" style="background:radial-gradient(70% 50% at 30% 30%,#9a9a9a,transparent 70%),radial-gradient(60% 60% at 80% 60%,#6b6b6b,transparent 70%),linear-gradient(160deg,#4a4a4a,#111)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,.85) 75%)"></div>
+          <div style="position:absolute;top:14px;left:14px;background:#FFE14D;color:#0B0B0C;font:800 10px/1 var(--fb);letter-spacing:.12em;padding:6px 9px">FAKTA UNIK</div>
+          <div style="position:absolute;left:16px;right:16px;bottom:46px">
+            <p style="font-family:var(--fd);color:#FFFFFF;font-size:34px;line-height:1.02;text-transform:uppercase">Indonesia punya <span class="hl">718 bahasa daerah</span>. Kamu bisa berapa?</p>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center"><div class="lock" style="--lk:12px;--wm-c:#FFFFFF"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm" style="text-transform:uppercase"><span class="hl">Know</span>ByHours</span></div></div>
+        </div>
+        <div class="wm-specs">
+          <dl style="margin:0;display:grid;gap:12px">
+            <div class="spec"><dt>Posisi</dt><dd>Tengah bawah untuk feed, menjadi “tanda tangan” di setiap post. Video: kanan atas, simbol saja.</dd></div>
+            <div class="spec"><dt>Ukuran</dt><dd>Lebar lockup 20% kanvas. Simbol-saja minimum 48 px.</dd></div>
+            <div class="spec"><dt>Opacity</dt><dd>100% di feed (highlight tidak boleh transparan). Video: 80%.</dd></div>
+            <div class="spec"><dt>Aturan</dt><dd>Jangan taruh watermark di atas area kuning; pindah ke versi hitam.</dd></div>
+          </dl>
+          <div class="wm-variants">
+            <div style="background:#0B0B0C"><div class="lock" style="--wm-c:#FFFFFF"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm" style="text-transform:uppercase"><span class="hl">Know</span>ByHours</span></div></div>
+            <div style="background:#FFE14D"><div class="lock" style="--wm-c:#0B0B0C"><svg aria-hidden="true" style="--sa:#0B0B0C;--sb:#FFE14D;--sc:#FFE14D"><use href="#s2"/></svg><span class="wm" style="text-transform:uppercase">KnowByHours</span></div></div>
+            <div style="background:#FFFFFF;border:1px solid var(--line)"><div class="lock" style="--wm-c:#0B0B0C"><svg aria-hidden="true"><use href="#s2"/></svg><span class="wm" style="text-transform:uppercase"><span class="hl">Know</span>ByHours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= OPSI 3 · TANYA ======================= -->
+<section class="opt o3" id="opsi-3">
+  <div class="band"><div class="wrap">
+    <div>
+      <div class="kicker">Opsi 3 / 5</div>
+      <h2>Tanya</h2>
+      <p class="concept">Tanda tanya dan tanda seru digabung jadi satu simbol: rasa penasaran yang langsung dijawab. Biru kobalt untuk “tahu”, jingga untuk “tanya”.</p>
+      <div class="moods"><span>Playful</span><span>Ingin tahu</span><span>Ramah</span><span>Modern</span></div>
+    </div>
+    <div class="hero-logo">
+      <div class="lock" style="--wm-c:#17133A"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div>
+      <div class="tagline">Dari tanya, jadi tahu.</div>
+    </div>
+  </div></div>
+
+  <div class="wrap grid">
+    <article class="blk philo s5">
+      <h3>Filosofi</h3>
+      <p>Simbol interrobang (‽): lengkung jingga adalah pertanyaan, batang dan titik biru adalah jawabannya. Bentuk lingkaran penuh bikin avatar terasa ramah dan mudah dikenali di kolom komentar.</p>
+      <dl>
+        <dt>Simbol</dt><dd>Interrobang ?! dua warna dalam lingkaran</dd>
+        <dt>Wordmark</dt><dd>Unbounded huruf kecil, “by” jingga</dd>
+        <dt>Tagline</dt><dd>Dari tanya, jadi tahu.</dd>
+        <dt>Cocok untuk</dt><dd>Edukasi, wawasan, format tanya-jawab, sains populer</dd>
+      </dl>
+    </article>
+
+    <article class="blk s7">
+      <h3>Logo & variasi</h3>
+      <div class="tiles">
+        <div class="tile" style="background:#E7E6FF;--wm-c:#17133A"><div class="lock"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div><span class="cap" style="color:#17133A">Primary · terang</span></div>
+        <div class="tile" style="background:#17133A;--wm-c:#FFFFFF"><div class="lock"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div><span class="cap" style="color:#FFFFFF">Primary · gelap</span></div>
+        <div class="tile" style="background:#2433E8;color:#FFFFFF;--sa:#FFFFFF;--sb:#2433E8;--sc:#FF7A21"><div class="stack"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm" style="font-size:17px">know<em>by</em>hours</span></div><span class="cap">Stacked</span></div>
+        <div class="tile" style="background:#FF7A21;color:#17133A;--sa:#17133A;--sb:#FFFFFF;--sc:#FF7A21"><div class="app"><svg width="64" height="64" aria-hidden="true"><use href="#s3"/></svg><svg width="40" height="40" aria-hidden="true"><use href="#s3"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#s3"/></svg></div><span class="cap">Avatar / app icon</span></div>
+      </div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Palet warna</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#2433E8;color:#FFFFFF">Primer</div><div class="meta"><b>Kobalt Tahu</b><code>#2433E8</code><span>Simbol, judul, latar slide jawaban.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FF7A21;color:#17133A">Aksen</div><div class="meta"><b>Jingga Tanya</b><code>#FF7A21</code><span>Pertanyaan, hook slide pertama, tombol.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E7E6FF;color:#17133A">Netral</div><div class="meta"><b>Lavender Kabut</b><code>#E7E6FF</code><span>Latar utama, nyaman di mata.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#17133A;color:#E7E6FF">Teks</div><div class="meta"><b>Tinta Ungu</b><code>#17133A</code><span>Teks body, versi gelap.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FFFFFF;color:#17133A;box-shadow:inset 0 -1px 0 var(--line)">Ruang</div><div class="meta"><b>Putih</b><code>#FFFFFF</code><span>Kartu, kutipan, infografik.</span></div></div>
+      </div>
+      <div class="ratio" aria-hidden="true"><i style="flex:40;background:#E7E6FF"></i><i style="flex:25;background:#2433E8"></i><i style="flex:20;background:#17133A"></i><i style="flex:10;background:#FF7A21"></i><i style="flex:5;background:#FFFFFF"></i></div>
+      <p class="ratio-legend">Proporsi: Lavender 40% · Kobalt 25% · Tinta 20% · Jingga 10% · Putih 5%. Slide pertama boleh dominan jingga (pertanyaan), slide terakhir dominan kobalt (jawaban).</p>
+    </article>
+
+    <article class="blk s7">
+      <h3>Tipografi & font</h3>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fd);font-weight:700">Aa</div>
+        <div><h4>Unbounded · Medium / Bold / Black</h4><p class="use">Display: logo, headline. Bentuknya lebar dan membulat, terasa ramah.</p><p class="sample" style="font-family:var(--fd);font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.02em">Kenapa waktu terasa lebih cepat saat dewasa?</p></div>
+      </div>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fb);font-weight:600">Aa</div>
+        <div><h4>Manrope · Regular / SemiBold / ExtraBold</h4><p class="use">Body: penjelasan, caption, subtitle.</p><p class="sample" style="font-family:var(--fb)">Saat kecil, satu tahun adalah porsi besar dari seluruh hidupmu. Semakin dewasa, porsinya makin kecil.</p></div>
+      </div>
+      <div class="scale" style="font-family:var(--fb)">
+        <div><code>H1 · 64/72</code><span style="font-family:var(--fd);font-weight:700;font-size:19px;letter-spacing:-.02em">Headline post</span></div>
+        <div><code>H2 · 36/44</code><span style="font-weight:800;font-size:17px">Subjudul slide</span></div>
+        <div><code>Body · 24/34</code><span>Isi carousel dan caption</span></div>
+        <div><code>Caption · 16/22</code><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800">Sumber · Kategori</span></div>
+      </div>
+    </article>
+
+    <article class="blk s5">
+      <h3>Simbol & elemen grafis</h3>
+      <div class="sym-hero"><svg aria-hidden="true"><use href="#s3"/></svg><p>Ketebalan garis = 1/10 diameter. Lengkung tanya selalu jingga; batang dan titik selalu biru atau putih.</p></div>
+      <div class="elems" style="font-family:var(--fb)">
+        <span style="background:#2433E8;color:#FFFFFF;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 11px;border-radius:999px">WAWASAN</span>
+        <span style="background:#FF7A21;color:#17133A;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 11px;border-radius:999px">EDUKASI</span>
+        <span style="background:#E7E6FF;color:#17133A;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 11px;border-radius:999px">CERITA</span>
+        <span style="background:#17133A;color:#FFFFFF;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px">Jawabannya di slide 5 →</span>
+      </div>
+      <div class="pattern" style="background:radial-gradient(circle at 25% 50%,#FF7A21 0 7px,transparent 8px),radial-gradient(circle at 75% 50%,#2433E8 0 7px,transparent 8px),#E7E6FF;background-size:44px 30px" aria-label="Pola titik tanya dan jawab"></div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Watermark</h3>
+      <div class="wm-wrap">
+        <div class="post" style="background:#E7E6FF">
+          <svg aria-hidden="true" style="position:absolute;right:-90px;bottom:-60px;width:280px;height:280px;opacity:.14;--sa:transparent;--sb:#2433E8;--sc:#FF7A21"><use href="#s3"/></svg>
+          <div style="position:absolute;top:14px;right:14px;--lk:12px;--wm-c:#17133A" class="lock"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div>
+          <div style="position:absolute;left:18px;right:18px;top:72px;display:flex;flex-direction:column;gap:14px">
+            <span style="align-self:flex-start;background:#2433E8;color:#FFFFFF;font:800 10px/1 var(--fb);letter-spacing:.12em;padding:6px 10px;border-radius:999px">WAWASAN</span>
+            <p style="font-family:var(--fd);font-weight:700;color:#17133A;font-size:27px;line-height:1.12;letter-spacing:-.03em">Kenapa waktu terasa lebih cepat saat kita dewasa<span style="color:#FF7A21">?</span></p>
+          </div>
+          <div style="position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font:600 11px/1 var(--fb);color:#17133A;opacity:.7">1 / 6</span>
+            <span style="background:#FF7A21;color:#17133A;font:800 12px/1 var(--fb);padding:9px 14px;border-radius:999px">Cari tahu →</span>
+          </div>
+        </div>
+        <div class="wm-specs">
+          <dl style="margin:0;display:grid;gap:12px">
+            <div class="spec"><dt>Posisi</dt><dd>Kanan atas untuk feed. Video: simbol bulat saja di kanan atas, seperti stiker.</dd></div>
+            <div class="spec"><dt>Ukuran</dt><dd>Lebar lockup 24% kanvas. Simbol-saja 56–72 px di video 1080×1920.</dd></div>
+            <div class="spec"><dt>Opacity</dt><dd>100% di latar polos. 85% di atas foto, dengan simbol tetap penuh.</dd></div>
+            <div class="spec"><dt>Aturan</dt><dd>Simbol besar transparan (15%) boleh dipakai sebagai ornamen latar, maksimal satu per slide.</dd></div>
+          </dl>
+          <div class="wm-variants">
+            <div style="background:#E7E6FF"><div class="lock" style="--wm-c:#17133A"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+            <div style="background:#17133A"><div class="lock" style="--wm-c:#FFFFFF"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+            <div style="background:#2433E8"><div class="lock" style="--wm-c:#FFFFFF;--sa:#FFFFFF;--sb:#2433E8;--sc:#FF7A21"><svg aria-hidden="true"><use href="#s3"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= OPSI 4 · JAM PASIR ======================= -->
+<section class="opt o4" id="opsi-4">
+  <div class="band"><div class="wrap">
+    <div>
+      <div class="kicker">Opsi 4 / 5</div>
+      <h2>Jam Pasir</h2>
+      <p class="concept">Pengetahuan tidak datang sekaligus. Ia mengendap butir demi butir, jam demi jam. Nuansa rempah dan daun pandan untuk cerita budaya yang dalam.</p>
+      <div class="moods"><span>Bercerita</span><span>Berbudaya</span><span>Hangat</span><span>Matang</span></div>
+    </div>
+    <div class="hero-logo">
+      <div class="lock" style="--wm-c:#E6EFEC"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div>
+      <div class="tagline">Pelan-pelan, jadi paham.</div>
+    </div>
+  </div></div>
+
+  <div class="wrap grid">
+    <article class="blk philo s5">
+      <h3>Filosofi</h3>
+      <p>Jam pasir menghubungkan nama “ByHours” dengan proses belajar. Ruang atas yang hampir kosong adalah rasa ingin tahu; tumpukan kunyit di bawah adalah pengetahuan yang sudah kamu kumpulkan.</p>
+      <dl>
+        <dt>Simbol</dt><dd>Jam pasir dengan pasir kunyit yang menumpuk</dd>
+        <dt>Wordmark</dt><dd>Serif display, “By” miring sebagai suara bercerita</dd>
+        <dt>Tagline</dt><dd>Pelan-pelan, jadi paham.</dd>
+        <dt>Cocok untuk</dt><dd>Budaya, sejarah, fenomena sosial, cerita panjang</dd>
+      </dl>
+    </article>
+
+    <article class="blk s7">
+      <h3>Logo & variasi</h3>
+      <div class="tiles">
+        <div class="tile" style="background:#E6EFEC;--wm-c:#0E3A3B"><div class="lock"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div><span class="cap" style="color:#0E3A3B">Primary · terang</span></div>
+        <div class="tile" style="background:#0E3A3B;--wm-c:#E6EFEC;--sa:#E9A92E;--sb:#0E3A3B;--sc:#FFFFFF"><div class="lock"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div><span class="cap" style="color:#E6EFEC">Primary · gelap</span></div>
+        <div class="tile" style="background:#E9A92E;color:#0E3A3B"><div class="stack"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm" style="font-size:24px">Know<em>By</em>Hours</span></div><span class="cap">Stacked</span></div>
+        <div class="tile" style="background:#5FB08E;color:#0E3A3B"><div class="app"><svg width="64" height="64" aria-hidden="true"><use href="#s4"/></svg><svg width="40" height="40" aria-hidden="true"><use href="#s4"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#s4"/></svg></div><span class="cap">Avatar / app icon</span></div>
+      </div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Palet warna</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0E3A3B;color:#E6EFEC">Primer</div><div class="meta"><b>Teal Dalam</b><code>#0E3A3B</code><span>Latar utama, simbol, teks besar.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E9A92E;color:#0E3A3B">Aksen</div><div class="meta"><b>Kunyit</b><code>#E9A92E</code><span>Pengetahuan: angka, highlight, tag.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#5FB08E;color:#0E3A3B">Sekunder</div><div class="meta"><b>Daun Pandan</b><code>#5FB08E</code><span>Grafik, peta, label kategori.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E6EFEC;color:#0E3A3B">Netral</div><div class="meta"><b>Embun</b><code>#E6EFEC</code><span>Latar terang, slide teks panjang.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#1B1F1E;color:#E6EFEC">Teks</div><div class="meta"><b>Arang</b><code>#1B1F1E</code><span>Body text, overlay foto.</span></div></div>
+      </div>
+      <div class="ratio" aria-hidden="true"><i style="flex:45;background:#0E3A3B"></i><i style="flex:30;background:#E6EFEC"></i><i style="flex:10;background:#1B1F1E"></i><i style="flex:10;background:#E9A92E"></i><i style="flex:5;background:#5FB08E"></i></div>
+      <p class="ratio-legend">Proporsi: Teal 45% · Embun 30% · Arang 10% · Kunyit 10% · Pandan 5%. Foto diberi tone hangat, bayangan ke arah teal.</p>
+    </article>
+
+    <article class="blk s7">
+      <h3>Tipografi & font</h3>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fd)">A<i>a</i></div>
+        <div><h4>DM Serif Display · Regular / Italic</h4><p class="use">Display: logo, judul cerita. Kontras tebal-tipis memberi rasa editorial dan bercerita.</p><p class="sample" style="font-family:var(--fd);font-size:25px;line-height:1.1">Rebo Wekasan, <i>tolak bala</i> di Rabu terakhir Safar</p></div>
+      </div>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fb);font-weight:500">Aa</div>
+        <div><h4>DM Sans · Regular / Medium / Bold</h4><p class="use">Body: narasi carousel, caption, subtitle.</p><p class="sample" style="font-family:var(--fb)">Di sebagian daerah Jawa dan Sunda, masyarakat berdoa bersama dan berbagi makanan untuk memohon keselamatan.</p></div>
+      </div>
+      <div class="scale" style="font-family:var(--fb)">
+        <div><code>H1 · 68/72</code><span style="font-family:var(--fd);font-size:22px">Judul cerita</span></div>
+        <div><code>H2 · 36/42</code><span style="font-family:var(--fd);font-style:italic;font-size:18px">Kutipan / subjudul</span></div>
+        <div><code>Body · 24/36</code><span>Narasi carousel dan caption</span></div>
+        <div><code>Caption · 15/20</code><span style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700">Baca 3 menit · Budaya</span></div>
+      </div>
+    </article>
+
+    <article class="blk s5">
+      <h3>Simbol & elemen grafis</h3>
+      <div class="sym-hero"><svg aria-hidden="true"><use href="#s4"/></svg><p>Pasir di bawah boleh dianimasikan naik untuk intro video (0,8 detik). Tutup atas dan bawah selalu sama lebar.</p></div>
+      <div class="elems" style="font-family:var(--fb)">
+        <span style="background:#E9A92E;color:#0E3A3B;font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:4px">BUDAYA</span>
+        <span style="background:#5FB08E;color:#0E3A3B;font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:4px">SEJARAH</span>
+        <span style="background:#0E3A3B;color:#E6EFEC;font-weight:700;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:4px">FENOMENA SOSIAL</span>
+        <span style="font-family:var(--fd);font-style:italic;font-size:17px;color:var(--fg)">Baca 3 menit</span>
+      </div>
+      <div class="pattern" style="background:linear-gradient(135deg,transparent 0 46%,#E9A92E 46% 54%,transparent 54%) 0 0/28px 28px,linear-gradient(45deg,transparent 0 46%,rgba(95,176,142,.7) 46% 54%,transparent 54%) 0 0/28px 28px,#0E3A3B" aria-label="Pola anyaman"></div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Watermark</h3>
+      <div class="wm-wrap">
+        <div class="post">
+          <div class="ph" style="background:radial-gradient(45% 35% at 70% 30%,rgba(233,169,46,.85),transparent 70%),radial-gradient(60% 50% at 25% 65%,#2C5E58,transparent 75%),linear-gradient(170deg,#1E4A47,#0A2526)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,37,38,.95) 80%)"></div>
+          <div style="position:absolute;left:18px;right:18px;bottom:52px;display:flex;flex-direction:column;gap:10px">
+            <span style="font:700 10px/1 var(--fb);letter-spacing:.14em;color:#E9A92E">BUDAYA · JAWA & SUNDA</span>
+            <p style="font-family:var(--fd);color:#E6EFEC;font-size:29px;line-height:1.05">Rebo Wekasan: <i>tolak bala</i> di Rabu terakhir bulan Safar</p>
+          </div>
+          <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center">
+            <div class="lock" style="--lk:12px;--wm-c:#E6EFEC;opacity:.9;--sa:#E9A92E;--sb:#0E3A3B;--sc:#FFFFFF"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div>
+            <span style="font:500 11px/1 var(--fb);color:#E6EFEC;opacity:.75">Baca 3 menit</span>
+          </div>
+        </div>
+        <div class="wm-specs">
+          <dl style="margin:0;display:grid;gap:12px">
+            <div class="spec"><dt>Posisi</dt><dd>Kiri bawah, sejajar baris info baca. Video: kiri atas, ikut alur baca dari atas.</dd></div>
+            <div class="spec"><dt>Ukuran</dt><dd>Lebar lockup 22% kanvas. Minimum simbol 36 px.</dd></div>
+            <div class="spec"><dt>Opacity</dt><dd>90% di atas foto. Versi Embun (terang) di latar gelap, versi Teal di latar terang.</dd></div>
+            <div class="spec"><dt>Aturan</dt><dd>Jangan pakai di atas area kunyit yang luas; gunakan simbol tile Teal.</dd></div>
+          </dl>
+          <div class="wm-variants">
+            <div style="background:#0E3A3B"><div class="lock" style="--wm-c:#E6EFEC;--sa:#E9A92E;--sb:#0E3A3B;--sc:#FFFFFF"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+            <div style="background:#E6EFEC"><div class="lock" style="--wm-c:#0E3A3B"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+            <div style="background:#E9A92E"><div class="lock" style="--wm-c:#0E3A3B"><svg aria-hidden="true"><use href="#s4"/></svg><span class="wm">Know<em>By</em>Hours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= OPSI 5 · 24 JAM ======================= -->
+<section class="opt o5" id="opsi-5">
+  <div class="band"><div class="wrap">
+    <div>
+      <div class="kicker">Opsi 5 / 5</div>
+      <h2>24 Jam</h2>
+      <p class="concept">Satu dial jam, delapan warna pilar konten. Setiap jam ada hal baru untuk diketahui, dan audiens langsung kenal topik dari warnanya.</p>
+      <div class="moods"><span>Sistematis</span><span>Dinamis</span><span>Penuh warna</span><span>Skalabel</span></div>
+    </div>
+    <div class="hero-logo">
+      <div class="lock" style="--wm-c:#F6F7F9"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div>
+      <div class="tagline">Setiap jam, satu hal baru.</div>
+    </div>
+  </div></div>
+
+  <div class="wrap grid">
+    <article class="blk philo s5">
+      <h3>Filosofi</h3>
+      <p>Cincin terbagi delapan segmen, masing-masing pilar konten. Jarum jam menunjuk ke arah “sekarang”. Ini sistem identitas yang tumbuh: tiap kategori punya warnanya sendiri, tapi semuanya tetap satu keluarga.</p>
+      <dl>
+        <dt>Simbol</dt><dd>Dial 8 segmen + jarum jam</dd>
+        <dt>Wordmark</dt><dd>Syne huruf kecil, “by” setengah transparan</dd>
+        <dt>Tagline</dt><dd>Setiap jam, satu hal baru.</dd>
+        <dt>Cocok untuk</dt><dd>Media multi-topik dengan banyak seri konten rutin</dd>
+      </dl>
+    </article>
+
+    <article class="blk s7">
+      <h3>Logo & variasi</h3>
+      <div class="tiles">
+        <div class="tile" style="background:#F6F7F9;--wm-c:#131419;border:1px solid var(--line)"><div class="lock"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div><span class="cap" style="color:#131419">Primary · terang</span></div>
+        <div class="tile" style="background:#131419;--wm-c:#F6F7F9;--sa:#F6F7F9;--sb:#131419"><div class="lock"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div><span class="cap" style="color:#F6F7F9">Primary · gelap</span></div>
+        <div class="tile" style="background:#2F6BDB;color:#FFFFFF;--sa:#FFFFFF;--sb:#131419"><div class="stack"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm" style="font-size:20px">know<em>by</em>hours</span></div><span class="cap">Stacked</span></div>
+        <div class="tile" style="background:#D9961A;color:#131419"><div class="app"><svg width="64" height="64" aria-hidden="true"><use href="#s5"/></svg><svg width="40" height="40" aria-hidden="true"><use href="#s5"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#s5"/></svg></div><span class="cap">Avatar / app icon</span></div>
+      </div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Palet warna</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#131419;color:#F6F7F9">Primer</div><div class="meta"><b>Arang Malam</b><code>#131419</code><span>Teks, latar video, simbol.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#F6F7F9;color:#131419;box-shadow:inset 0 -1px 0 var(--line)">Netral</div><div class="meta"><b>Kapur</b><code>#F6F7F9</code><span>Latar utama feed.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#2F6BDB;color:#FFFFFF">Pilar</div><div class="meta"><b>Biru Wawasan</b><code>#2F6BDB</code><span>Warna “master” saat butuh satu aksen.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#D23B3B;color:#FFFFFF">Pilar</div><div class="meta"><b>Merah Politik</b><code>#D23B3B</code><span>Contoh warna kategori.</span></div></div>
+        <div class="sw"><div class="chip" style="background:#D9961A;color:#131419">Pilar</div><div class="meta"><b>Ochre Budaya</b><code>#D9961A</code><span>Contoh warna kategori.</span></div></div>
+      </div>
+      <div class="label">Sistem warna 8 pilar konten</div>
+      <div class="pillar-grid">
+        <div><i style="background:#2F6BDB"></i><span>Wawasan & Edukasi <code>#2F6BDB</code></span></div>
+        <div><i style="background:#D9961A"></i><span>Budaya <code>#D9961A</code></span></div>
+        <div><i style="background:#14A08C"></i><span>Fenomena Sosial <code>#14A08C</code></span></div>
+        <div><i style="background:#7A4FE0"></i><span>Fakta Unik <code>#7A4FE0</code></span></div>
+        <div><i style="background:#3E9B47"></i><span>Cerita Menarik <code>#3E9B47</code></span></div>
+        <div><i style="background:#D23B3B"></i><span>Politik <code>#D23B3B</code></span></div>
+        <div><i style="background:#E2639C"></i><span>Lifestyle <code>#E2639C</code></span></div>
+        <div><i style="background:#F0762B"></i><span>Entertainment <code>#F0762B</code></span></div>
+      </div>
+      <div class="ratio" aria-hidden="true"><i style="flex:50;background:#F6F7F9"></i><i style="flex:35;background:#131419"></i><i style="flex:15;background:linear-gradient(90deg,#2F6BDB,#D9961A,#14A08C,#7A4FE0,#3E9B47,#D23B3B,#E2639C,#F0762B)"></i></div>
+      <p class="ratio-legend">Proporsi: Kapur 50% · Arang 35% · satu warna pilar 15%. Satu post hanya memakai satu warna pilar, sesuai kategorinya.</p>
+    </article>
+
+    <article class="blk s7">
+      <h3>Tipografi & font</h3>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fd);font-weight:800">Aa</div>
+        <div><h4>Syne · Bold / ExtraBold</h4><p class="use">Display: logo, headline. Karakter unik dan sedikit eksentrik, tetap terbaca.</p><p class="sample" style="font-family:var(--fd);font-weight:800;font-size:23px;line-height:1.1">FOMO konser: kenapa tiket ludes dalam hitungan menit?</p></div>
+      </div>
+      <div class="type-row">
+        <div class="aa" style="font-family:var(--fb);font-weight:400">Aa</div>
+        <div><h4>Sora · Regular / SemiBold</h4><p class="use">Body: isi carousel, caption. Utility: JetBrains Mono untuk jam tayang dan sumber.</p><p class="sample" style="font-family:var(--fb)">War tiket bukan cuma soal fans, tapi juga soal calo, bot, dan sistem antrean.</p><p class="sample mono" style="font-size:12px;color:var(--muted)">19.00 WIB · FENOMENA SOSIAL · SUMBER: KBH RISET</p></div>
+      </div>
+      <div class="scale" style="font-family:var(--fb)">
+        <div><code>H1 · 64/70</code><span style="font-family:var(--fd);font-weight:800;font-size:20px">Headline post</span></div>
+        <div><code>H2 · 34/42</code><span style="font-weight:600;font-size:17px">Subjudul slide</span></div>
+        <div><code>Body · 24/34</code><span>Isi carousel dan caption</span></div>
+        <div><code>Meta · 14/18</code><span class="mono" style="font-size:12px">19.00 WIB · KATEGORI</span></div>
+      </div>
+    </article>
+
+    <article class="blk s5">
+      <h3>Simbol & elemen grafis</h3>
+      <div class="sym-hero"><svg aria-hidden="true"><use href="#s5"/></svg><p>Urutan warna searah jarum jam selalu tetap. Jarum boleh diputar sesuai jam tayang konten sebagai elemen “live”.</p></div>
+      <div class="elems" style="font-family:var(--fb)">
+        <span style="background:#14A08C;color:#FFFFFF;font-weight:600;font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:6px">FENOMENA SOSIAL</span>
+        <span style="background:#7A4FE0;color:#FFFFFF;font-weight:600;font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:6px">FAKTA UNIK</span>
+        <span style="background:#E2639C;color:#131419;font-weight:600;font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:6px">LIFESTYLE</span>
+        <span class="mono" style="font-size:12px;color:var(--fg);border:1px solid var(--line);padding:4px 8px;border-radius:6px">⏱ 19.00 WIB</span>
+      </div>
+      <div class="pattern" style="background:conic-gradient(from 0deg,#2F6BDB 0 12.5%,#D9961A 0 25%,#14A08C 0 37.5%,#7A4FE0 0 50%,#3E9B47 0 62.5%,#D23B3B 0 75%,#E2639C 0 87.5%,#F0762B 0) 0 0/42px 42px" aria-label="Pola dial warna"></div>
+    </article>
+
+    <article class="blk s12">
+      <h3>Watermark</h3>
+      <div class="wm-wrap">
+        <div class="post" style="background:#F6F7F9">
+          <div style="position:absolute;left:0;right:0;top:0;height:46%;background:radial-gradient(40% 50% at 30% 60%,rgba(255,255,255,.35),transparent 70%),linear-gradient(150deg,#1DBBA4,#0E6F62)"></div>
+          <div style="position:absolute;left:0;right:0;top:46%;height:6px;background:#14A08C"></div>
+          <div style="position:absolute;left:18px;right:18px;top:calc(46% + 22px);display:flex;flex-direction:column;gap:10px">
+            <span class="mono" style="font-size:10px;letter-spacing:.06em;color:#14A08C;font-weight:600">19.00 WIB · FENOMENA SOSIAL</span>
+            <p style="font-family:var(--fd);font-weight:800;color:#131419;font-size:24px;line-height:1.08;letter-spacing:-.02em">FOMO konser: kenapa tiket ludes dalam hitungan menit?</p>
+          </div>
+          <div style="position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;gap:4px" aria-hidden="true"><i style="width:16px;height:4px;border-radius:2px;background:#14A08C"></i><i style="width:6px;height:4px;border-radius:2px;background:#C9CCD3"></i><i style="width:6px;height:4px;border-radius:2px;background:#C9CCD3"></i><i style="width:6px;height:4px;border-radius:2px;background:#C9CCD3"></i></div>
+            <div class="lock" style="--lk:12px;--wm-c:#131419"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div>
+          </div>
+        </div>
+        <div class="wm-specs">
+          <dl style="margin:0;display:grid;gap:12px">
+            <div class="spec"><dt>Posisi</dt><dd>Kanan bawah untuk feed, berpasangan dengan indikator slide di kiri. Video: kanan atas dengan jam tayang.</dd></div>
+            <div class="spec"><dt>Ukuran</dt><dd>Lebar lockup 22% kanvas. Simbol minimum 40 px supaya 8 warna tetap terbaca.</dd></div>
+            <div class="spec"><dt>Opacity</dt><dd>Selalu 100%. Di atas foto ramai, pakai tile gelap atau terang, jangan transparan.</dd></div>
+            <div class="spec"><dt>Aturan</dt><dd>Warna garis pembatas dan meta harus sama dengan pilar konten post itu.</dd></div>
+          </dl>
+          <div class="wm-variants">
+            <div style="background:#F6F7F9;border:1px solid var(--line)"><div class="lock" style="--wm-c:#131419"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+            <div style="background:#131419"><div class="lock" style="--wm-c:#F6F7F9;--sa:#F6F7F9;--sb:#131419"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+            <div style="background:#14A08C"><div class="lock" style="--wm-c:#FFFFFF"><svg aria-hidden="true"><use href="#s5"/></svg><span class="wm">know<em>by</em>hours</span></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<!-- ============ SUMMARY ============ -->
+<section class="summary wrap" aria-labelledby="ringkas">
+  <h2 id="ringkas">Perbandingan cepat</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Opsi</th><th>Warna kunci</th><th>Font</th><th>Karakter</th><th>Paling cocok jika…</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 · Fajar</b> (rekomendasi)</td><td><div class="dots"><i style="background:#121A3A"></i><i style="background:#FFB238"></i><i style="background:#FF7A59"></i></div></td><td>Bricolage Grotesque + Plus Jakarta Sans</td><td>Hangat, kredibel, optimis</td><td>Ingin seimbang antara politik yang serius dan lifestyle yang santai</td></tr>
+        <tr><td><b>2 · Stabilo</b></td><td><div class="dots"><i style="background:#0B0B0C"></i><i style="background:#FFE14D"></i><i style="background:#FFFFFF"></i></div></td><td>Anton + Archivo</td><td>Berani, cepat, viral</td><td>Fokus ke fakta unik dan berita cepat untuk Gen Z</td></tr>
+        <tr><td><b>3 · Tanya</b></td><td><div class="dots"><i style="background:#2433E8"></i><i style="background:#FF7A21"></i><i style="background:#E7E6FF"></i></div></td><td>Unbounded + Manrope</td><td>Playful, ramah, edukatif</td><td>Format utama tanya-jawab dan edukasi ringan</td></tr>
+        <tr><td><b>4 · Jam Pasir</b></td><td><div class="dots"><i style="background:#0E3A3B"></i><i style="background:#E9A92E"></i><i style="background:#5FB08E"></i></div></td><td>DM Serif Display + DM Sans</td><td>Bercerita, berbudaya, matang</td><td>Ingin dikenal lewat cerita budaya dan fenomena sosial yang dalam</td></tr>
+        <tr><td><b>5 · 24 Jam</b></td><td><div class="dots"><i style="background:#131419"></i><i style="background:#2F6BDB"></i><i style="background:#D23B3B"></i><i style="background:#14A08C"></i></div></td><td>Syne + Sora + JetBrains Mono</td><td>Sistematis, dinamis, warna-warni</td><td>Banyak seri konten rutin dan ingin kategori langsung terlihat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="next">
+    <div><b>1. Pilih satu arah</b><p>Boleh juga gabungan, misalnya simbol Opsi 1 dengan sistem warna kategori dari Opsi 5.</p></div>
+    <div><b>2. Penyempurnaan</b><p>Logo final dibuat ulang sebagai vektor (outline), dicek di ukuran 16 px, dan diekspor ke SVG, PNG, dan PDF.</p></div>
+    <div><b>3. Template konten</b><p>Template carousel IG 1080×1350, cover Reels/TikTok 1080×1920, thumbnail YouTube, dan file watermark siap pakai.</p></div>
+  </div>
+  <p class="foot">Semua font di atas tersedia gratis di Google Fonts dengan lisensi Open Font License, aman untuk komersial. Sebelum logo dipakai resmi, cek ketersediaan nama dan merek “KnowByHours” di PDKI (pangkalan data kekayaan intelektual DJKI) serta username di Instagram, TikTok, X, dan YouTube.</p>
+</section>
