@@ -1,0 +1,1 @@
+module.exports={"posts":[{"type":"story","folder":"07_Story","slides":[{"layout":"storyPost","imgFrom":"03_Carousel_Informasi_CPNS-Kemenkeu/IG-FB_1080x1350/slide-01.png","cta":"CEK DI FEED"},{"layout":"storyQuiz","tag":"KUIS","q":"Berapa orang di dunia yang <span class=\"hl\">belum punya toilet aman?</span>","hint":"Jawabannya ada di Reels kami hari ini."}]}]}
