@@ -192,7 +192,7 @@ def mini_shop(name, loc, s=1.0):
     return mb.build(loc)
 
 
-def laptop(name, loc=(0, 0, 0), s=1.0, open_a=1.83, em=1.0):
+def laptop(name, loc=(0, 0, 0), s=1.0, open_a=1.83, em=1.0, img="scr_sheet"):
     """laptop perak; layar berisi sheet asli produk (scr_sheet). Return (root, lid)."""
     root = bpy.data.objects.new(name, None)
     lp._link(root)
@@ -211,7 +211,7 @@ def laptop(name, loc=(0, 0, 0), s=1.0, open_a=1.83, em=1.0):
     lb.box(-w / 2, 0, 0, w / 2, .1 * s, sh, "hp_lap")
     lb.box(-w / 2 - .02, .1 * s, -.02, w / 2 + .02, .16 * s, sh + .02, "hp_lap2")
     lb.build(parent=lid)
-    sc = G.img_plane(name + "_scr", "scr_sheet", w=w - .3 * s, loc=(0, -.01, .14 * s), em=em)
+    sc = G.img_plane(name + "_scr", img, w=w - .3 * s, loc=(0, -.01, .14 * s), em=em)
     sc.parent = lid
     lid.rotation_euler.x = -(open_a - math.pi / 2)
     root.location = loc

@@ -133,23 +133,23 @@ def h02(n, A):
     """Modal per gelasnya cuma Rp1.800: gelas jumbo di alas; rincian biaya muncul satu per satu; total MODAL."""
     sid = "H02"
     set_()
-    HP.pedestal("pd", 1.7, (-1.25, 0, 0))
-    c = HP.cup("cup", 1.45, (-1.25, 0, .45))
+    HP.pedestal("pd", 1.7, (-1.45, 0, 0))
+    c = HP.cup("cup", 1.45, (-1.45, 0, .45))
     pop_in(c, 1, 1.0, 8)
     key(c, "rotation_euler", 1, (0, 0, -.3))
     key(c, "rotation_euler", n_all(n), (0, 0, .35))
-    items = [("Teh Rp300", 4.7, 4.6), ("Gula Rp500", 3.85, 4.85), ("Es Rp400", 3.0, 5.1), ("Gelas Rp600", 2.15, 5.35)]
+    items = [("Teh Rp200", 4.7, 4.6), ("Gula Rp400", 3.85, 4.85), ("Es Rp300", 3.0, 5.1), ("Cup+tutup Rp900", 2.15, 5.35)]
     for k, (body, z, t) in enumerate(items):
-        tg = sign(f"it{k}", body, (1.45, -.9, z), .34, "hp_white", "hp_ink", em=.15, txt_em=.1, edge="hp_gold")
+        tg = sign(f"it{k}", body, (1.4, -.9, z), .3, "hp_white", "hp_ink", em=.15, txt_em=.1, edge="hp_gold")
         f0 = fr(sid, t)
         key(tg, "scale", 1, (.001,) * 3)
         key(tg, "scale", f0 - 1, (.001,) * 3)
-        arc_move(tg, f0, f0 + 6, (-1.25, -.9, 3.0), (1.45, -.9, z), .6, "out")
+        arc_move(tg, f0, f0 + 6, (-1.45, -.9, 3.0), (1.4, -.9, z), .6, "out")
         key(tg, "scale", f0, (.4, .4, .4))
         key(tg, "scale", f0 + 6, (1, 1, 1))
     tot = sign("tot", "MODAL Rp1.800", (0, -1.3, 5.6), .46, "hp_green", "hd_white", em=.3, txt_em=.9)
     slam(tot, fr(sid, 5.8))
-    camera(sid, [(4.30, (0, 0, 3.5), -82, 7, 13.4), (5.8, (0, 0, 3.5), -90, 6, 12.9), (7.4, (0, 0, 3.5), -96, 6, 12.6)],
+    camera(sid, [(4.30, (0, 0, 3.5), -82, 7, 13.4), (5.8, (0, 0, 3.5), -90, 6, 13.2), (7.4, (0, 0, 3.5), -93, 6, 13.2)],
            lens=24)
 
 
@@ -255,7 +255,7 @@ def h06(n, A):
     mb.cyl(0, 0, 0, 1.2, 3.1, "hp_white", n=56)
     mb.cyl(0, 0, 1.14, 1.24, 3.16, "hp_gold", n=56)
     mb.build((0, .3, 0))
-    lap, lid = HP.laptop("lap", (0, .3, 1.24), 1.0, em=1.0)
+    lap, lid = HP.laptop("lap", (0, .3, 1.24), 1.0, em=1.0, img="scr_esteh")
     f0 = fr(sid, 20.15)
     key(lid, "rotation_euler", 1, (math.pi / 2 - .02, 0, 0))
     key(lid, "rotation_euler", f0, (math.pi / 2 - .02, 0, 0))
