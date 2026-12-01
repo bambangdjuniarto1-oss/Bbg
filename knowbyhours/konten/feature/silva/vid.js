@@ -1,0 +1,17 @@
+module.exports={no:'2/8',role:'Polresta Malang Kota · Jumat 27/11/2026',name:'4 anak jadi tersangka',
+ bgcss:'radial-gradient(120% 90% at 30% 20%,#3b404b 0%,#20232a 55%,#0c0d10 100%)',
+ overlay:'<div style="position:absolute;inset:-20%;background:repeating-radial-gradient(ellipse 140% 60% at 50% 120%,rgba(255,255,255,.06) 0 2px,transparent 2px 34px)"></div>',
+ credit:'Video: ANTARA',footer:'Polresta Malang Kota · narasi ANTARA',crf:36,
+ segments:[{file:'bahan/silva/dl/nar.mp4',s:0,d:51.2,fit:1.0}],
+ captions:[
+  {a:0,b:5.5,text:'Polresta Malang Kota menetapkan empat anak berhadapan dengan hukum (ABH)',size:50},
+  {a:5.5,b:11.9,text:'berinisial <span class="hl">CAN, SP, IDH, serta WRLI</span> dalam kasus penganiayaan',size:52},
+  {a:11.9,b:17.8,text:'yang berujung pada kematian siswi SMA berinisial SNIP.',size:54},
+  {a:17.8,b:25.4,text:'Penetapan dilakukan Jumat, 27 November, setelah polisi memeriksa delapan saksi dan melakukan gelar perkara.',size:46},
+  {a:25.4,b:31.4,text:'Dari hasil penyidikan sementara, para pelaku diduga bersama-sama menganiaya korban',size:50},
+  {a:31.4,b:34.9,text:'karena salah satu pelaku <span class="hl">merasa sakit hati.</span>',size:58},
+  {a:34.9,b:38.6,text:'Pengeroyokan terjadi Rabu malam, 25 November,',size:56},
+  {a:38.6,b:42.9,text:'di Perumahan Bulan Terang Utama, Kedungkandang, Kota Malang.',size:52},
+  {a:42.9,b:47.1,text:'Korban diduga dipukul berulang kali dengan tangan kosong,',size:54},
+  {a:47.1,b:51.2,text:'ditendang, hingga tersungkur dan tidak sadarkan diri.',size:54},
+ ]};

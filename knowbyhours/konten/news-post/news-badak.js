@@ -1,0 +1,1 @@
+module.exports=[{ slug:'cover', photo:'bahan/photos/badak.jpg', pos:'45% 62%', credit:'Foto ilustrasi: kamera jebak TN Ujung Kulon (Arsip Kemenhut)', title:'Badak Jawa <span class="hl">mau dipindah?</span>', sub:'Wacana pindah ke Alas Purwo ramai ditolak. Di saat yang sama, bayi badak baru lahir di Ujung Kulon', src:'CNN Indonesia, Kompas, Antara' }];
