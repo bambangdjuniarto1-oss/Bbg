@@ -73,8 +73,14 @@ SPEC = {
     "qrs_id": dict(logo="qrs/tex/lg_qris_w.png", card_imgs=["qrs/full/Q01/frames/0060.png", "qrs/full/Q08/frames/0088.png"],
                    tile_glob=["qrs/full/Q0[1-9]/frames/00[4-9]0.png", "qrs/full/Q1[0-9]/frames/00[4-9]0.png"],
                    title="QRIS Gratis, Untungnya dari Mana?", foot="Bedah Bisnis", accent="#E21F27", bg="#140A12"),
+    "ggm": dict(logo="ggm/tex/lg_gg.png", card_imgs=["ggm/r/G03/frames/0150.png", "ggm/r/G14/frames/0150.png"],
+                tile_glob=["ggm/r/G0[1-9]/frames/00[4-9]0.png", "ggm/r/G1[0-9]/frames/00[4-9]0.png"],
+                title="Rp26K Pack. Who Profits Most?", accent="#E11D2E", bg="#16060A"),
+    "ggm_id": dict(logo="ggm/tex/lg_gg.png", card_imgs=["ggm/r/G03/frames/0150.png", "ggm/r/G14/frames/0150.png"],
+                   tile_glob=["ggm/r/G0[1-9]/frames/00[4-9]0.png", "ggm/r/G1[0-9]/frames/00[4-9]0.png"],
+                   title="Rokok Rp26 Ribu, Siapa Paling Untung?", foot="Bedah Bisnis", accent="#E11D2E", bg="#16060A"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id"]
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id"]
 
 
 def hexrgb(h):
