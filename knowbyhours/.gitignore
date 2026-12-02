@@ -1,0 +1,7 @@
+bahan/
+hasil/
+brand-kit/generated/
+_cvtmp_*/
+_reeltmp_*/
+*.mp4
+*.ts
