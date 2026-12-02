@@ -127,9 +127,9 @@ S = [
 
 HERO = [
     hero(1.55, 3.1, "Rp**26.000**", "harga sebungkus rokok (SKM, 12 batang)",
-         dict(t0=1.55, t1=2.2, frm=0, to=26000, fmt="{:,}"), style="gold", size=120),
-    hero(9.05, 12.3, "Rp**19.071**", "cukai Rp14.772 + PPN Rp2.822 + pajak rokok Rp1.477",
-         dict(t0=9.05, t1=9.9, frm=0, to=19071, fmt="{:,}"), style="red", size=116),
+         dict(t0=1.55, t1=2.2, frm=0, to=26000, fmt="{}"), style="gold", size=120),
+    hero(9.05, 10.3, "Rp**19.071**", "cukai Rp14.772 + PPN Rp2.822 + pajak rokok Rp1.477",
+         dict(t0=9.05, t1=9.9, frm=0, to=19071, fmt="{}"), style="red", size=116),
     hero(22.75, 25.0, "Rp**1.700**", "laba bersih per bungkus (laba S1 2026 / produksi)", style="green", size=120),
     hero(27.1, 29.9, "**11**x", "Rp19.071 ke negara vs Rp1.700 ke pabrik",
          dict(t0=27.1, t1=27.6, frm=0, to=11, fmt="{}"), style="red", size=150),
@@ -175,7 +175,7 @@ def lb(anchor, title, t, color="cyan", sub="", lift=60, until=None, dy=0):
     return d
 
 
-LABELS = {"G03": [lb("KD", "KATADATA", 7.9, "red", "public expose GGRM: net sales ~Rp7.000/bungkus", 50)],
+LABELS = {"G03": [lb("KD", "KATADATA", 10.8, "red", "public expose GGRM: net sales ~Rp7.000/bungkus", 50)],
           "G05": [lb("SW", "STOCKWATCH.ID", 18.9, "cyan", "laporan keuangan GGRM", 50)],
           "G10": [lb("KAS", "CNBC INDONESIA", 40.2, "gold", "CHT 2025: Rp211,7 triliun", 40)],
           "G13": [lb("IN", "iNEWS", 52.8, "red", "produksi S1 2026 turun 3,2 miliar batang", 50)],

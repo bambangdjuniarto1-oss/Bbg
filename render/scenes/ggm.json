@@ -23,7 +23,7 @@
      "title": "KATADATA",
      "sub": "public expose GGRM: net sales ~Rp7.000/bungkus",
      "color": "red",
-     "t": 7.9,
+     "t": 10.8,
      "lift": 50
     }
    ],
@@ -237,12 +237,12 @@
     "t1": 2.2,
     "frm": 0,
     "to": 26000,
-    "fmt": "{:,}"
+    "fmt": "{}"
    }
   },
   {
    "t0": 9.05,
-   "t1": 12.3,
+   "t1": 10.3,
    "text": "Rp**19.071**",
    "sub": "cukai Rp14.772 + PPN Rp2.822 + pajak rokok Rp1.477",
    "style": "red",
@@ -253,7 +253,7 @@
     "t1": 9.9,
     "frm": 0,
     "to": 19071,
-    "fmt": "{:,}"
+    "fmt": "{}"
    }
   },
   {
