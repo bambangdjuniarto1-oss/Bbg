@@ -618,6 +618,7 @@ def g18(n, A_):
             x = (i - (nb - 1) / 2) * .95 + rnd.uniform(-.06, .06)
             A.carton(mb, x, rnd.uniform(-.1, .1), lay * .72, .9, .7, .7)
         ob = mb.build((0, .4, 0))
+        V.glow(ob, {"carton": .7, "tape": .5, "br_blue": 1.4, "br_aqua": 1.6, "br_white": 1.0})
         f0 = fr(sid, 71.95 + .28 * lay)
         key(ob, "location", 1, (0, .4, 6))
         key(ob, "location", f0, (0, .4, 6))

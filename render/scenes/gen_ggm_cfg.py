@@ -88,7 +88,10 @@ for k, (nw, txt) in enumerate(CUES):
     if k + 1 < len(CUES):
         nxt = WORDS[i][0] - .06
         end = nxt if nxt - ws[-1][1] < .7 else ws[-1][1] + .45
-    SUBS.append([round(max(0, t0), 3), round(end, 3), txt, ""])
+    row = [round(max(0, t0), 3), round(end, 3), txt, ""]
+    if T0["G20"] <= ws[0][0] < T0["G21"]:
+        row.append(1600)                    # G20: plat LINK DI BIO di tengah layar, subtitle turun ke bawah
+    SUBS.append(row)
 
 
 def hero(t0, t1, text, sub="", count=None, style="gold", size=104, y=1480):
