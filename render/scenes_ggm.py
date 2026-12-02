@@ -286,7 +286,7 @@ def g04(n, A_):
         tg = sign(f"cut{k}", "- " + lab, loc, 2.0, "hd_red")
         pop_in(tg, fr(sid, t), 1.0, 6)
         vanish(cs[6 - k], fr(sid, t), 4)
-    camera(sid, [(12.50, (gx + 7, gy - 5, 4.0), -96, 16, 26), (14.6, (gx + 8, gy + 6, 5.0), -104, 30, 58),
+    camera(sid, [(12.50, (gx + 7, gy - 5, 4.0), -94, 56, 36), (14.6, (gx + 8, gy + 6, 5.0), -104, 30, 58),
                  (18.05, (gx + 10, gy + 12, 5.0), -112, 36, 70)], lens=24)
     A_["FAC"] = (fac["logo"], (0, 0, 2.2))
 
@@ -388,7 +388,7 @@ def g09(n, A_):
         pop_in(ob, fr(sid, 33.45 + .07 * r), 1.0, 6)
     m, h = R.money_stack("mn", 9, (0, 2.6, 0), "money_red", 3, 2, 1.0)
     grow_z(m, fr(sid, 34.6), fr(sid, 35.6))
-    s1 = gold("s1", "365 BUNGKUS", (-1.6, -3.6, 1.3), .42)
+    s1 = gold("s1", "365 BUNGKUS", (-.6, -3.6, 1.3), .42)
     pop_in(s1, fr(sid, 33.9), 1.0, 6)
     s2 = sign("s2", "Rp6,96 JUTA KE NEGARA", (0, 1.6, 4.4), .4, "hd_red")
     stamp_in(s2, fr(sid, 35.12), 1.0, 6)
@@ -430,7 +430,7 @@ def g11(n, A_):
     ar.rotation_euler = (0, math.pi, 0)
     V.glow(ar, {"n_red": 5.0})
     grow_z(ar, fr(sid, 46.85), fr(sid, 47.4))
-    k1 = sign("k1", "KURANGI ROKOK", (1.4, -.8, 4.5), .3, "hd_red")
+    k1 = sign("k1", "KURANGI ROKOK", (.85, -1.9, .85), .28, "hd_red")
     pop_in(k1, fr(sid, 47.31), 1.0, 6)
     camera(sid, [(43.40, (0, 0, 2.6), -80, 8, 13.4), (46.0, (0, 0, 2.6), -90, 7, 12.8), (49.30, (0, 0, 2.6), -100, 7,
                                                                                           12.6)], lens=24)
@@ -498,7 +498,7 @@ def g13(n, A_):
     pop_in(v2, fr(sid, 52.9), 1.0, 6)
     v3 = sign("v3", "-3,2 MILIAR BATANG", (0, -1.0, 6.55), .42, "hd_red")
     stamp_in(v3, fr(sid, 53.91), 1.0, 6)
-    ph = phone("ph", "art_inews", 3.3, (2.85, -2.2, .1), -.35, sid, 52.5, n, .3)
+    ph = phone("ph", "art_inews", 2.7, (3.0, -2.7, .1), -.4, sid, 52.5, n, .3)
     camera(sid, [(52.15, (0, 0, 3.6), -96, 7, 15.4), (55.80, (0, 0, 3.6), -86, 7, 14.8)], lens=24)
     A_["IN"] = (ph["root"], (0, 0, 3.4))
 
@@ -567,32 +567,32 @@ def g16(n, A_):
     tumpukan koin menebal dari 1 ke 4 keping."""
     sid = "G16"
     neon(rig_c=(0, 0, 2.2), rig_s=1.5)
-    B.pad("pad", 7.6, 2.2, (0, 0, 0), "pad_lt", .35)
     keep = [1, 2, 4, 5, 7, 8]
     stacks = []
     for k in range(10):
-        x = (k - 4.5) * .58
-        pk = GG.pack3d(f"pk{k}", .62, (x, 0, .06), 0.0)
+        x = (k % 5 - 2) * .62 + (k // 5) * .31
+        y_ = (k // 5) * .75
+        pk = GG.pack3d(f"pk{k}", .62, (x, y_, .06), 0.0)
         pop_in(pk, fr(sid, 66.0 + .03 * k), .62, 5)
         if k not in keep:
             vanish(pk, fr(sid, 66.64 + .05 * k), 5)
         else:
-            c1 = coins(f"cs{k}", 1, (x, -.05, .64), .26)
+            c1 = coins(f"cs{k}", 1, (x, y_ - .05, .64), .26)
             pop_in(c1, fr(sid, 66.3), 1.0, 5)
-            c4 = coins(f"ct{k}", 5, (x, -.05, .64), .26)
+            c4 = coins(f"ct{k}", 5, (x, y_ - .05, .64), .26)
             key(c4, "scale", 1, (.001,) * 3)
             key(c4, "scale", fr(sid, 67.99), (.001,) * 3)
             anim(c4, "scale", fr(sid, 67.99), fr(sid, 68.5), (1, 1, .001), (1, 1, 1), "out")
             stacks.append(c4)
-    s1 = sign("s1", "JUALAN LEBIH SEDIKIT", (0, -.6, 2.6), .24, "hd_red")
+    s1 = sign("s1", "JUALAN LEBIH SEDIKIT", (0, -.6, 2.6), .2, "hd_red")
     pop_in(s1, fr(sid, 66.1), 1.0, 6)
     vanish(s1, fr(sid, 67.3), 4)
-    s2 = sign("s2", "UNTUNG / BUNGKUS", (0, -.6, 2.85), .26, "hd_green")
+    s2 = sign("s2", "UNTUNG / BUNGKUS", (0, -.6, 2.85), .22, "hd_green")
     pop_in(s2, fr(sid, 67.5), 1.0, 6)
-    s3 = gold("s3", "LEBIH TEBAL", (0, -.6, 2.3), .26)
+    s3 = gold("s3", "LEBIH TEBAL", (0, -.6, 2.3), .24)
     stamp_in(s3, fr(sid, 68.93), 1.0, 6)
-    camera(sid, [(65.95, (0, 0, 1.3), -98, 14, 9.6), (67.9, (0, 0, 1.4), -90, 12, 9.2), (69.75, (0, 0, 1.5), -84, 12,
-                                                                                          9.0)], lens=24)
+    camera(sid, [(65.95, (.15, .3, 1.25), -96, 18, 7.4), (67.9, (.15, .3, 1.3), -90, 16, 7.1), (69.75, (.15, .3, 1.35),
+                                                                                               -85, 16, 6.9)], lens=24)
 
 
 # ================================================================== PELAJARAN + CTA PRODUK
@@ -654,12 +654,12 @@ def g19(n, A_):
     pop_in(pk, fr(sid, 75.5), .8, 6)
     tags = ["+Rp1.700", "+Rp400", "+Rp600", "+Rp900", "+Rp700"]
     for k, (x, tg) in enumerate(zip(xs, tags)):
-        s = sign(f"t{k}", tg, (x, -.5, 2.55 + (k % 2) * .45), .26, "hd_green")
+        s = sign(f"t{k}", tg, (x * .82, -.5, 2.45 + (k % 2) * .5), .28, "hd_green")
         pop_in(s, fr(sid, 76.83 + .38 * k), 1.0, 6)
-    h = gold("h", "TAHU UNTUNG TIAP BARANG", (0, -.8, 4.1), .34)
+    h = gold("h", "TAHU UNTUNG TIAP BARANG", (0, -.8, 4.1), .29)
     stamp_in(h, fr(sid, 76.3), 1.0, 6)
-    camera(sid, [(75.40, (0, 0, 2.3), -98, 14, 9.6), (77.5, (0, 0, 2.4), -90, 12, 9.2), (79.55, (0, 0, 2.5), -84, 12,
-                                                                                          9.0)], lens=24)
+    camera(sid, [(75.40, (0, 0, 2.3), -96, 14, 9.8), (77.5, (0, 0, 2.4), -90, 12, 9.5), (79.55, (0, 0, 2.5), -86, 12,
+                                                                                         9.3)], lens=24)
 
 
 def g20(n, A_):
@@ -716,9 +716,9 @@ def g22(n, A_):
     V.disc_ped("pd", 1.5, "n_red", (-.9, 0, 0), h=.4)
     pk = GG.pack3d("pk", 3.6, (-.9, 0, .4), .18, polos=True)
     slam(pk, fr(sid, 88.3), 8.0, .4, 6, 3.6)
-    pt = G.img_plane("pt", "pita", w=2.6, loc=(1.7, -.3, 2.4), rot_z=-.2, em=1.4)
+    pt = G.img_plane("pt", "pita", w=3.2, loc=(1.5, -.4, 2.7), rot_z=-.2, em=1.4)
     pop_in(pt, fr(sid, 88.99), 1.0, 6)
-    xx = B.cross_x("xx", (1.7, -.7, 2.9), .8)
+    xx = B.cross_x("xx", (1.5, -.8, 3.0), .6)
     pop_in(xx, fr(sid, 89.29), 1.0, 6)
     il = sign("il", "ROKOK ILEGAL", (-.9, -.9, 4.6), .46, "hd_red")
     stamp_in(il, fr(sid, 89.47), 1.0, 6)
