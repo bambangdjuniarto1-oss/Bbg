@@ -1,0 +1,1178 @@
+{
+ "scenes": [
+  {
+   "id": "G01",
+   "bubble": "Sebungkus rokok **Rp26.000**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G02",
+   "bubble": "Siapa yang **paling untung**?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G03",
+   "bubble": "**Rp19.000** langsung ke negara",
+   "labels": [
+    {
+     "anchor": "KD",
+     "title": "KATADATA",
+     "sub": "public expose GGRM: net sales ~Rp7.000/bungkus",
+     "color": "red",
+     "t": 7.9,
+     "lift": 50
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G04",
+   "bubble": "Pabrik cuma pegang **Rp7.000**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G05",
+   "bubble": "Data: **laporan keuangan GGRM**",
+   "labels": [
+    {
+     "anchor": "SW",
+     "title": "STOCKWATCH.ID",
+     "sub": "laporan keuangan GGRM",
+     "color": "cyan",
+     "t": 18.9,
+     "lift": 50
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G06",
+   "bubble": "Untung bersih **~Rp1.700**/bungkus",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G07",
+   "bubble": "Negara dapat **11x lipat**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G08",
+   "bubble": "**Hitung punyamu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G09",
+   "bubble": "Setahun **~Rp7 juta** ke negara",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G10",
+   "bubble": "Cukai rokok 2025: **Rp211 T**",
+   "labels": [
+    {
+     "anchor": "KAS",
+     "title": "CNBC INDONESIA",
+     "sub": "CHT 2025: Rp211,7 triliun",
+     "color": "gold",
+     "t": 40.2,
+     "lift": 40
+    }
+   ],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G11",
+   "bubble": "Cukai tinggi itu **disengaja**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G12",
+   "bubble": "Tapi lihat **6 bulan** ini",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G13",
+   "bubble": "Hilang **3,2 miliar batang**",
+   "labels": [
+    {
+     "anchor": "IN",
+     "title": "iNEWS",
+     "sub": "produksi S1 2026 turun 3,2 miliar batang",
+     "color": "red",
+     "t": 52.8,
+     "lift": 50
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G14",
+   "bubble": "Laba justru **+308%**",
+   "labels": [
+    {
+     "anchor": "SI",
+     "title": "SURABAYA INSIDE",
+     "sub": "laba GGRM Jan-Sep 2026 +308%",
+     "color": "green",
+     "t": 56.7,
+     "lift": 50
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G15",
+   "bubble": "Harga naik, **cukai 2026 tetap**",
+   "labels": [
+    {
+     "anchor": "DT",
+     "title": "DETIK FINANCE",
+     "sub": "tarif cukai rokok 2026 tidak naik",
+     "color": "cyan",
+     "t": 62.9,
+     "lift": 50
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G16",
+   "bubble": "Jual sedikit, **untung tebal**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G17",
+   "bubble": "Pelajaran buat **usaha kecil**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G18",
+   "bubble": "Bukan **jualan sebanyak-banyaknya**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G19",
+   "bubble": "**Tahu untung** tiap barang",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G20",
+   "bubble": "**Kalkulator HPP** • link di bio",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G21",
+   "bubble": "3,2 miliar batang **ke mana?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "G22",
+   "bubble": "Rokok **tanpa pita cukai**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G23",
+   "bubble": "Cukai turun? **SETUJU / NGGAK**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "G24",
+   "bubble": "Part 2 **cuma di akun ini**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  }
+ ],
+ "hero": [
+  {
+   "t0": 1.55,
+   "t1": 3.1,
+   "text": "Rp**26.000**",
+   "sub": "harga sebungkus rokok (SKM, 12 batang)",
+   "style": "gold",
+   "size": 120,
+   "y": 1480,
+   "count": {
+    "t0": 1.55,
+    "t1": 2.2,
+    "frm": 0,
+    "to": 26000,
+    "fmt": "{:,}"
+   }
+  },
+  {
+   "t0": 9.05,
+   "t1": 12.3,
+   "text": "Rp**19.071**",
+   "sub": "cukai Rp14.772 + PPN Rp2.822 + pajak rokok Rp1.477",
+   "style": "red",
+   "size": 116,
+   "y": 1480,
+   "count": {
+    "t0": 9.05,
+    "t1": 9.9,
+    "frm": 0,
+    "to": 19071,
+    "fmt": "{:,}"
+   }
+  },
+  {
+   "t0": 22.75,
+   "t1": 25.0,
+   "text": "Rp**1.700**",
+   "sub": "laba bersih per bungkus (laba S1 2026 / produksi)",
+   "style": "green",
+   "size": 120,
+   "y": 1480
+  },
+  {
+   "t0": 27.1,
+   "t1": 29.9,
+   "text": "**11**x",
+   "sub": "Rp19.071 ke negara vs Rp1.700 ke pabrik",
+   "style": "red",
+   "size": 150,
+   "y": 1480,
+   "count": {
+    "t0": 27.1,
+    "t1": 27.6,
+    "frm": 0,
+    "to": 11,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 35.13,
+   "t1": 36.4,
+   "text": "Rp**6,96** jt",
+   "sub": "Rp19.071 x 365 hari",
+   "style": "red",
+   "size": 116,
+   "y": 1480
+  },
+  {
+   "t0": 39.22,
+   "t1": 43.2,
+   "text": "Rp**211** T",
+   "sub": "cukai hasil tembakau 2025 (CNBC Indonesia)",
+   "style": "gold",
+   "size": 124,
+   "y": 1480,
+   "count": {
+    "t0": 39.22,
+    "t1": 40.0,
+    "frm": 0,
+    "to": 211,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 53.92,
+   "t1": 55.7,
+   "text": "-**3,2** M batang",
+   "sub": "produksi S1 2026: 23,7 M -> 20,5 M batang",
+   "style": "red",
+   "size": 104,
+   "y": 1480
+  },
+  {
+   "t0": 59.68,
+   "t1": 61.4,
+   "text": "+**308**%",
+   "sub": "laba bersih Jan-Sep 2026 vs 2025",
+   "style": "green",
+   "size": 140,
+   "y": 1480,
+   "count": {
+    "t0": 59.68,
+    "t1": 60.3,
+    "frm": 0,
+    "to": 308,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "comments": [
+  {
+   "t": 96.1,
+   "text": "SETUJU, biar rokok ilegal mati",
+   "y": 1400
+  },
+  {
+   "t": 97.0,
+   "text": "NGGAK, rokok itu harus mahal",
+   "y": 1550
+  },
+  {
+   "t": 97.8,
+   "text": "SETUJU! warung juga kena imbas",
+   "y": 1700
+  }
+ ],
+ "comment_scene": "G23",
+ "bisubs": [
+  [
+   0,
+   1.476,
+   "Setiap kamu beli **sebungkus rokok**",
+   ""
+  ],
+  [
+   1.476,
+   3.217,
+   "**26 ribu**,",
+   ""
+  ],
+  [
+   3.217,
+   4.739,
+   "ada satu pihak yang **paling untung**,",
+   ""
+  ],
+  [
+   4.739,
+   6.583,
+   "dan itu **bukan pabriknya**.",
+   ""
+  ],
+  [
+   6.583,
+   8.985,
+   "Dari 26 ribu itu,",
+   ""
+  ],
+  [
+   8.985,
+   10.985,
+   "**19 ribu** langsung disetor",
+   ""
+  ],
+  [
+   10.985,
+   12.529,
+   "ke **negara** lewat **cukai**.",
+   ""
+  ],
+  [
+   12.529,
+   14.511,
+   "Pabriknya cuma pegang **7 ribu**,",
+   ""
+  ],
+  [
+   14.511,
+   15.315,
+   "itu pun belum dipotong",
+   ""
+  ],
+  [
+   15.315,
+   16.386,
+   "**tembakau**, **cengkeh**,",
+   ""
+  ],
+  [
+   16.386,
+   17.547,
+   "**gaji buruh**, **distribusi**,",
+   ""
+  ],
+  [
+   17.547,
+   18.029,
+   "dan **iklan**.",
+   ""
+  ],
+  [
+   18.029,
+   19.556,
+   "Kalau dihitung dari",
+   ""
+  ],
+  [
+   19.556,
+   21.337,
+   "laporan keuangan **Gudang Garam**,",
+   ""
+  ],
+  [
+   21.337,
+   22.677,
+   "untung bersihnya cuma sekitar",
+   ""
+  ],
+  [
+   22.677,
+   25.177,
+   "**1.700 rupiah** per bungkus.",
+   ""
+  ],
+  [
+   25.177,
+   27.552,
+   "Artinya, **negara** dapat hampir **11**",
+   ""
+  ],
+  [
+   27.552,
+   30.101,
+   "**kali lipat** dari untung pabriknya.",
+   ""
+  ],
+  [
+   30.101,
+   31.802,
+   "Sekarang **hitung punyamu**.",
+   ""
+  ],
+  [
+   31.802,
+   33.378,
+   "**Sebungkus sehari**,",
+   ""
+  ],
+  [
+   33.378,
+   35.056,
+   "setahun kamu setor hampir",
+   ""
+  ],
+  [
+   35.056,
+   36.485,
+   "**7 juta rupiah** ke negara.",
+   ""
+  ],
+  [
+   36.485,
+   39.15,
+   "Tahun lalu, negara mengumpulkan",
+   ""
+  ],
+  [
+   39.15,
+   41.15,
+   "**211 triliun rupiah**",
+   ""
+  ],
+  [
+   41.15,
+   43.489,
+   "dari **cukai hasil tembakau**.",
+   ""
+  ],
+  [
+   43.489,
+   45.904,
+   "Cukai setinggi ini memang **disengaja**",
+   ""
+  ],
+  [
+   45.904,
+   49.373,
+   "supaya orang **mengurangi rokok**.",
+   ""
+  ],
+  [
+   49.373,
+   50.726,
+   "Tapi lihat yang terjadi.",
+   ""
+  ],
+  [
+   50.726,
+   52.172,
+   "Dalam **6 bulan**,",
+   ""
+  ],
+  [
+   52.172,
+   53.851,
+   "penjualan **Gudang Garam** hilang",
+   ""
+  ],
+  [
+   53.851,
+   55.779,
+   "**3,2 miliar batang**.",
+   ""
+  ],
+  [
+   55.779,
+   57.288,
+   "Anehnya,",
+   ""
+  ],
+  [
+   57.288,
+   59.27,
+   "labanya sampai September justru",
+   ""
+  ],
+  [
+   59.27,
+   61.511,
+   "naik **308%**.",
+   ""
+  ],
+  [
+   61.511,
+   62.851,
+   "**Harga dinaikkan**,",
+   ""
+  ],
+  [
+   62.851,
+   64.311,
+   "**cukai** tahun ini **nggak naik**,",
+   ""
+  ],
+  [
+   64.311,
+   66.011,
+   "dan **biaya ditekan**.",
+   ""
+  ],
+  [
+   66.011,
+   67.333,
+   "**Jualan lebih sedikit**,",
+   ""
+  ],
+  [
+   67.333,
+   69.77,
+   "tapi untung per bungkus **lebih tebal**.",
+   ""
+  ],
+  [
+   69.77,
+   71.82,
+   "**Pelajarannya** buat usaha kecil:",
+   ""
+  ],
+  [
+   71.82,
+   73.57,
+   "Yang bikin **selamat**",
+   ""
+  ],
+  [
+   73.57,
+   75.409,
+   "bukan jualan **sebanyak-banyaknya**,",
+   ""
+  ],
+  [
+   75.409,
+   77.199,
+   "tapi **tahu persis** untung",
+   ""
+  ],
+  [
+   77.199,
+   79.587,
+   "dari **setiap barang** yang kamu jual.",
+   ""
+  ],
+  [
+   79.587,
+   81.837,
+   "Saya bikin **kalkulator HPP** sederhana",
+   ""
+  ],
+  [
+   81.837,
+   83.078,
+   "buat ngitung itu.",
+   ""
+  ],
+  [
+   83.078,
+   84.891,
+   "**Linknya ada di bio**.",
+   ""
+  ],
+  [
+   84.891,
+   86.989,
+   "Lalu **3,2 miliar batang** tadi",
+   ""
+  ],
+  [
+   86.989,
+   88.177,
+   "pindah **ke mana?**",
+   ""
+  ],
+  [
+   88.177,
+   88.927,
+   "Sebagian lari ke rokok",
+   ""
+  ],
+  [
+   88.927,
+   90.172,
+   "**tanpa pita cukai**.",
+   ""
+  ],
+  [
+   90.172,
+   91.047,
+   "Itu yang saya bedah di",
+   ""
+  ],
+  [
+   91.047,
+   92.075,
+   "**part 2**.",
+   ""
+  ],
+  [
+   92.4,
+   93.828,
+   "Menurutmu, **cukai harus turun**",
+   ""
+  ],
+  [
+   93.828,
+   94.9,
+   "biar **rokok ilegal** kalah?",
+   ""
+  ],
+  [
+   94.9,
+   99.132,
+   "Komen **SETUJU** atau **NGGAK**.",
+   ""
+  ],
+  [
+   99.132,
+   100.244,
+   "**Follow**, part 2-nya",
+   ""
+  ],
+  [
+   100.244,
+   102.03,
+   "cuma ada di **akun ini**.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.05,
+    0.8
+   ],
+   [
+    1.55,
+    1.0
+   ],
+   [
+    3.3,
+    0.4
+   ],
+   [
+    4.31,
+    0.7
+   ],
+   [
+    4.85,
+    0.6
+   ],
+   [
+    5.42,
+    1.0
+   ],
+   [
+    6.6,
+    0.8
+   ],
+   [
+    6.84,
+    0.5
+   ],
+   [
+    9.04,
+    1.2
+   ],
+   [
+    10.45,
+    0.5
+   ],
+   [
+    11.19,
+    0.6
+   ],
+   [
+    11.94,
+    0.5
+   ],
+   [
+    12.55,
+    0.5
+   ],
+   [
+    13.59,
+    1.0
+   ],
+   [
+    15.38,
+    0.5
+   ],
+   [
+    16.0,
+    0.5
+   ],
+   [
+    16.45,
+    0.5
+   ],
+   [
+    17.09,
+    0.5
+   ],
+   [
+    17.61,
+    0.6
+   ],
+   [
+    18.15,
+    0.5
+   ],
+   [
+    19.62,
+    1.0
+   ],
+   [
+    21.35,
+    0.5
+   ],
+   [
+    22.74,
+    1.1
+   ],
+   [
+    25.9,
+    0.6
+   ],
+   [
+    27.09,
+    1.3
+   ],
+   [
+    28.66,
+    0.6
+   ],
+   [
+    30.1,
+    0.4
+   ],
+   [
+    31.86,
+    0.6
+   ],
+   [
+    32.4,
+    0.6
+   ],
+   [
+    33.45,
+    0.5
+   ],
+   [
+    34.6,
+    0.4
+   ],
+   [
+    35.12,
+    1.0
+   ],
+   [
+    36.5,
+    0.4
+   ],
+   [
+    39.21,
+    1.3
+   ],
+   [
+    41.5,
+    0.5
+   ],
+   [
+    43.45,
+    0.6
+   ],
+   [
+    43.6,
+    0.8
+   ],
+   [
+    45.21,
+    1.0
+   ],
+   [
+    46.85,
+    0.5
+   ],
+   [
+    47.31,
+    0.6
+   ],
+   [
+    49.43,
+    0.6
+   ],
+   [
+    51.07,
+    0.7
+   ],
+   [
+    52.2,
+    0.5
+   ],
+   [
+    53.91,
+    1.3
+   ],
+   [
+    55.9,
+    0.6
+   ],
+   [
+    57.4,
+    0.5
+   ],
+   [
+    59.33,
+    0.6
+   ],
+   [
+    59.67,
+    1.3
+   ],
+   [
+    61.6,
+    0.8
+   ],
+   [
+    62.95,
+    0.8
+   ],
+   [
+    64.53,
+    0.8
+   ],
+   [
+    66.0,
+    0.5
+   ],
+   [
+    66.64,
+    0.6
+   ],
+   [
+    67.99,
+    0.8
+   ],
+   [
+    69.8,
+    0.4
+   ],
+   [
+    71.95,
+    0.5
+   ],
+   [
+    72.8,
+    0.4
+   ],
+   [
+    73.6,
+    0.4
+   ],
+   [
+    74.02,
+    0.6
+   ],
+   [
+    74.9,
+    1.0
+   ],
+   [
+    76.3,
+    0.7
+   ],
+   [
+    76.83,
+    0.5
+   ],
+   [
+    77.2,
+    0.5
+   ],
+   [
+    77.6,
+    0.5
+   ],
+   [
+    77.97,
+    0.5
+   ],
+   [
+    78.35,
+    0.5
+   ],
+   [
+    79.7,
+    0.5
+   ],
+   [
+    80.06,
+    0.9
+   ],
+   [
+    80.67,
+    0.6
+   ],
+   [
+    83.14,
+    1.1
+   ],
+   [
+    85.71,
+    1.2
+   ],
+   [
+    87.2,
+    0.8
+   ],
+   [
+    88.3,
+    0.9
+   ],
+   [
+    89.29,
+    0.8
+   ],
+   [
+    89.47,
+    1.0
+   ],
+   [
+    91.11,
+    1.2
+   ],
+   [
+    93.22,
+    0.9
+   ],
+   [
+    93.6,
+    0.4
+   ],
+   [
+    94.25,
+    0.4
+   ],
+   [
+    96.05,
+    1.0
+   ],
+   [
+    97.64,
+    1.0
+   ],
+   [
+    99.19,
+    0.7
+   ],
+   [
+    100.4,
+    0.5
+   ]
+  ],
+  "flash": [
+   [
+    0.05,
+    0.18,
+    "w"
+   ],
+   [
+    1.55,
+    0.16,
+    "w"
+   ],
+   [
+    5.42,
+    0.2,
+    "r"
+   ],
+   [
+    9.04,
+    0.22,
+    "r"
+   ],
+   [
+    13.59,
+    0.16,
+    "w"
+   ],
+   [
+    22.74,
+    0.16,
+    "w"
+   ],
+   [
+    27.09,
+    0.22,
+    "r"
+   ],
+   [
+    35.12,
+    0.18,
+    "r"
+   ],
+   [
+    39.21,
+    0.22,
+    "w"
+   ],
+   [
+    45.21,
+    0.18,
+    "w"
+   ],
+   [
+    53.91,
+    0.24,
+    "r"
+   ],
+   [
+    59.67,
+    0.2,
+    "w"
+   ],
+   [
+    74.9,
+    0.2,
+    "r"
+   ],
+   [
+    83.14,
+    0.2,
+    "w"
+   ],
+   [
+    85.71,
+    0.22,
+    "r"
+   ],
+   [
+    89.47,
+    0.22,
+    "r"
+   ],
+   [
+    91.11,
+    0.18,
+    "w"
+   ],
+   [
+    96.05,
+    0.16,
+    "w"
+   ],
+   [
+    97.64,
+    0.16,
+    "r"
+   ]
+  ],
+  "chroma": [
+   [
+    5.42,
+    0.3
+   ],
+   [
+    9.04,
+    0.35
+   ],
+   [
+    27.09,
+    0.35
+   ],
+   [
+    53.91,
+    0.4
+   ],
+   [
+    59.67,
+    0.3
+   ],
+   [
+    85.71,
+    0.35
+   ],
+   [
+    89.47,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
