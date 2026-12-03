@@ -657,7 +657,6 @@ def o17(n, A_):
     gi = GK.gudang_interior(n_all(n))
     dx, dy, _ = gi["desk"]
     lt, lid = HP.laptop("lt", (dx, dy - .2, .98), .3, 1.85, 1.0, "scr_sheet")
-    lt.rotation_euler.z = math.pi
     az = -78
     rz = face(az)
     for k, (body, col, t) in enumerate((("ADMIN", "hd_navy", 55.45), ("ONGKIR", "hd_green", 55.73),
