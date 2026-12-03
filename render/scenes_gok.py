@@ -570,7 +570,7 @@ def o14(n, A_):
     GK.parcel(pk, 0, 0, 0, .9, .6, .3)
     po = pk.build((tx - 1.2, lane - 1.6, G0 + 1.3))
     pop_in(po, fr(sid, 44.2), 1.0, 6)
-    p3 = gold("p3", "KAMU YANG BAYAR", (tx - 2, lane + 4, G0 + 10.0), .9, 0.0)
+    p3 = gold("p3", "KAMU YANG BAYAR", (tx - 2, lane + 3, G0 + 6.0), .9, 0.0)
     pop_in(p3, fr(sid, 42.71), 1.0, 6)
     # kamera mengekor van: target = posisi van (easing sama), dari selatan agak tinggi, sampai rumah pembeli
     ks_ = []

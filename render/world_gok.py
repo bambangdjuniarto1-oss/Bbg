@@ -513,7 +513,7 @@ def east_housing(seed=29):
         mb.build((x + rnd.uniform(-.3, .3), -14.0, G0 - T.Z))
         k += 1
     # rumah pembeli tujuan (lebih besar, pagar, muka ke +y)
-    mb, h = T.house("eh_target", 7.0, 7.0, rnd, "wall_peach", "roof_orange")
+    mb, h = T.house("eh_target", 7.0, 7.0, rnd, "wall_peach", "roof_brown")   # atap gelap: subtitle putih kontras
     ob = mb.build((HOUSE_T[0], HOUSE_T[1], G0 - T.Z))
     return {"target": (HOUSE_T[0], HOUSE_T[1] + 3.6, G0), "target_ob": ob}
 
