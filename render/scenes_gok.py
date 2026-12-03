@@ -764,7 +764,10 @@ def o22(n, A_):
     sid = "O22"
     info = kota(n)
     cx, fy = GK.STORE_C
-    fill("fl", (cx, fy + 26, 14), (cx, fy, 4), 60000, 30)
+    fl = fill("fl", (cx, fy + 26, 14), (cx, fy, 4), 60000, 30)
+    for t, e in ((69.50, 60000.0), (69.80, 0.0)):    # padamkan saat kamera naik: halaman gudang jangan silau putih
+        fl.data.energy = e
+        fl.data.keyframe_insert("energy", frame=fr(sid, t))
     camera(sid, [(69.30, (cx, fy, 5.0), 86, 16, 30), (70.5, (cx + 10, fy + 10, 8.0), 70, 34, 150),
                  (71.6, (110, 0, 4.0), -110, 44, 460)], lens=24)
     A_["ST"] = (info["store"]["logo"], (0, 0, 1.0))
