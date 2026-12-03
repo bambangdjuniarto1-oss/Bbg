@@ -81,6 +81,8 @@ def fill(name, loc, target, energy=4000.0, size=16.0):
 # ------------------------------------------------------------------ pelat TEBAL (keluhan video lalu: neon silau)
 def bs(name, body, loc, size=.5, fill_="hd_red", txt="hd_white", rot_z=0.0, em=.3, txt_em=.45):
     """pelat solid redup + tulisan putih tebal + BINGKAI GELAP tebal di belakang (kontras tinggi, tanpa bloom)."""
+    if fill_ in ("hd_green", "gk_green"):            # hijau terang: tulisan hitam, bukan putih (kontras)
+        txt, txt_em = "hd_ink", 0.0
     sg = D.plate_sign(name, body, loc, size, fill_, txt, em=em, txt_em=txt_em, edge="hd_white", rot_z=rot_z)
     w, h = sg["w"], sg["h"]
     o = .16 * max(size, .35)
