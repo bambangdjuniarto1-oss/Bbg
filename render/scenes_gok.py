@@ -547,14 +547,19 @@ def o14(n, A_):
     info = kota(n)
     tx, ty, _ = info["home"]["target"]
     lane = Q_lane = GK.Q.BLV[0][0] + 2.2
+    for tv in info["vans"]:                            # lalu lintas di lajur van kurir disembunyikan (tidak menutupi)
+        if abs(tv.location.y - lane) < 1.5:
+            tv.hide_render = True
+            for c in tv.children_recursive:
+                c.hide_render = True
     v = GK.blind_van("van", "van_or", "KURIR", loc=(232.0, lane, G0), rot_z=0.0)
     key(v, "location", 1, (232.0, lane, G0))
     anim(v, "location", fr(sid, 41.1), fr(sid, 43.6), (232.0, lane, G0), (tx - 2.0, lane, G0), "out")
-    t1 = bs("t1", "ONGKIR", (0, 0, 4.2), .8, "hd_red", rot_z=math.pi)
+    t1 = bs("t1", "ONGKIR", (0, 0, 4.2), .8, "hd_red", rot_z=0.0)
     t1.parent = v
     pop_in(t1, fr(sid, 41.73), 1.0, 6)
     vanish(t1, fr(sid, 44.3), 4)
-    t2 = bs("t2", "HARGA", (0, 0, 4.2), .9, "gk_org", rot_z=math.pi)
+    t2 = bs("t2", "HARGA", (0, 0, 4.2), .9, "gk_org", rot_z=0.0)
     t2.parent = v
     stamp_in(t2, fr(sid, 44.49), 1.0, 6)
     by = L.character("by", "cewek", (tx, ty - 1.5, G0 + .1), math.pi)
@@ -565,10 +570,17 @@ def o14(n, A_):
     GK.parcel(pk, 0, 0, 0, .9, .6, .3)
     po = pk.build((tx - 1.2, lane - 1.6, G0 + 1.3))
     pop_in(po, fr(sid, 44.2), 1.0, 6)
-    p3 = gold("p3", "KAMU YANG BAYAR", (tx - 4, lane + 1.5, G0 + 9.0), 1.0, math.pi)
+    p3 = gold("p3", "KAMU YANG BAYAR", (tx - 2, lane + 4, G0 + 10.0), .9, 0.0)
     pop_in(p3, fr(sid, 42.71), 1.0, 6)
-    camera(sid, [(41.10, (238, lane, 2.5), 104, 22, 36), (43.0, (tx - 12, lane, 2.5), 98, 22, 34),
-                 (45.55, (tx - 3, lane - 3, 3.0), 92, 20, 30)], lens=24)
+    # kamera mengekor van: target = posisi van (easing sama), dari selatan agak tinggi, sampai rumah pembeli
+    ks_ = []
+    for k in range(0, 23):
+        t = 41.1 + k * .2
+        u = min(1.0, max(0.0, (t - 41.1) / 2.5))
+        vx = 232.0 + (tx - 2.0 - 232.0) * K.ease(u, "out")
+        ks_.append((t, (vx + 1.5, lane - 3, 2.5), -96 + 6 * u, 48 - 10 * u, 30 - 1.5 * u))
+    ks_.append((45.55, (tx - 1, lane - 6, 3.0), -90, 38, 29))
+    camera(sid, ks_, lens=24)
     A_["VAN"] = (v, (0, 0, 2.6))
     del Q_lane
 

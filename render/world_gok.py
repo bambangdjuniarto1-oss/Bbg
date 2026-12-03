@@ -42,7 +42,7 @@ YARD = (162.0, 12.0, 256.0, 44.0)
 STORE_C = (180.0, -7.0)                       # toko: tengah muka (menghadap +y, ke boulevard)
 SHP_C = (285.0, 56.0)                         # menara Shopee
 TTP_C = (318.0, 56.0)                         # menara TikTok Shop | Tokopedia
-HOUSE_T = (300.0, -27.0)                      # rumah pembeli tujuan paket (muka ke +y)
+HOUSE_T = (300.0, -14.0)                      # rumah pembeli tujuan paket (muka ke +y)
 
 lp.PAL.update({
     "dbj_zinc": "#B7BDC3", "dbj_zinc2": "#9AA2AA", "dbj_red": "#D61A26", "dbj_frame": "#2B2E33", "dbj_roof": "#5C636B", "dbj_wall": "#F2F2EF",
@@ -462,7 +462,7 @@ def marketplace_district(seed=19):
     for z in (20.0, 40.0):
         mb.box(tx - 9.2, ty - 8.2, G0 + z, tx + 9.2, ty + 8.2, G0 + z + .6, "mp_green")
     # gedung kantor sekitar
-    for (x, y) in [(276, 88), (290, 92), (304, 86), (320, 92), (330, 74), (330, 30), (276, 22), (330, 14)]:
+    for (x, y) in [(276, 88), (290, 92), (304, 86), (320, 92), (330, 74), (330, 30), (330, 14)]:
         w_, d_ = rnd.uniform(8, 11), rnd.uniform(8, 10)
         h = rnd.uniform(18, 40)
         mb.box(x - w_ / 2, y - d_ / 2, G0, x + w_ / 2, y + d_ / 2, G0 + h, rnd.choice(("ct_glass", "ct_glass2",
@@ -504,6 +504,14 @@ def east_housing(seed=29):
                                 rnd.choice(roofs))
                 mb.build((x + rnd.uniform(-.4, .4), y + rnd.uniform(-.4, .4), G0 - T.Z))
                 k += 1
+    # deret depan di tepi boulevard (timur AVE_F) supaya jalur van ke rumah pembeli tidak kosong
+    for x in range(274, int(XE) - 4, 8):
+        if abs(x - HOUSE_T[0]) < 7:
+            continue
+        mb, h = T.house(f"ef{k}", rnd.uniform(5.2, 6.2), rnd.uniform(5.4, 6.2), rnd, rnd.choice(walls),
+                        rnd.choice(roofs))
+        mb.build((x + rnd.uniform(-.3, .3), -14.0, G0 - T.Z))
+        k += 1
     # rumah pembeli tujuan (lebih besar, pagar, muka ke +y)
     mb, h = T.house("eh_target", 7.0, 7.0, rnd, "wall_peach", "roof_orange")
     ob = mb.build((HOUSE_T[0], HOUSE_T[1], G0 - T.Z))
@@ -519,20 +527,39 @@ def base_plate():
         g.box(X0 - .02, Y0 - .02, z - .2, X1 + .02, Y1 + .02, z, "dio_soil2")
     g.box(X0 + .5, Y0 + .5, -4.6, X1 - .5, Y1 - .5, -3.6, "dio_base")
     g.box(X0, Y0, 0, X1, Y1, G0 - .02, "pk_grass")
+    # persimpangan: bidang TIDAK boleh bertumpuk (volume bertumpuk di satu mesh = hitam). Aspal boulevard utuh;
+    # aspal avenue dipotong di boulevard; trotoar boulevard dipotong di avenue; trotoar avenue dipotong di boulevard.
+    def cut(lo, hi, holes):
+        segs, cur = [], lo
+        for h0, h1 in sorted(holes):
+            if h1 <= cur or h0 >= hi:
+                continue
+            if h0 > cur:
+                segs.append((cur, h0))
+            cur = max(cur, h1)
+        if cur < hi:
+            segs.append((cur, hi))
+        return segs
+    ave_x = [(a0, a1) for a0, a1 in Q.AVE]
+    blv_y = [(b0, b1) for b0, b1 in Q.BLV]
+    blv_wide = [(b0 - 2.2, b1 + 2.2) for b0, b1 in Q.BLV]
     for (b0, b1) in Q.BLV:
         g.box(X0, b0, G0 - .02, X1, b1, G0, "pk_asph")
         for xx in range(int(X0), int(X1), 7):
-            if not any(a0 - 1 < xx < a1 + 1 for a0, a1 in Q.AVE):
+            if not any(a0 - 6 < xx < a1 + 2.5 for a0, a1 in Q.AVE):
                 g.box(xx, (b0 + b1) / 2 - .12, G0, xx + 3.5, (b0 + b1) / 2 + .12, G0 + .015, "pk_line")
         for yy in (b0 - 2.2, b1):
-            g.box(X0, yy, G0 - .02, X1, yy + 2.2, G0 + .12, "pk_walk")
+            for x0_, x1_ in cut(X0, X1, ave_x):
+                g.box(x0_, yy, G0 - .02, x1_, yy + 2.2, G0 + .12, "pk_walk")
     for (a0, a1) in Q.AVE:
-        g.box(a0, Y0, G0 - .02, a1, Y1, G0, "pk_asph")
+        for y0_, y1_ in cut(Y0, Y1, blv_y):
+            g.box(a0, y0_, G0 - .02, a1, y1_, G0, "pk_asph")
         for yy in range(int(Y0), int(Y1), 7):
-            if not any(b0 - 1 < yy < b1 + 1 for b0, b1 in Q.BLV):
+            if not any(b0 - 6 < yy < b1 + 2.5 for b0, b1 in Q.BLV):
                 g.box((a0 + a1) / 2 - .12, yy, G0, (a0 + a1) / 2 + .12, yy + 3.5, G0 + .015, "pk_line")
         for xx in (a0 - 2.2, a1):
-            g.box(xx, Y0, G0 - .02, xx + 2.2, Y1, G0 + .12, "pk_walk")
+            for y0_, y1_ in cut(Y0, Y1, blv_wide):
+                g.box(xx, y0_, G0 - .02, xx + 2.2, y1_, G0 + .12, "pk_walk")
     u0, u1 = Q.UMKM
     g.box(Q.UX[0], u0, G0 - .015, Q.UX[1], u1, G0 + .005, "pk_asph")
     g.box(Q.UX[0], u1, G0 - .015, Q.UX[1], Q.ROW_N, G0 + .1, "tw_plaza")
