@@ -252,7 +252,7 @@ def o02(n, A_):
     v = GK.blind_van("van", "van_or", "KURIR", loc=(gx, gy + 14, G0), rot_z=-math.pi / 2)
     key(v, "location", 1, (gx, gy + 14, G0))
     anim(v, "location", fr(sid, 3.5), fr(sid, 4.55), (gx, gy + 14, G0), (gx, gy - 6.5, G0), "out")
-    anim(v, "location", fr(sid, 4.55), fr(sid, 5.95), (gx, gy - 6.5, G0), (gx + 9, gy - 13.8, G0), "in")
+    anim(v, "location", fr(sid, 4.55), fr(sid, 5.95), (gx, gy - 6.5, G0), (gx + 5, gy - 9.0, G0), "in")
     key(v, "rotation_euler", fr(sid, 4.35), (0, 0, -math.pi / 2))
     anim(v, "rotation_euler", fr(sid, 4.35), fr(sid, 5.2), (0, 0, -math.pi / 2), (0, 0, 0))
     kr = L.character("kr", dict(skin="skin2", top="van_or", sleeve="van_or", bottom="wk_pants", shoe="shoe_dk",
