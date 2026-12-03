@@ -297,9 +297,9 @@ def o04(n, A_):
     ks = kaos("ks", 1.1, "gk_shirt2", (1.55, .2, .45), -.2)
     pop_in(ks, fr(sid, 9.85), 1.0, 8)
     spin(ks, fr(sid, 10.0), n_all(n), .35)
-    p1 = bs("p1", "Rp100.000", (1.5, -.9, 3.0), .48, "gk_org")
+    p1 = bs("p1", "Rp100.000", (.55, -.9, 3.0), .42, "gk_org")
     stamp_in(p1, fr(sid, 10.5), 1.0, 6)
-    ok = L.checkmark("ok", (2.55, -.9, 3.9), .6)
+    ok = L.checkmark("ok", (.35, -.9, 5.4), .6)
     pop_in(ok, fr(sid, 11.39), .7, 7)
     p2 = gold("p2", "PAS", (-1.25, -.8, 5.25), .5)
     stamp_in(p2, fr(sid, 11.39), 1.0, 6)
@@ -314,13 +314,13 @@ def o05(n, A_):
     info = kota(n)
     sx, sy, _ = info["mp"]["shp"]
     wx, wy, _ = info["wh"]["face"]
-    p1 = org("p1", "Rp100.000", (sx - 4, sy - 18, G0 + 40), 4.6, face(-100))
+    p1 = org("p1", "Rp100.000", (sx - 15, sy - 18, G0 + 40), 4.4, face(-100))
     stamp_in(p1, fr(sid, 12.3), 1.0, 6)
-    coin_arc("ca", sid, 12.6, 22, (sx - 8, sy - 14, G0 + 34), (wx + 6, wy - 8, G0 + 16), .07, 3.2, 26.0, 5, 22)
+    coin_arc("ca", sid, 12.6, 22, (sx - 8, sy - 14, G0 + 34), (wx + 6, wy - 8, G0 + 8), .07, 3.2, 26.0, 5, 22)
     coin_arc("cb", sid, 13.4, 9, (sx - 20, sy - 18, G0 + 30), (sx - 34, sy - 30, G0 + 1), .09, 3.0, 6.0, 7, 16)
-    p2 = bs("p2", "KE PENJUAL", (wx + 16, wy - 10, G0 + 22), 4.2, "hd_navy", rot_z=face(-100))
+    p2 = bs("p2", "KE PENJUAL", (wx + 5, wy - 10, G0 + 21), 4.8, "hd_navy", rot_z=face(-100))
     pop_in(p2, fr(sid, 12.97), 1.0, 7)
-    p3 = bs("p3", "NGGAK SEGITU", (wx + 16, wy - 10, G0 + 29), 4.2, "hd_red", rot_z=face(-100))
+    p3 = bs("p3", "NGGAK SEGITU", (wx + 5, wy - 10, G0 + 29.5), 4.8, "hd_red", rot_z=face(-100))
     stamp_in(p3, fr(sid, 13.6), 1.0, 6)
     mx = (sx + wx) / 2 - 10
     camera(sid, [(12.25, (mx, 20, 18), -96, 18, 178), (13.8, (mx, 22, 18), -100, 20, 172),
