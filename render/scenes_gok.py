@@ -252,17 +252,17 @@ def o02(n, A_):
     v = GK.blind_van("van", "van_or", "KURIR", loc=(gx, gy + 14, G0), rot_z=-math.pi / 2)
     key(v, "location", 1, (gx, gy + 14, G0))
     anim(v, "location", fr(sid, 3.5), fr(sid, 4.55), (gx, gy + 14, G0), (gx, gy - 6.5, G0), "out")
-    anim(v, "location", fr(sid, 4.55), fr(sid, 5.95), (gx, gy - 6.5, G0), (gx + 16, gy - 13.8, G0), "in")
+    anim(v, "location", fr(sid, 4.55), fr(sid, 5.95), (gx, gy - 6.5, G0), (gx + 9, gy - 13.8, G0), "in")
     key(v, "rotation_euler", fr(sid, 4.35), (0, 0, -math.pi / 2))
     anim(v, "rotation_euler", fr(sid, 4.35), fr(sid, 5.2), (0, 0, -math.pi / 2), (0, 0, 0))
     kr = L.character("kr", dict(skin="skin2", top="van_or", sleeve="van_or", bottom="wk_pants", shoe="shoe_dk",
                                 hair="cap", hair_col="van_or", acc=()), (gx - 4.5, gy + 1.5, G0 + .12), math.pi - .6)
     L.pose(kr, "wave", fr(sid, 3.9))
-    sg = bs("sg", "KURIR TETAP DIBAYAR", (gx - 2, gy - 2, G0 + 9.0), .85, "hd_green", rot_z=face(70))
+    sg = bs("sg", "KURIR TETAP DIBAYAR", (gx + 5, gy + 2, G0 + 12.0), .9, "hd_green", rot_z=face(-72))
     stamp_in(sg, fr(sid, 4.81), 1.0, 6)
     coin_arc("ca", sid, 4.85, 8, (gx - 6, gy - 6, G0 + 7), (gx + 6, gy - 9, G0 + 3), .06, 1.4, 4.0, 4, 14)
-    camera(sid, [(3.50, (gx, gy + 4, 3.0), 62, 26, 40), (4.8, (gx + 3, gy - 2, 3.0), 68, 24, 38),
-                 (5.95, (gx + 8, gy - 9, 3.0), 74, 22, 38)], lens=24)
+    camera(sid, [(3.50, (gx + 1, gy + 4, 4.0), -66, 36, 46), (4.8, (gx + 4, gy + 1, 4.0), -71, 41, 46),
+                 (5.95, (gx + 7, gy - 3, 4.0), -76, 46, 47)], lens=24)
     A_["VAN"] = (v, (0, 0, 3.0))
 
 
