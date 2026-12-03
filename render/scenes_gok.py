@@ -552,9 +552,9 @@ def o14(n, A_):
             tv.hide_render = True
             for c in tv.children_recursive:
                 c.hide_render = True
-    v = GK.blind_van("van", "van_or", "KURIR", loc=(232.0, lane, G0), rot_z=0.0)
-    key(v, "location", 1, (232.0, lane, G0))
-    anim(v, "location", fr(sid, 41.1), fr(sid, 43.6), (232.0, lane, G0), (tx - 2.0, lane, G0), "out")
+    v = GK.blind_van("van", "van_or", "KURIR", loc=(255.0, lane, G0), rot_z=0.0)
+    key(v, "location", 1, (255.0, lane, G0))
+    anim(v, "location", fr(sid, 41.1), fr(sid, 43.6), (255.0, lane, G0), (tx - 2.0, lane, G0), "out")
     t1 = bs("t1", "ONGKIR", (0, 0, 4.2), .8, "hd_red", rot_z=0.0)
     t1.parent = v
     pop_in(t1, fr(sid, 41.73), 1.0, 6)
@@ -577,7 +577,7 @@ def o14(n, A_):
     for k in range(0, 23):
         t = 41.1 + k * .2
         u = min(1.0, max(0.0, (t - 41.1) / 2.5))
-        vx = 232.0 + (tx - 2.0 - 232.0) * K.ease(u, "out")
+        vx = 255.0 + (tx - 2.0 - 255.0) * K.ease(u, "out")
         ks_.append((t, (vx + 1.5, lane - 3, 2.5), -96 + 6 * u, 48 - 10 * u, 30 - 1.5 * u))
     ks_.append((45.55, (tx - 1, lane - 6, 3.0), -90, 38, 29))
     camera(sid, ks_, lens=24)
