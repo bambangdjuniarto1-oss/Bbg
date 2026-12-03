@@ -661,7 +661,7 @@ def o17(n, A_):
     rz = face(az)
     for k, (body, col, t) in enumerate((("ADMIN", "hd_navy", 55.45), ("ONGKIR", "hd_green", 55.73),
                                         ("PROSES", "gk_org", 55.95))):
-        p = bs(f"f{k}", body, (dx - 3.2 + k * 1.2, dy - 2.6, 3.2 + k * .5), .3, col, rot_z=rz)
+        p = bs(f"f{k}", body, (dx - 1.7 + k * .9, dy - 2.6, 3.1 + k * .55), .28, col, rot_z=rz)
         pop_in(p, fr(sid, t), 1.0, 5)
         fly(p, fr(sid, 56.4) + k * 3, fr(sid, 56.4) + k * 3 + 9, (dx, dy - .3, 1.6), .05, "in")
     ph = gold("ph", "HPP", (dx - 1.4, dy - .8, 3.1), .6, rz)
