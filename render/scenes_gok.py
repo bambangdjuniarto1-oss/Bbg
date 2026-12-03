@@ -411,15 +411,15 @@ def o09(n, A_):
     merah kanan; pelat TOTAL Rp19.250 emas."""
     sid = "O09"
     neon(rig_c=(0, 0, 3.0), rig_s=1.6)
-    cd = card("cd", "fee_card", 4.4, (-1.05, .3, .45), .1, 1.0)
+    cd = card("cd", "fee_card", 4.4, (-1.3, .3, .45), .1, 1.0)
     slam(cd, fr(sid, 26.75), 6.0, .45, 6, 1.0)
     V.disc_ped("pdR", 1.1, "hd_red", (1.75, 0, 0), em=2.0, h=.45)
     for k, hh in enumerate((.36, .29, .1)):
         sg = bar_seg(f"sg{k}", (1.75, 0, .45 + sum((.36, .29, .1)[:k])), 1.5, 1.0, hh)
         slam(sg, fr(sid, 27.0) + k * 3, 4.0 + k, .45 + sum((.36, .29, .1)[:k]), 5, 1.0)
-    pt = gold("pt", "Rp19.250", (1.6, -.8, 3.2), .42)
+    pt = gold("pt", "Rp19.250", (1.75, -.8, 3.2), .34)
     stamp_in(pt, fr(sid, 27.53), 1.0, 6)
-    pl = bs("pl", "LEBIH!", (1.6, -.8, 4.05), .36, "hd_red")
+    pl = bs("pl", "LEBIH!", (1.75, -.8, 3.95), .32, "hd_red")
     pop_in(pl, fr(sid, 28.45), 1.0, 6)
     neon_cam(sid, 26.65, 29.20, 2.5, 13.0, (-86, -94))
     A_["CD"] = (cd, (0, 0, 3.2))
