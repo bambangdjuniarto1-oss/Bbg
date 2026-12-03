@@ -1,0 +1,1021 @@
+{
+ "scenes": [
+  {
+   "id": "O01",
+   "bubble": "**12.12**: ongkirnya **Rp0**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O02",
+   "bubble": "Kurir **tetap dibayar**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O03",
+   "bubble": "Duitnya **dari mana?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O04",
+   "bubble": "1 kaos **Rp100.000**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O05",
+   "bubble": "Yang masuk ke penjual **nggak segitu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O06",
+   "bubble": "Admin fashion **-Rp10.000**",
+   "labels": [
+    {
+     "anchor": "BAR",
+     "title": "SHOPEE SELLER",
+     "sub": "biaya admin fashion Kat. A non-Star: 10%",
+     "color": "red",
+     "t": 15.6,
+     "lift": 50,
+     "until": 16.95
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O07",
+   "bubble": "Gratis ongkir **-Rp8.000**",
+   "labels": [
+    {
+     "anchor": "VN",
+     "title": "TARIF 2026",
+     "sub": "Gratis Ongkir XTRA: 1-8% per produk",
+     "color": "green",
+     "t": 19.9,
+     "lift": 40,
+     "until": 21.85
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O08",
+   "bubble": "Proses pesanan **-Rp1.250**",
+   "labels": [
+    {
+     "anchor": "TG",
+     "title": "SEJAK JULI 2025",
+     "sub": "biaya proses pesanan Rp1.250/pesanan",
+     "color": "cyan",
+     "t": 25.4,
+     "lift": 40
+    }
+   ],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O09",
+   "bubble": "Total potongan **Rp19.250**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O10",
+   "bubble": "Lebih gede dari **cukai rokok**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O11",
+   "bubble": "Belum **iklan + afiliator**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O12",
+   "bubble": "Penjual **rela rugi?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O13",
+   "bubble": "Marketplace **lebih mahal**",
+   "labels": [
+    {
+     "anchor": "LT",
+     "title": "ILUSTRASI",
+     "sub": "harga contoh, bukan harga resmi toko",
+     "color": "gold",
+     "t": 40.5,
+     "lift": 40
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O14",
+   "bubble": "Ongkir **pindah ke harga**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O15",
+   "bubble": "Harga tetap = **untung kepotong**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O16",
+   "bubble": "Untung **50% jadi 25%**",
+   "labels": [
+    {
+     "anchor": "MC",
+     "title": "KONTAN",
+     "sub": "seller baju: dulu untung 50%, kini 25%",
+     "color": "red",
+     "t": 49.9,
+     "lift": 40,
+     "until": 52.6
+    }
+   ],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O17",
+   "bubble": "Masukin ke **HPP** sebelum 12.12",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O18",
+   "bubble": "**Kalkulator HPP** • link di bio",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O19",
+   "bubble": "Gratis ongkir = **ongkir di harga**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "O20",
+   "bubble": "**SETUJU / NGGAK?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O21",
+   "bubble": "Part 2: **harga coret 12.12**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "O22",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  }
+ ],
+ "hero": [
+  {
+   "t0": 17.02,
+   "t1": 18.45,
+   "text": "-Rp**10.000**",
+   "sub": "admin fashion Kategori A: 10% (seller non-Star)",
+   "style": "red",
+   "size": 108,
+   "y": 1480
+  },
+  {
+   "t0": 21.91,
+   "t1": 23.05,
+   "text": "-Rp**8.000**",
+   "sub": "program Gratis Ongkir XTRA: tarif sampai 8%",
+   "style": "red",
+   "size": 108,
+   "y": 1480
+  },
+  {
+   "t0": 27.53,
+   "t1": 29.1,
+   "text": "Rp**19.250**",
+   "sub": "Rp10.000 + Rp8.000 + Rp1.250 dari kaos Rp100.000",
+   "style": "red",
+   "size": 120,
+   "y": 1480,
+   "count": {
+    "t0": 27.53,
+    "t1": 28.2,
+    "frm": 0,
+    "to": 19250,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 52.9,
+   "t1": 54.05,
+   "text": "**25**%",
+   "sub": "untung seller baju dulu 50% (Kontan)",
+   "style": "red",
+   "size": 140,
+   "y": 1480,
+   "count": {
+    "t0": 52.9,
+    "t1": 53.3,
+    "frm": 50,
+    "to": 25,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "comments": [
+  {
+   "t": 65.0,
+   "text": "SETUJU, pantes di web tokonya lebih murah",
+   "y": 1400
+  },
+  {
+   "t": 65.6,
+   "text": "NGGAK, aku tetap suka gratis ongkir",
+   "y": 1550
+  },
+  {
+   "t": 66.0,
+   "text": "SETUJU! seller kejepit tiap tanggal kembar",
+   "y": 1700
+  }
+ ],
+ "comment_scene": "O20",
+ "bisubs": [
+  [
+   0,
+   1.685,
+   "**12 Desember** nanti,",
+   ""
+  ],
+  [
+   1.685,
+   2.413,
+   "kamu **checkout**,",
+   ""
+  ],
+  [
+   2.413,
+   3.513,
+   "ongkirnya **nol**.",
+   ""
+  ],
+  [
+   3.513,
+   5.954,
+   "Kurirnya **tetap dibayar**.",
+   ""
+  ],
+  [
+   5.954,
+   6.917,
+   "**Duitnya dari mana?**",
+   ""
+  ],
+  [
+   6.917,
+   9.658,
+   "Kita ikutin 1 kaos **Rp100.000**,",
+   ""
+  ],
+  [
+   9.658,
+   12.24,
+   "kamu bayar **Rp100.000** pas.",
+   ""
+  ],
+  [
+   12.24,
+   13.526,
+   "Yang masuk ke penjual",
+   ""
+  ],
+  [
+   13.526,
+   15.126,
+   "**nggak sampai segitu**.",
+   ""
+  ],
+  [
+   15.126,
+   16.508,
+   "**Admin fashion** dipotong",
+   ""
+  ],
+  [
+   16.508,
+   18.599,
+   "sampai **Rp10.000**.",
+   ""
+  ],
+  [
+   18.599,
+   20.526,
+   "Ikut program **gratis ongkir**,",
+   ""
+  ],
+  [
+   20.526,
+   23.145,
+   "dipotong lagi sampai **Rp8.000**.",
+   ""
+  ],
+  [
+   23.145,
+   24.508,
+   "Plus **biaya proses pesanan**",
+   ""
+  ],
+  [
+   24.508,
+   26.667,
+   "**Rp1.250**,",
+   ""
+  ],
+  [
+   26.667,
+   29.231,
+   "totalnya **Rp19.000 lebih**.",
+   ""
+  ],
+  [
+   29.231,
+   30.595,
+   "**Lebih gede** dari **cukai**",
+   ""
+  ],
+  [
+   30.595,
+   31.94,
+   "**sebungkus rokok**.",
+   ""
+  ],
+  [
+   31.94,
+   32.831,
+   "Itu belum **iklan**",
+   ""
+  ],
+  [
+   32.831,
+   34.395,
+   "dan belum **afiliator**.",
+   ""
+  ],
+  [
+   34.395,
+   36.213,
+   "Terus penjualnya **rela rugi?**",
+   ""
+  ],
+  [
+   36.213,
+   37.363,
+   "**Nggak juga**.",
+   ""
+  ],
+  [
+   37.363,
+   38.381,
+   "Banyak yang pasang harga",
+   ""
+  ],
+  [
+   38.381,
+   39.326,
+   "di **marketplace**,",
+   ""
+  ],
+  [
+   39.326,
+   41.181,
+   "**lebih mahal** daripada di Instagram.",
+   ""
+  ],
+  [
+   41.181,
+   42.654,
+   "Jadi ongkirnya tetap",
+   ""
+  ],
+  [
+   42.654,
+   43.945,
+   "**kamu yang bayar**.",
+   ""
+  ],
+  [
+   43.945,
+   45.581,
+   "Cuma sekarang namanya **harga**.",
+   ""
+  ],
+  [
+   45.581,
+   47.29,
+   "Yang nggak berani **naikin harga**,",
+   ""
+  ],
+  [
+   47.29,
+   48.872,
+   "**untungnya** yang **kepotong**.",
+   ""
+  ],
+  [
+   48.872,
+   50.781,
+   "Ada **seller baju** yang",
+   ""
+  ],
+  [
+   50.781,
+   51.672,
+   "untungnya turun dari",
+   ""
+  ],
+  [
+   51.672,
+   54.145,
+   "**50%** jadi **25%**.",
+   ""
+  ],
+  [
+   54.145,
+   55.395,
+   "Buat kamu yang **jualan**,",
+   ""
+  ],
+  [
+   55.395,
+   56.631,
+   "masukin **semua potongan** tadi",
+   ""
+  ],
+  [
+   56.631,
+   58.668,
+   "ke **HPP** sebelum ikut **12.12**.",
+   ""
+  ],
+  [
+   58.963,
+   60.854,
+   "**Kalkulatornya** ada di **link bio**.",
+   "",
+   1600
+  ],
+  [
+   60.854,
+   62.163,
+   "Jadi **gratis ongkir** itu",
+   ""
+  ],
+  [
+   62.163,
+   64.417,
+   "cuma ongkir yang **dipindah ke harga**.",
+   ""
+  ],
+  [
+   64.417,
+   65.163,
+   "**Setuju** atau **nggak?**",
+   ""
+  ],
+  [
+   65.163,
+   66.213,
+   "Tulis di **komen**.",
+   ""
+  ],
+  [
+   66.213,
+   67.345,
+   "Besok **part 2**,",
+   ""
+  ],
+  [
+   67.345,
+   69.345,
+   "**harga coret** 12.12.",
+   ""
+  ],
+  [
+   69.345,
+   71.095,
+   "**Follow** biar nggak ketinggalan.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.05,
+    0.8
+   ],
+   [
+    0.35,
+    0.6
+   ],
+   [
+    1.75,
+    0.7
+   ],
+   [
+    2.89,
+    1.2
+   ],
+   [
+    3.6,
+    0.4
+   ],
+   [
+    4.81,
+    1.0
+   ],
+   [
+    6.05,
+    0.6
+   ],
+   [
+    7.75,
+    0.5
+   ],
+   [
+    8.47,
+    1.0
+   ],
+   [
+    9.85,
+    0.5
+   ],
+   [
+    10.5,
+    1.0
+   ],
+   [
+    11.39,
+    0.8
+   ],
+   [
+    12.3,
+    0.9
+   ],
+   [
+    12.97,
+    0.5
+   ],
+   [
+    13.6,
+    1.1
+   ],
+   [
+    15.2,
+    0.5
+   ],
+   [
+    15.82,
+    0.9
+   ],
+   [
+    16.9,
+    0.5
+   ],
+   [
+    17.02,
+    1.2
+   ],
+   [
+    19.37,
+    0.5
+   ],
+   [
+    19.77,
+    0.8
+   ],
+   [
+    20.59,
+    0.9
+   ],
+   [
+    21.6,
+    0.5
+   ],
+   [
+    21.91,
+    1.2
+   ],
+   [
+    23.84,
+    0.5
+   ],
+   [
+    24.57,
+    1.1
+   ],
+   [
+    24.9,
+    0.4
+   ],
+   [
+    25.1,
+    0.4
+   ],
+   [
+    25.35,
+    0.4
+   ],
+   [
+    26.75,
+    0.9
+   ],
+   [
+    27.53,
+    1.3
+   ],
+   [
+    28.45,
+    0.8
+   ],
+   [
+    29.9,
+    0.9
+   ],
+   [
+    30.66,
+    1.0
+   ],
+   [
+    32.24,
+    0.9
+   ],
+   [
+    32.51,
+    0.8
+   ],
+   [
+    33.34,
+    0.8
+   ],
+   [
+    35.4,
+    1.0
+   ],
+   [
+    36.27,
+    1.1
+   ],
+   [
+    36.42,
+    0.8
+   ],
+   [
+    37.42,
+    0.5
+   ],
+   [
+    38.57,
+    0.6
+   ],
+   [
+    39.51,
+    1.0
+   ],
+   [
+    40.3,
+    0.4
+   ],
+   [
+    41.73,
+    0.7
+   ],
+   [
+    42.71,
+    0.6
+   ],
+   [
+    43.6,
+    0.5
+   ],
+   [
+    44.49,
+    1.2
+   ],
+   [
+    45.73,
+    0.5
+   ],
+   [
+    46.19,
+    0.7
+   ],
+   [
+    47.35,
+    0.5
+   ],
+   [
+    47.91,
+    0.9
+   ],
+   [
+    48.13,
+    1.0
+   ],
+   [
+    49.77,
+    0.6
+   ],
+   [
+    50.84,
+    0.6
+   ],
+   [
+    51.73,
+    1.0
+   ],
+   [
+    52.68,
+    0.8
+   ],
+   [
+    52.9,
+    1.3
+   ],
+   [
+    55.45,
+    0.4
+   ],
+   [
+    55.73,
+    0.4
+   ],
+   [
+    55.95,
+    0.4
+   ],
+   [
+    56.84,
+    1.1
+   ],
+   [
+    57.49,
+    0.8
+   ],
+   [
+    59.02,
+    0.5
+   ],
+   [
+    59.86,
+    1.1
+   ],
+   [
+    61.66,
+    0.8
+   ],
+   [
+    62.5,
+    0.5
+   ],
+   [
+    63.55,
+    1.2
+   ],
+   [
+    64.48,
+    0.9
+   ],
+   [
+    64.6,
+    0.6
+   ],
+   [
+    64.95,
+    0.6
+   ],
+   [
+    65.22,
+    0.5
+   ],
+   [
+    66.73,
+    1.1
+   ],
+   [
+    67.41,
+    0.5
+   ],
+   [
+    67.55,
+    0.9
+   ],
+   [
+    67.93,
+    1.0
+   ],
+   [
+    69.4,
+    0.6
+   ],
+   [
+    70.5,
+    0.4
+   ]
+  ],
+  "flash": [
+   [
+    0.05,
+    0.18,
+    "w"
+   ],
+   [
+    2.89,
+    0.18,
+    "w"
+   ],
+   [
+    4.81,
+    0.14,
+    "w"
+   ],
+   [
+    8.47,
+    0.16,
+    "w"
+   ],
+   [
+    13.6,
+    0.2,
+    "r"
+   ],
+   [
+    15.82,
+    0.22,
+    "w"
+   ],
+   [
+    17.02,
+    0.2,
+    "r"
+   ],
+   [
+    20.59,
+    0.22,
+    "w"
+   ],
+   [
+    21.91,
+    0.2,
+    "r"
+   ],
+   [
+    24.57,
+    0.16,
+    "r"
+   ],
+   [
+    27.53,
+    0.24,
+    "r"
+   ],
+   [
+    30.66,
+    0.18,
+    "r"
+   ],
+   [
+    36.27,
+    0.2,
+    "r"
+   ],
+   [
+    39.51,
+    0.16,
+    "w"
+   ],
+   [
+    44.49,
+    0.22,
+    "w"
+   ],
+   [
+    47.91,
+    0.22,
+    "w"
+   ],
+   [
+    52.9,
+    0.24,
+    "r"
+   ],
+   [
+    56.84,
+    0.18,
+    "w"
+   ],
+   [
+    59.86,
+    0.16,
+    "w"
+   ],
+   [
+    63.55,
+    0.2,
+    "w"
+   ],
+   [
+    66.73,
+    0.18,
+    "w"
+   ],
+   [
+    67.55,
+    0.18,
+    "r"
+   ]
+  ],
+  "chroma": [
+   [
+    2.89,
+    0.3
+   ],
+   [
+    13.6,
+    0.3
+   ],
+   [
+    17.02,
+    0.3
+   ],
+   [
+    21.91,
+    0.3
+   ],
+   [
+    27.53,
+    0.4
+   ],
+   [
+    36.27,
+    0.3
+   ],
+   [
+    44.49,
+    0.35
+   ],
+   [
+    52.9,
+    0.4
+   ],
+   [
+    63.55,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
