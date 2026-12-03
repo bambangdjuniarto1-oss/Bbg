@@ -349,7 +349,7 @@ def o06(n, A_):
     top = segs[-1]
     fly(top, fr(sid, 16.0), fr(sid, 16.9), (1.75, -.3, 2.6), .8, "inout")
     anim(top, "rotation_euler", fr(sid, 16.0), fr(sid, 16.9), (0, 0, 0), (0, .5, 1.2))
-    pm = bs("pm", "-Rp10.000", (1.75, -.9, 4.15), .5, "hd_red")
+    pm = bs("pm", "-Rp10.000", (1.4, -.9, 4.15), .45, "hd_red")
     stamp_in(pm, fr(sid, 17.02), 1.0, 6)
     neon_cam(sid, 15.10, 18.55, 2.6, 13.6, (-84, -95))
     A_["BAR"] = (segs[5], (0, 0, 0))
@@ -374,7 +374,7 @@ def o07(n, A_):
     top.scale = (1, 1, .8)
     fly(top, fr(sid, 20.75), fr(sid, 21.6), (1.7, -.1, 1.4), .7, "inout")
     anim(top, "rotation_euler", fr(sid, 20.75), fr(sid, 21.6), (0, 0, 0), (0, -.4, -1.0))
-    pm = bs("pm", "-Rp8.000", (1.7, -.9, 3.25), .52, "hd_red")
+    pm = bs("pm", "-Rp8.000", (1.45, -.9, 3.25), .48, "hd_red")
     stamp_in(pm, fr(sid, 21.91), 1.0, 6)
     neon_cam(sid, 18.55, 23.10, 2.5, 13.6, (-96, -84))
     A_["VN"] = (vn, (0, 0, 1.2))
