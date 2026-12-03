@@ -631,15 +631,17 @@ def o16(n, A_):
     tx, ty = -2.0, -1.0
     cx_, cy_ = tx + math.cos(math.radians(az)) * 7, ty + math.sin(math.radians(az)) * 7
     rx, ry = -math.sin(math.radians(az)), math.cos(math.radians(az))
-    nw = card("nw", "art_kontan", 2.8, (cx_ - 1.2 * rx, cy_ - 1.2 * ry, 5.6), rz, 1.0, 49.77, sid)
+    cx_, cy_ = cx_ + 1.1 * rx, cy_ + 1.1 * ry          # geser ke tengah bingkai (sumbu kanan kamera)
+    fx_, fy_ = math.cos(math.radians(az)), math.sin(math.radians(az))      # arah ke kamera
+    nw = card("nw", "art_kontan", 2.6, (cx_ - .7 * rx, cy_ - .7 * ry, 5.6), rz, 1.0, 49.77, sid)
     vanish(nw, fr(sid, 51.1))
     mc = card("mc", "margin_card", 4.4, (cx_, cy_, 3.2), rz, 1.0, 50.84, sid)
-    p1 = bs("p1", "50%", (cx_ - 2.3 * rx - .5, cy_ - 2.3 * ry - .8, 7.0), .8, "hd_green", rot_z=rz)
+    p1 = bs("p1", "50%", (cx_ - 1.7 * rx + .3 * fx_, cy_ - 1.7 * ry + .3 * fy_, 8.3), .7, "hd_green", rot_z=rz)
     pop_in(p1, fr(sid, 51.73), 1.0, 6)
-    x1 = B.cross_x("x1", (cx_ - 2.3 * rx - .7, cy_ - 2.3 * ry - 1.1, 7.4), .8, 2.5)
+    x1 = B.cross_x("x1", (cx_ - 1.7 * rx + .9 * fx_, cy_ - 1.7 * ry + .9 * fy_, 8.75), .7, 2.5)
     x1.rotation_euler.z = rz
     pop_in(x1, fr(sid, 52.68), .9, 6)
-    p2 = bs("p2", "25%", (cx_ + 2.3 * rx - .5, cy_ + 2.3 * ry - .8, 7.0), 1.0, "hd_red", rot_z=rz)
+    p2 = bs("p2", "25%", (cx_ + 1.6 * rx + .3 * fx_, cy_ + 1.6 * ry + .3 * fy_, 8.3), .85, "hd_red", rot_z=rz)
     stamp_in(p2, fr(sid, 52.9), 1.0, 6)
     camera(sid, [(48.85, (tx, ty, 3.0), az - 8, 30, 34), (51.0, (tx + .5, ty - .5, 4.0), az - 2, 24, 27),
                  (54.10, (tx + 1, ty - 1, 4.4), az + 2, 20, 25)], lens=24)
