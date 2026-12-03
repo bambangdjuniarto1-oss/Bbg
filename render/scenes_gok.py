@@ -474,8 +474,8 @@ def o11(n, A_):
     slam(b1, fr(sid, 32.51), 7.0, 1.6, 6, 1.0)
     b2 = bs("b2", "+ AFILIATOR", (1.05, -.4, 2.55), .42, "hd_green")
     slam(b2, fr(sid, 33.34), 8.0, 2.55, 6, 1.0)
-    for k, (x, z, t) in enumerate(((-1.15, 2.4, 32.7), (1.05, 3.35, 33.5))):
-        q = V.qmark(f"q{k}", (x + .9, -.5, z), .3, "hd_gold", .8)
+    for k, (x, z, t) in enumerate(((-2.45, 1.75, 32.7), (2.95, 2.7, 33.5))):
+        q = V.qmark(f"q{k}", (x, -.5, z), .3, "hd_gold", .8)
         pop_in(q, fr(sid, t), 1.0, 6)
     st = gold("st", "BELUM TERMASUK", (0, -.9, 4.4), .42)
     stamp_in(st, fr(sid, 32.24), 1.0, 6)
