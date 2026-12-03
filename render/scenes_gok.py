@@ -452,13 +452,13 @@ def o10(n, A_):
     key(bm, "rotation_euler", 1, (0, 0, 0))
     key(bm, "rotation_euler", fr(sid, 29.9), (0, 0, 0))
     anim(bm, "rotation_euler", fr(sid, 29.9), fr(sid, 30.5), (0, 0, 0), (0, -.24, 0), "out")
-    p1 = gold("p1", "Rp19.250", (-2.0, -.9, 2.75), .4)
+    p1 = gold("p1", "Rp19.250", (-1.9, -.9, 2.75), .36)
     pop_in(p1, fr(sid, 29.3), 1.0, 6)
-    p2 = bs("p2", "CUKAI Rp14.772", (1.75, -.9, 3.6), .36, "hd_navy")
+    p2 = bs("p2", "CUKAI Rp14.772", (1.65, -.9, 3.6), .3, "hd_navy")
     pop_in(p2, fr(sid, 30.25), 1.0, 6)
     p3 = bs("p3", "LEBIH GEDE", (0, -.9, 4.9), .5, "hd_red")
     stamp_in(p3, fr(sid, 30.66), 1.0, 6)
-    neon_cam(sid, 29.20, 31.90, 2.6, 12.6, (-94, -86))
+    neon_cam(sid, 29.20, 31.90, 2.7, 15.2, (-93, -87))
     A_["PK"] = (pk, (0, 0, 1.0))
 
 
