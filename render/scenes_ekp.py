@@ -145,12 +145,20 @@ def bars3(prefix, vals, labels, keys, sid, t_list, x0=-2.2, dx=2.2, unit=.06, w=
     return out
 
 
+def hide_nexai():
+    import bpy
+    for o in bpy.data.objects:
+        if o.name.startswith(("nexai", "nx_logo")):
+            o.hide_render = True
+
+
 # ================================================================== KAIL
 def e01(n, A_):
     """Rp400 miliar muter di Bandung setiap Persib main: dari udara kota diorama raksasa, kamera menukik ke GBLA
     (antrean bobotoh), pelat emas Rp400 MILIAR menghentak di atas stadion, koin beterbangan ke seluruh kota."""
     sid = "E01"
     info = kota(n)
+    hide_nexai()                                          # menara NexAI menutup pelat di akhir dive
     g = info["gbla"]
     cx, cy = B.GBLA_C
     top = g["top"]
