@@ -356,12 +356,12 @@ def e10(n, A_):
     bs_ = bars3("br", (12, 15, 60), ("STADION", "KAFE", "RUMAH"), ("hd_blue", "hd_blue", "hd_gold"), sid,
                 (31.2, 31.35, 31.5), unit=.075)
     for k, (lb, x) in enumerate((("STADION", -2.2), ("NOBAR", 0), ("RUMAH", 2.2))):
-        t = navy(f"l{k}", lb, (x, -1.0, .15), .26)
+        t = blue(f"l{k}", lb, (x, -1.05, .2), .3)
         pop_in(t, fr(sid, 31.2 + k * .15), 1.0, 5)
     for k, (v, x) in enumerate(((12, -2.2), (15, 0), (60, 2.2))):
-        t = navy(f"v{k}", f"{v} M", (x, -.8, .45 + v * .075 + .35), .3)
+        t = (gold if v == 60 else blue)(f"v{k}", f"{v} M", (x, -.8, .45 + v * .075 + .4), .42 if v == 60 else .36)
         pop_in(t, fr(sid, 31.55 + k * .12), 1.0, 5)
-    cr = V.crown("cr", (2.2, 0, .45 + 60 * .075 + 1.0), .5, "n_gold", 2.0)
+    cr = V.crown("cr", (2.2, 0, .45 + 60 * .075 + 1.25), .5, "n_gold", 2.0)
     pop_in(cr, fr(sid, 31.77), 1.0, 7)
     p1 = gold("p1", "PALING GEDE", (-1.2, -.9, 4.4), .5)
     stamp_in(p1, fr(sid, 31.77), 1.0, 6)
