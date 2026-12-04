@@ -333,16 +333,16 @@ def e09(n, A_):
     """60 miliar: 3 JUTA x Rp20 RIBU; tumpukan uang tinggi menumbuk cakram emas; pelat Rp60 M."""
     sid = "E09"
     neon(rig_c=(0, 0, 3.0), rig_s=1.6)
-    m1 = blue("m1", "3 JUTA x Rp20 RIBU", (0, -.6, 5.6), .36)
+    m1 = blue("m1", "3 JUTA x Rp20 RIBU", (0, -.6, 6.55), .42)
     pop_in(m1, fr(sid, 29.08), 1.0, 6)
     V.disc_ped("pd", 1.4, "hd_gold", (0, 0, 0), em=1.6, h=.45)
     for j, x in enumerate((-.85, .85)):
         segs = SG.money_bar(f"mb{j}", x, 10, .36, .45, 1.4)
         for k, s in enumerate(segs):
             pop_in(s, fr(sid, 29.11) + k + j * 2, 1.0, 4)
-    p1 = gold("p1", "Rp60 M", (0, -1.1, 2.4), .78)
+    p1 = gold("p1", "Rp60 M", (0, -1.1, 4.7), .8)
     stamp_in(p1, fr(sid, 29.69), 1.0, 6)
-    neon_cam(sid, 29.05, 31.10, 2.8, 13.4, (-96, -88))
+    neon_cam(sid, 29.05, 31.10, 3.1, 12.0, (-96, -88))
     A_["P1"] = (p1, (0, 0, .6))
 
 
