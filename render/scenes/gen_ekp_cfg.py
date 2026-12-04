@@ -130,9 +130,6 @@ S = [
 HERO = [
     hero(0.05, 1.6, "Rp**400** M", "berputar di Bandung tiap Persib main (versi naskah)",
          dict(t0=0.05, t1=.75, frm=0, to=400, fmt="{}"), size=132),
-    hero(10.74, 12.75, "**24.000**", "rata-rata penonton GBLA per laga",
-         dict(t0=10.74, t1=11.4, frm=0, to=24000, fmt="{:,}"), style="gold", size=120),
-    hero(18.65, 19.35, "**3**%", "Rp12 M dari Rp400 M", style="red", size=140),
     hero(31.77, 33.55, "**60 M** > 15 M > 12 M", "rumah vs nobar vs stadion", style="gold", size=96),
     hero(50.52, 51.55, "Rp**400** M", "Rp100 M x 4 kali pindah tangan",
          dict(t0=50.52, t1=51.0, frm=100, to=400, fmt="{}"), size=132),
@@ -169,7 +166,8 @@ def lb(anchor, title, t, color="cyan", sub="", lift=60, until=None, dy=0):
     return d
 
 
-LABELS = {"E02": [lb("AD", "PT PERSIB BANDUNG BERMARTABAT", 7.6, "cyan", "foto: persib.co.id", 40, until=8.8)],
+LABELS = {"E02": [lb("AD", "ADHITIA PUTRA HERAWAN", 6.3, "cyan", "Deputy CEO PT Persib Bandung Bermartabat", 40,
+                     until=8.8)],
           "E05": [lb("PIE", "HITUNGAN KASAR", 17.9, "gold", "asumsi angka dari naskah, bukan data resmi", 40,
                      until=18.6)],
           "E06": [lb("IL", "ILLUME COFFEE", 19.7, "gold", "Margahayu, Bandung", 40, until=21.0)],

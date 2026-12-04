@@ -173,14 +173,12 @@ def e02(n, A_):
     kiri belakang, kartu logo Persib kanan; pelat DEPUTY CEO PERSIB."""
     sid = "E02"
     neon(rig_c=(0, 0, 2.6), rig_s=1.5)
-    gp = P.photo("gp", "ph_graha", 2.4, (-2.1, 1.4, .6), .25, .9)
+    gp = P.photo("gp", "ph_graha", 1.9, (-3.0, .9, 2.6), .35, .9)
     pop_in(gp, fr(sid, 5.2), 1.0, 9)
     ad = P.photo("ad", "ph_adhitia", 3.4, (.2, 0, .5), -.05, 1.0)
     slam(ad, fr(sid, 5.62), 5.0, .5, 7, 1.0)
-    lg = P.logo_card("lg", "lg_persib", 1.3, (2.3, .8, 2.6), -.3, pad=.16, em=1.0, plate_em=.5)
+    lg = P.logo_card("lg", "lg_persib", 1.2, (2.9, .2, 2.8), -.3, pad=.16, em=1.0, plate_em=.5)
     pop_in(lg, fr(sid, 7.47), 1.0, 8)
-    nm = navy("nm", "ADHITIA PUTRA HERAWAN", (.2, -.7, .55), .3)
-    pop_in(nm, fr(sid, 6.27), 1.0, 6)
     p1 = gold("p1", "DEPUTY CEO PERSIB", (.2, -.9, 4.55), .46)
     stamp_in(p1, fr(sid, 6.98), 1.0, 6)
     neon_cam(sid, 5.05, 8.85, 2.4, 12.6, (-84, -94))
@@ -196,14 +194,14 @@ def e03(n, A_):
     cx, cy = B.GBLA_C
     g = info["gbla"]
     az = -78
-    p1 = gold("p1", "24.000 ORANG", (cx + 2, cy - 22, G0 + 22), 4.2, face(az + 8))
+    p1 = gold("p1", "24.000 ORANG", (cx + 2, cy - 20, G0 + 13), 3.0, face(az + 8))
     stamp_in(p1, fr(sid, 10.74), 1.0, 7)
-    p0 = blue("p0", "RATA-RATA", (cx + 2, cy - 22, G0 + 27.5), 2.6, face(az + 8))
+    p0 = blue("p0", "RATA-RATA", (cx + 2, cy - 20, G0 + 17.2), 2.0, face(az + 8))
     pop_in(p0, fr(sid, 9.39), 1.0, 7)
     if g.get("fans"):
         P.crowd_jump(g["fans"], fr(sid, 9.0), n_all(n), .12, 14.0)
-    camera(sid, [(8.85, (cx - 6, cy - 26, 1), -64, 42, 70), (11.0, (cx - 2, cy - 22, 2), -72, 36, 58),
-                 (13.48, (cx + 2, cy - 20, 3), -80, 30, 50)], lens=24)
+    camera(sid, [(8.85, (cx - 6, cy - 24, 4), -64, 42, 78), (11.0, (cx - 2, cy - 22, 5), -72, 36, 68),
+                 (13.48, (cx + 2, cy - 20, 6), -80, 30, 62)], lens=24)
     A_["Q"] = (p1, (0, 0, 0))
 
 
@@ -239,15 +237,15 @@ def e05(n, A_):
     irisan merah 3% dari Rp400 M menyembul; pelat CUMA 3%."""
     sid = "E05"
     neon(rig_c=(0, 0, 2.6), rig_s=1.5)
-    m1 = blue("m1", "24 RIBU x Rp500 RIBU", (-.9, -.6, 4.9), .34)
+    m1 = blue("m1", "24 RIBU x Rp500 RIBU", (0, -.6, 5.5), .34)
     pop_in(m1, fr(sid, 16.46), 1.0, 6)
-    V.disc_ped("pdL", 1.15, "hd_gold", (-1.6, 0, 0), em=1.6, h=.45)
-    segs = SG.money_bar("mb", -1.6, 5, .36, .45, 1.4)
+    V.disc_ped("pdL", 1.05, "hd_gold", (-1.25, 0, 0), em=1.6, h=.45)
+    segs = SG.money_bar("mb", -1.25, 5, .36, .45, 1.3)
     for k, s in enumerate(segs):
         pop_in(s, fr(sid, 16.6) + 2 * k, 1.0, 5)
-    p1 = gold("p1", "Rp12 M", (-1.6, -.9, 3.0), .5)
+    p1 = gold("p1", "Rp12 M", (-1.25, -.9, 3.1), .46)
     stamp_in(p1, fr(sid, 17.24), 1.0, 6)
-    pie = V.pie("pie", [("hd_red", 3), ("hd_navy", 97)], 1.5, .4, (1.7, .3, 1.9), 72, .8)
+    pie = V.pie("pie", [("hd_red", 3), ("hd_navy", 97)], 1.15, .4, (1.45, .3, 1.6), 72, .8)
     for k, ob in enumerate(pie):
         ob.rotation_euler.x = math.pi / 2
         pop_in(ob, fr(sid, 17.8), 1.0, 8)
@@ -255,9 +253,7 @@ def e05(n, A_):
     mx, my = sl["mid"]
     anim(sl, "location", fr(sid, 18.6), fr(sid, 18.6) + 6, tuple(sl.location),
          (sl.location.x + mx * .7, sl.location.y - .4, sl.location.z + my * .7), "back")
-    p0 = navy("p0", "DARI Rp400 M", (1.7, -.4, 3.85), .3)
-    pop_in(p0, fr(sid, 17.9), 1.0, 6)
-    p2 = red("p2", "CUMA 3%", (1.6, -1.0, .75), .55)
+    p2 = red("p2", "CUMA 3%", (1.4, -1.0, 3.75), .42)
     stamp_in(p2, fr(sid, 18.65), 1.0, 6)
     neon_cam(sid, 16.40, 19.40, 2.4, 12.8, (-95, -86))
     A_["PIE"] = (pie[0], (0, 0, 0))
@@ -270,11 +266,11 @@ def e06(n, A_):
     cs = E.cafe_street(n_frames=n_all(n))
     az = -96
     rz = face(az)
-    p1 = blue("p1", "NOBAR DI KAFE", (1.2, -3.0, 10.8), .62, rz)
+    p1 = blue("p1", "NOBAR DI KAFE", (3.0, -3.0, 10.6), .62, rz)
     pop_in(p1, fr(sid, 20.05), 1.0, 7)
-    p2 = blue("p2", "& WARKOP", (14.5, -5.0, 6.6), .8, rz)
+    p2 = blue("p2", "& WARKOP", (12.8, -5.0, 6.4), .7, rz)
     pop_in(p2, fr(sid, 20.39), 1.0, 7)
-    p3 = gold("p3", "250 RIBU ORANG", (7.5, -8.0, 8.6), 1.15, rz)
+    p3 = gold("p3", "250 RIBU ORANG", (7.5, -8.0, 7.6), .95, rz)
     stamp_in(p3, fr(sid, 21.07), 1.0, 7)
     for k, p in enumerate(cs["wk"]["people"][:6]):
         if k % 2 == 0:
@@ -556,11 +552,11 @@ def e18(n, A_):
     info = kota(n)
     cx, cy = B.GBLA_C
     for k in range(4):
-        rg = ring(f"rg{k}", (cx, cy, G0 + 1.0), 6.0, "beat" if k % 2 == 0 else "beat2", 5.0, .9)
+        rg = ring(f"rg{k}", (cx, cy, G0 + 1.0), 6.0, "beat" if k % 2 == 0 else "beat2", 2.6, .22)
         f0 = fr(sid, 56.4 + k * .55)
         key(rg, "scale", 1, (.001,) * 3)
         key(rg, "scale", f0, (.2, .2, 1))
-        anim(rg, "scale", f0, f0 + 40, (.2, .2, 1), (40, 40, 1), "out")
+        anim(rg, "scale", f0, f0 + 40, (.2, .2, 1), (32, 32, 1), "out")
         key(rg, "scale", f0 + 41, (.001,) * 3)
     az = -110
     p1 = gold("p1", "EKONOMI KREATIF", (cx - 30, cy - 40, G0 + 40), 7.0, face(az))
@@ -632,7 +628,7 @@ def e21(n, A_):
     stamp_in(p1, fr(sid, 66.21), 1.0, 6)
     p2 = red("p2", "BUKAN LOGONYA", (1.6, -.9, 3.9), .36)
     stamp_in(p2, fr(sid, 67.17), 1.0, 6)
-    neon_cam(sid, 65.92, 68.08, 2.2, 12.4, (-93, -87))
+    neon_cam(sid, 65.92, 68.08, 2.6, 12.8, (-93, -87))
     A_["LG"] = (lg, (0, 0, 1.0))
 
 

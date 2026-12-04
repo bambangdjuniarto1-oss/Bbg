@@ -13,10 +13,10 @@
    "labels": [
     {
      "anchor": "AD",
-     "title": "PT PERSIB BANDUNG BERMARTABAT",
-     "sub": "foto: persib.co.id",
+     "title": "ADHITIA PUTRA HERAWAN",
+     "sub": "Deputy CEO PT Persib Bandung Bermartabat",
      "color": "cyan",
-     "t": 7.6,
+     "t": 6.3,
      "lift": 40,
      "until": 8.8
     }
@@ -239,31 +239,6 @@
     "to": 400,
     "fmt": "{}"
    }
-  },
-  {
-   "t0": 10.74,
-   "t1": 12.75,
-   "text": "**24.000**",
-   "sub": "rata-rata penonton GBLA per laga",
-   "style": "gold",
-   "size": 120,
-   "y": 1480,
-   "count": {
-    "t0": 10.74,
-    "t1": 11.4,
-    "frm": 0,
-    "to": 24000,
-    "fmt": "{:,}"
-   }
-  },
-  {
-   "t0": 18.65,
-   "t1": 19.35,
-   "text": "**3**%",
-   "sub": "Rp12 M dari Rp400 M",
-   "style": "red",
-   "size": 140,
-   "y": 1480
   },
   {
    "t0": 31.77,
