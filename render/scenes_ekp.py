@@ -431,9 +431,9 @@ def e13(n, A_):
     top = info["gbla"]["top"]
     az = -112
     rz = face(az)
-    p1 = gold("p1", "Rp100 M", (cx - 10, cy - 10, top + 16), 11.0, rz)
+    p1 = gold("p1", "Rp100 M", (cx - 10, cy - 10, top + 20), 15.0, rz)
     pop_in(p1, fr(sid, 40.44), 1.0, 7)
-    p2 = blue("p2", "JADI Rp400 M?", (cx - 10, cy - 10, top + 34), 8.5, rz)
+    p2 = blue("p2", "JADI Rp400 M?", (cx - 10, cy - 10, top + 44), 11.5, rz)
     stamp_in(p2, fr(sid, 40.88), 1.0, 7)
     hops = [(cx, cy - 20, G0 + 6), (-40, -168, G0 + 4), (-30, 18, G0 + 4), (20, 100, G0 + 20), (cx, cy - 20, G0 + 6)]
     for k in range(4):
@@ -611,7 +611,7 @@ def e20(n, A_):
         pop_in(co, fr(sid, 64.6) + k * 2, 1.0, 6)
     for k, (body, t, col, z) in enumerate((("PROMO NOBAR", 62.49, "hd_gold", 6.4), ("PAKET JAM TANDING", 63.33, "hd_navy", 5.2),
                                            ("MENU BIRU", 64.51, "hd_blue", 4.0))):
-        p = bs(f"p{k}", body, (4.5, 1.0, z), .44, "hd_blue", rot_z=rz) if col != "hd_gold" else gold(f"p{k}", body, (4.5, 1.0, z), .52, rz)
+        p = bs(f"p{k}", body, (4.4, 1.0, z), .38, "hd_blue", rot_z=rz) if col != "hd_gold" else gold(f"p{k}", body, (4.5, 1.0, z), .52, rz)
         stamp_in(p, fr(sid, t), 1.0, 6)
     camera(sid, [(62.20, (4.4, 4.0, 2.4), -76, 12, 11.0), (64.0, (4.2, 3.6, 2.8), -82, 14, 12.0),
                  (65.92, (3.8, 3.2, 3.0), -88, 15, 12.6)], lens=24)
@@ -703,7 +703,7 @@ def e24(n, A_):
     hops = [(cx, cy - 22, G0 + 4), (cx - 40, 9, G0 + 3), (-40, -168, G0 + 4), (-80, -210, G0 + 4), (-28, 100, G0 + 14)]
     for k in range(4):
         coin_arc(f"h{k}", sid, 74.6 + k * .45, 7, hops[k], hops[k + 1], .05, 2.6, 30.0, k + 1, 16)
-        tg = gold(f"x{k}", f"x{k + 1}", (hops[k + 1][0], hops[k + 1][1], hops[k + 1][2] + 14), 7.0, rz)
+        tg = gold(f"x{k}", f"x{k + 1}", (hops[k + 1][0], hops[k + 1][1], hops[k + 1][2] + 16), 10.0, rz)
         stamp_in(tg, fr(sid, 74.6 + k * .45 + .55), 1.0, 6)
     p1 = blue("p1", "4x PINDAH TANGAN", (0, -60, G0 + 64), 15.0, rz)
     stamp_in(p1, fr(sid, 75.13), 1.0, 7)
