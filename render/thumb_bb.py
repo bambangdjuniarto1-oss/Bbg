@@ -79,11 +79,11 @@ SPEC = {
     "ggm_id": dict(logo="ggm/tex/lg_gg.png", card_imgs=["ggm/r/G03/frames/0150.png", "ggm/r/G14/frames/0150.png"],
                    tile_glob=["ggm/r/G0[1-9]/frames/00[4-9]0.png", "ggm/r/G1[0-9]/frames/00[4-9]0.png"],
                    title="Rokok Rp26 Ribu, Siapa Paling Untung?", foot="Bedah Bisnis", accent="#E11D2E", bg="#16060A"),
-    "gok": dict(logo="gok/tex/lg_dbj.png", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
-                tile_glob=["gok/full/O0[1-9]/frames/00[4-9]0.png", "gok/full/O1[0-9]/frames/00[4-9]0.png"],
+    "gok": dict(label="12.12 · ONE Rp100K T-SHIRT", hero="-Rp19.250", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
+                tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
                 title="Free Shipping? It's in the Price.", accent="#EE4D2D", bg="#170A06"),
-    "gok_id": dict(logo="gok/tex/lg_dbj.png", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
-                   tile_glob=["gok/full/O0[1-9]/frames/00[4-9]0.png", "gok/full/O1[0-9]/frames/00[4-9]0.png"],
+    "gok_id": dict(label="12.12 · 1 KAOS Rp100.000", hero="-Rp19.250", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
+                   tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
                    title="Gratis Ongkir? Pindah ke Harga.", foot="Bedah Bisnis", accent="#EE4D2D", bg="#170A06"),
 }
 ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id"]
