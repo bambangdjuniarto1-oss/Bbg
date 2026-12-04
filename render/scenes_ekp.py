@@ -431,14 +431,14 @@ def e13(n, A_):
     top = info["gbla"]["top"]
     az = -112
     rz = face(az)
-    p1 = gold("p1", "Rp100 M", (cx - 10, cy - 10, top + 14), 6.0, rz)
+    p1 = gold("p1", "Rp100 M", (cx - 10, cy - 10, top + 16), 11.0, rz)
     pop_in(p1, fr(sid, 40.44), 1.0, 7)
-    p2 = navy("p2", "JADI Rp400 M?", (cx - 10, cy - 10, top + 24), 5.0, rz)
+    p2 = blue("p2", "JADI Rp400 M?", (cx - 10, cy - 10, top + 34), 8.5, rz)
     stamp_in(p2, fr(sid, 40.88), 1.0, 7)
     hops = [(cx, cy - 20, G0 + 6), (-40, -168, G0 + 4), (-30, 18, G0 + 4), (20, 100, G0 + 20), (cx, cy - 20, G0 + 6)]
     for k in range(4):
         coin_arc(f"h{k}", sid, 41.9 + k * .32, 6, hops[k], hops[k + 1], .05, 2.4, 30.0, k + 1, 16)
-    p3 = blue("p3", "PINDAH TANGAN", (-20, -60, G0 + 30), 6.0, rz)
+    p3 = blue("p3", "PINDAH TANGAN", (-20, -60, G0 + 30), 10.0, rz)
     stamp_in(p3, fr(sid, 42.25), 1.0, 7)
     camera(sid, [(40.38, (40, -30, 10), -108, 46, 300), (41.8, (30, -40, 10), -112, 50, 340),
                  (43.20, (20, -50, 10), -116, 54, 380)], lens=24)
@@ -573,7 +573,7 @@ def e18(n, A_):
         anim(rg, "scale", f0, f0 + 40, (.2, .2, 1), (32, 32, 1), "out")
         key(rg, "scale", f0 + 41, (.001,) * 3)
     az = -110
-    p1 = gold("p1", "EKONOMI KREATIF", (cx - 30, cy - 40, G0 + 40), 7.0, face(az))
+    p1 = gold("p1", "EKONOMI KREATIF", (cx - 30, cy - 40, G0 + 40), 12.0, face(az))
     stamp_in(p1, fr(sid, 57.52), 1.0, 7)
     camera(sid, [(56.30, (cx - 40, cy - 60, 0), -104, 46, 300), (57.6, (cx - 50, cy - 70, 0), -110, 48, 330),
                  (59.05, (cx - 60, cy - 80, 0), -116, 50, 360)], lens=24)
@@ -611,7 +611,7 @@ def e20(n, A_):
         pop_in(co, fr(sid, 64.6) + k * 2, 1.0, 6)
     for k, (body, t, col, z) in enumerate((("PROMO NOBAR", 62.49, "hd_gold", 6.4), ("PAKET JAM TANDING", 63.33, "hd_navy", 5.2),
                                            ("MENU BIRU", 64.51, "hd_blue", 4.0))):
-        p = bs(f"p{k}", body, (2.6, 1.2, z), .52, col, rot_z=rz) if col != "hd_gold" else gold(f"p{k}", body, (2.6, 1.2, z), .58, rz)
+        p = bs(f"p{k}", body, (4.5, 1.0, z), .44, "hd_blue", rot_z=rz) if col != "hd_gold" else gold(f"p{k}", body, (4.5, 1.0, z), .52, rz)
         stamp_in(p, fr(sid, t), 1.0, 6)
     camera(sid, [(62.20, (4.4, 4.0, 2.4), -76, 12, 11.0), (64.0, (4.2, 3.6, 2.8), -82, 14, 12.0),
                  (65.92, (3.8, 3.2, 3.0), -88, 15, 12.6)], lens=24)
@@ -703,11 +703,11 @@ def e24(n, A_):
     hops = [(cx, cy - 22, G0 + 4), (cx - 40, 9, G0 + 3), (-40, -168, G0 + 4), (-80, -210, G0 + 4), (-28, 100, G0 + 14)]
     for k in range(4):
         coin_arc(f"h{k}", sid, 74.6 + k * .45, 7, hops[k], hops[k + 1], .05, 2.6, 30.0, k + 1, 16)
-        tg = gold(f"x{k}", f"x{k + 1}", (hops[k + 1][0], hops[k + 1][1], hops[k + 1][2] + 12), 4.0, rz)
+        tg = gold(f"x{k}", f"x{k + 1}", (hops[k + 1][0], hops[k + 1][1], hops[k + 1][2] + 14), 7.0, rz)
         stamp_in(tg, fr(sid, 74.6 + k * .45 + .55), 1.0, 6)
-    p1 = blue("p1", "4x PINDAH TANGAN", (0, -60, G0 + 46), 9.0, rz)
+    p1 = blue("p1", "4x PINDAH TANGAN", (0, -60, G0 + 64), 15.0, rz)
     stamp_in(p1, fr(sid, 75.13), 1.0, 7)
-    p2 = gold("p2", "SATU LAGA", (0, -60, G0 + 34), 7.0, rz)
+    p2 = gold("p2", "SATU LAGA", (0, -60, G0 + 40), 12.5, rz)
     stamp_in(p2, fr(sid, 76.91), 1.0, 7)
     camera(sid, [(74.40, (10, -50, 0), -96, 52, 420), (76.4, (10, -55, 0), -100, 54, 440),
                  (78.33, (10, -60, 0), -104, 56, 460)], lens=24)
