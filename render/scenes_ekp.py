@@ -182,10 +182,10 @@ def e02(n, A_):
     sid = "E02"
     neon(rig_c=(0, 0, 2.6), rig_s=1.5)
     gp = P.photo("gp", "ph_graha", 1.9, (-3.0, .9, 2.6), .35, .9)
-    pop_in(gp, fr(sid, 5.2), 1.0, 9)
+    pop_in(gp, fr(sid, 5.06), 1.0, 7)
     ad = P.photo("ad", "ph_adhitia", 3.4, (.2, 0, .5), -.05, 1.0)
     slam(ad, fr(sid, 5.62), 5.0, .5, 7, 1.0)
-    lg = P.logo_card("lg", "lg_persib", 1.2, (2.9, .2, 2.8), -.3, pad=.16, em=1.0, plate_em=.5)
+    lg = P.logo_card("lg", "lg_persib", 1.0, (2.68, .3, 2.95), -.3, pad=.16, em=1.0, plate_em=.5)
     pop_in(lg, fr(sid, 7.47), 1.0, 8)
     p1 = gold("p1", "DEPUTY CEO PERSIB", (.2, -.9, 4.55), .46)
     stamp_in(p1, fr(sid, 6.98), 1.0, 6)
