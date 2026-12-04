@@ -411,11 +411,11 @@ def e12(n, A_):
     for j, (x, nn) in enumerate(zip(xs, (3, 4, 9, 3))):
         segs = SG.money_bar(f"mb{j}", x, nn, .34, .45, 1.1)
         for k, s in enumerate(segs):
-            fly(s, fr(sid, 38.35) + j * 2, fr(sid, 38.8) + j * 2, (x * .18, 0, .45 + (k + sum((3, 4, 9, 3)[:j])) * .17), None, "inout")
+            fly(s, fr(sid, 38.35) + j * 2, fr(sid, 38.8) + j * 2, (0, 0, .45 + (k + sum((3, 4, 9, 3)[:j])) * .17), None, "inout")
             anim(s, "scale", fr(sid, 38.35) + j * 2, fr(sid, 38.8) + j * 2, (1, 1, 1), (1.6, 1, .5), "inout")
-    p1 = gold("p1", "Rp100 M", (0, -1.2, 4.6), .8)
+    p1 = gold("p1", "Rp100 M", (0, -1.2, 4.55), .8)
     stamp_in(p1, fr(sid, 38.82), 1.0, 7)
-    p0 = navy("p0", "12 + 15 + 60 + 13", (0, -1.0, 5.75), .32)
+    p0 = blue("p0", "12 + 15 + 60 + 13", (0, -1.0, 6.75), .4)
     pop_in(p0, fr(sid, 38.2), 1.0, 6)
     neon_cam(sid, 38.08, 40.38, 2.8, 13.6, (-88, -94))
     A_["P1"] = (p1, (0, 0, .6))
