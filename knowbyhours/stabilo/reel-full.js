@@ -1,6 +1,6 @@
 // KnowByHours full-screen Reel: the original footage fills 1080x1920, a hook bubble shows only at the start
 // (default 5 s), logo + credit stay small on top, optional end card. node reel-full.js <cfg.js> <out.mp4>
-// cfg: {segments:[{file,s,d,crop}], credit, bubble:{kick,text,size,until,top}, endText|null, crf, bright}
+// cfg: {segments:[{file,s,d,crop}], credit, bubble:{kick,text,size,until,top,tail:'down'|'up',tailX}, endText|null, crf, bright}
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { FONTCSS, BASE, S, Y, K, W, sym, wm, lockup } = require('./gen.js');
@@ -16,13 +16,16 @@ const bub = cfg.bubble, UNTIL = bub.until || 5, TOP = bub.top || 230;
   await png('top.png', 1080, 1920, `<div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))"></div>
     <div style="position:absolute;left:44px;top:48px">${lockup(26, S.reverse)}</div>
     <div style="position:absolute;right:44px;top:54px;font:700 19px/1 Archivo;letter-spacing:.08em;color:#fff;background:rgba(11,11,12,.55);padding:9px 12px;text-transform:uppercase">${cfg.credit}</div>`);
-  // hook bubble (white speech bubble, tail pointing down at the speaker)
+  // hook bubble (white speech bubble; tail points down by default, 'up' when the bubble sits below the speaker)
   await png('bubble.png', 1080, 1920, `<div style="position:absolute;left:60px;right:60px;top:${TOP}px">
     <div style="position:relative;background:${W};border-radius:34px;padding:34px 40px 40px;box-shadow:0 24px 70px rgba(0,0,0,.45);border:6px solid ${K}">
       ${bub.kick ? `<div style="display:inline-block;background:${K};color:${Y};font:800 22px/1 Archivo;letter-spacing:.14em;padding:10px 14px;margin-bottom:22px;text-transform:uppercase">${bub.kick}</div>` : ''}
       <p class="anton" style="font-size:${bub.size || 76}px;line-height:1.14;color:${K};--hlb:${Y};--hlt:${K}">${bub.text}</p>
-      <div style="position:absolute;left:120px;bottom:-46px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:46px solid ${K}"></div>
-      <div style="position:absolute;left:128px;bottom:-34px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:34px solid ${W}"></div>
+      ${bub.tail === 'up'
+        ? `<div style="position:absolute;left:${bub.tailX || 120}px;top:-46px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:46px solid ${K}"></div>
+      <div style="position:absolute;left:${(bub.tailX || 120) + 8}px;top:-34px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:34px solid ${W}"></div>`
+        : `<div style="position:absolute;left:${bub.tailX || 120}px;bottom:-46px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:46px solid ${K}"></div>
+      <div style="position:absolute;left:${(bub.tailX || 120) + 8}px;bottom:-34px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:34px solid ${W}"></div>`}
     </div></div>`);
   if (cfg.endText !== null) await png('end.png', 1080, 1920, `<div style="position:absolute;inset:0;background:${Y}"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;padding-bottom:200px">

@@ -53,7 +53,7 @@ node stabilo/reel.js konten/reel/reel-fam.js hasil/reel-fam.mp4
 node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
 ```
 
-Atur `bubble.until` (detik), `bubble.top` (posisi), dan `bubble.size`. Pakai `endText: null` untuk menghapus end card.
+Atur `bubble.until` (detik), `bubble.top` (posisi), `bubble.size`, dan `bubble.tail: 'up'` + `tailX` kalau bubble ditaruh di bawah wajah. Pakai `endText: null` untuk menghapus end card.
 
 **Template berita lama** (single dan carousel):
 
