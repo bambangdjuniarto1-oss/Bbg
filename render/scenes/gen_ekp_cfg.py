@@ -173,10 +173,15 @@ LABELS = {"E02": [lb("AD", "ADHITIA PUTRA HERAWAN", 6.3, "cyan", "Deputy CEO PT 
           "E06": [lb("IL", "ILLUME COFFEE", 19.7, "gold", "Margahayu, Bandung", 40, until=21.0)],
           "E17": [lb("QC", "PARAFRASE", 54.0, "cyan", "peluncuran Bandros Jalan-Jalan Persib, Okt 2025", 40,
                      until=55.6)]}
+# adegan yang plate atasnya tertabrak bubble: gambar 3D digeser turun (piksel output) saat compose
+SHIFT = {"E05": 120, "E08": 180, "E09": 180, "E12": 180, "E19": 150, "E20": 180}
+
 scenes = []
 for sid, bub in S:
     scenes.append(dict(id=sid, bubble=bub, labels=LABELS.get(sid, []), tilt=0,
                        theme="city" if (sid in CITY or sid in NIGHT) else "neon"))
+    if sid in SHIFT:
+        scenes[-1]["shift_y"] = SHIFT[sid]
 
 cfg = dict(scenes=scenes, hero=HERO, comments=COMMENTS, comment_scene="E25", bisubs=SUBS, sub_y=1190,
            sub_style=dict(en_size=60, id_size=34, max_w=860),

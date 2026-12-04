@@ -53,7 +53,8 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 120
   },
   {
    "id": "E06",
@@ -84,14 +85,16 @@
    "bubble": "Nobar **di rumah**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 180
   },
   {
    "id": "E09",
    "bubble": "3 juta x 20rb = **Rp60 M**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 180
   },
   {
    "id": "E10",
@@ -112,7 +115,8 @@
    "bubble": "Total **Rp100 miliar**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 180
   },
   {
    "id": "E13",
@@ -171,14 +175,16 @@
    "bubble": "Jadwal main = **kalender jualan**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "E20",
    "bubble": "Promo nobar • **paket • menu biru**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 180
   },
   {
    "id": "E21",

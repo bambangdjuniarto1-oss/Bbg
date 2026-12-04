@@ -81,10 +81,15 @@ def pale(arr, u):
     return arr * (1 - .55 * u) + gray * (.55 * u)
 
 
-def load_raw(path):
+def load_raw(path, dy=0):
     img = Image.open(path).convert("RGB")
     if img.size != (W_, H_):
         img = img.resize((W_, H_), Image.LANCZOS)
+    if dy:
+        # geser gambar 3D ke bawah (plate atas tidak tertutup bubble); bagian atas diisi warna baris teratas
+        a = np.asarray(img)
+        top = np.repeat(a[:6].mean(axis=0, keepdims=True), dy, axis=0).astype(np.uint8)
+        img = Image.fromarray(np.concatenate([top, a[:-dy]], axis=0))
     return img
 
 
@@ -141,7 +146,7 @@ def do_scene(job):
             continue
         t = (k - 1) / FPS
         tg = anch["t0"] + t
-        img = load_raw(src)
+        img = load_raw(src, sc.get("shift_y", 0))
         st = fx_state(tg, sc["id"], fx)
         arr = grade(img, sc, st, tg)
         # crossfade dari ekor adegan sebelumnya: ekor diproses dengan gaya adegannya SENDIRI (bloom/tilt/vignette)
@@ -151,7 +156,7 @@ def do_scene(job):
             if os.path.exists(pp):
                 u = k / (tail_prev[2] + 1)
                 w = u * u * (3 - 2 * u)
-                arr = grade(load_raw(pp), prev_sc, fx_state(tg, prev_sc["id"], fx), tg) * (1 - w) + arr * w
+                arr = grade(load_raw(pp, prev_sc.get("shift_y", 0)), prev_sc, fx_state(tg, prev_sc["id"], fx), tg) * (1 - w) + arr * w
         if st["flash"]:
             v, col = st["flash"]
             arr = arr * (1 - v) + np.array(col, np.float32) * v
@@ -170,6 +175,7 @@ def do_scene(job):
             ax, ay = pos[lb["anchor"]]
             ax, ay = ax / sx, ay / sx
             ax = (ax - W_ / 2) * st["scale"] + W_ / 2
+            ay += sc.get("shift_y", 0)
             ay = (ay - H_ / 2) * st["scale"] + H_ / 2
             ax, ay = ax + lb.get("dx", 0), ay + lb.get("dy", 0)      # geser manual bila menabrak objek 3D
             if not (-40 < ax < 1120 and ay < 1900) or ay - lb.get("lift", 110) - 90 < 500:
