@@ -174,7 +174,7 @@ LABELS = {"E02": [lb("AD", "ADHITIA PUTRA HERAWAN", 6.3, "cyan", "Deputy CEO PT 
           "E17": [lb("QC", "PARAFRASE", 54.0, "cyan", "peluncuran Bandros Jalan-Jalan Persib, Okt 2025", 40,
                      until=55.6)]}
 # adegan yang plate atasnya tertabrak bubble: gambar 3D digeser turun (piksel output) saat compose
-SHIFT = {"E05": 120, "E08": 180, "E09": 180, "E12": 180, "E19": 150, "E20": 180}
+SHIFT = {"E05": 120, "E08": 260, "E09": 260, "E12": 260, "E19": 150, "E20": 260}
 
 scenes = []
 for sid, bub in S:

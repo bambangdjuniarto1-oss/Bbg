@@ -86,7 +86,7 @@
    "labels": [],
    "tilt": 0,
    "theme": "city",
-   "shift_y": 180
+   "shift_y": 260
   },
   {
    "id": "E09",
@@ -94,7 +94,7 @@
    "labels": [],
    "tilt": 0,
    "theme": "neon",
-   "shift_y": 180
+   "shift_y": 260
   },
   {
    "id": "E10",
@@ -116,7 +116,7 @@
    "labels": [],
    "tilt": 0,
    "theme": "neon",
-   "shift_y": 180
+   "shift_y": 260
   },
   {
    "id": "E13",
@@ -184,7 +184,7 @@
    "labels": [],
    "tilt": 0,
    "theme": "city",
-   "shift_y": 180
+   "shift_y": 260
   },
   {
    "id": "E21",
