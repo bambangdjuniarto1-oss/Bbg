@@ -40,10 +40,10 @@ const body = t => `<p style="font:400 31px/1.45 Archivo;color:${T.tint};margin-t
 
 const L = {
   cover: (s, tall) => {
-    const fw = T.frame === 'drop' ? (tall ? 680 : 540) : (tall ? 760 : 600), fh = T.frame === 'arch' ? (tall ? 900 : 700) : fw;
+    const k = (tall && s.fs) || 1, fw = Math.round((T.frame === 'drop' ? (tall ? 680 : 540) : (tall ? 760 : 600)) * k), fh = Math.round((T.frame === 'arch' ? (tall ? 900 : 700) : (T.frame === 'drop' ? (tall ? 680 : 540) : (tall ? 760 : 600))) * k);
     const fx = (1080 - fw) / 2, fy = (tall ? 260 : 150) + (T.frame === 'drop' ? 40 : 0);
     return bg() + logo() + credit(s.credit) + frame(fx, fy, fw, fh, img(s.photo), s.pos)
-      + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}</div>` + swipe(tall ? 330 : 56);
+      + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}${s.sub ? `<p style="font:600 30px/1.4 Archivo;color:${T.tint};margin-top:20px">${s.sub}</p>` : ''}</div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 56));
   },
   story: (s, tall) => bg(90) + logo() + credit(s.credit)
     + `<div style="position:absolute;left:0;right:0;top:${tall ? 170 : 130}px;height:${tall ? 980 : 620}px;background:url(${img(s.photo)}) ${s.pos || 'center'}/cover;clip-path:polygon(0 4%,100% 0,100% 96%,0 100%)"></div>`
