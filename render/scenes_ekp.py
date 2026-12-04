@@ -279,7 +279,7 @@ def e06(n, A_):
     pop_in(p1, fr(sid, 20.05), 1.0, 7)
     p2 = blue("p2", "& WARKOP", (12.8, -5.0, 6.4), .7, rz)
     pop_in(p2, fr(sid, 20.39), 1.0, 7)
-    p3 = gold("p3", "250 RIBU ORANG", (7.5, -8.0, 7.6), .95, rz)
+    p3 = gold("p3", "250 RIBU ORANG", (11.8, -2.5, 9.2), .74, rz)
     stamp_in(p3, fr(sid, 21.07), 1.0, 7)
     for k, p in enumerate(cs["wk"]["people"][:6]):
         if k % 2 == 0:
