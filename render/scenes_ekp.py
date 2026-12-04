@@ -246,7 +246,7 @@ def e05(n, A_):
     irisan merah 3% dari Rp400 M menyembul; pelat CUMA 3%."""
     sid = "E05"
     neon(rig_c=(0, 0, 2.6), rig_s=1.5)
-    m1 = blue("m1", "24 RIBU x Rp500 RIBU", (0, -.6, 5.5), .34)
+    m1 = blue("m1", "24 RIBU x Rp500 RIBU", (0, -.6, 5.0), .37)
     pop_in(m1, fr(sid, 16.46), 1.0, 6)
     V.disc_ped("pdL", 1.05, "hd_gold", (-1.25, 0, 0), em=1.6, h=.45)
     segs = SG.money_bar("mb", -1.25, 5, .36, .45, 1.3)
@@ -254,7 +254,7 @@ def e05(n, A_):
         pop_in(s, fr(sid, 16.6) + 2 * k, 1.0, 5)
     p1 = gold("p1", "Rp12 M", (-1.25, -.9, 3.1), .46)
     stamp_in(p1, fr(sid, 17.24), 1.0, 6)
-    pie = V.pie("pie", [("hd_red", 3), ("hd_navy", 97)], 1.15, .4, (1.45, .3, 1.6), 72, .8)
+    pie = V.pie("pie", [("hd_red", 3), ("hd_blue", 97)], 1.15, .4, (1.45, .3, 1.6), 72, .8)
     for k, ob in enumerate(pie):
         ob.rotation_euler.x = math.pi / 2
         pop_in(ob, fr(sid, 17.8), 1.0, 8)
@@ -264,7 +264,7 @@ def e05(n, A_):
          (sl.location.x + mx * .7, sl.location.y - .4, sl.location.z + my * .7), "back")
     p2 = red("p2", "CUMA 3%", (1.4, -1.0, 3.75), .42)
     stamp_in(p2, fr(sid, 18.65), 1.0, 6)
-    neon_cam(sid, 16.40, 19.40, 2.4, 12.8, (-95, -86))
+    neon_cam(sid, 16.40, 19.40, 2.5, 11.0, (-95, -86))
     A_["PIE"] = (pie[0], (0, 0, 0))
 
 
