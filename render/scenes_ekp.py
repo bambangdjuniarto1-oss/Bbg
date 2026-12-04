@@ -315,11 +315,11 @@ def e08(n, A_):
     sid = "E08"
     gn = E.gang_nobar()
     rx, ry, _ = gn["living"]
-    p0 = blue("p0", "NONTON DI RUMAH", (rx, ry - 1.0, 5.0), .6, face(92))
+    p0 = blue("p0", "NONTON DI RUMAH", (rx + .8, ry - .4, 5.0), .43, face(98))
     pop_in(p0, fr(sid, 25.07), 1.0, 7)
-    p1 = gold("p1", "3 JUTA ORANG", (9.0, 0, 7.6), 1.0, face(180))
+    p1 = gold("p1", "3 JUTA ORANG", (6.5, 0, 9.0), .9, face(180))
     stamp_in(p1, fr(sid, 26.58), 1.0, 7)
-    p2 = blue("p2", "JAJAN Rp20 RIBU", (9.0, 0, 6.3), .7, face(180))
+    p2 = blue("p2", "JAJAN Rp20 RIBU", (6.5, 0, 7.85), .62, face(180))
     pop_in(p2, fr(sid, 27.63), 1.0, 7)
     for k, p in enumerate(gn["people"][:20]):
         if k % 3 == 0:
