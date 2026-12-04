@@ -378,23 +378,22 @@ def e11(n, A_):
     neon(rig_c=(0, 0, 2.6), rig_s=1.6)
     for k, x in enumerate((-2.1, 0, 2.1)):
         V.disc_ped(f"pd{k}", .9, "hd_blue", (x, 0, 0), em=1.4, h=.4)
-    js = B.jersey("js", (-2.1, 0, .4), .9, "bb_blue", "bb_white")
-    pop_in(js, fr(sid, 34.08), .9, 8)
-    spin(js, fr(sid, 34.3), n_all(n), .3)
+    js = B.jersey("js", (-2.0, .1, .4), .68, "bb_blue", "bb_white")["root"]
+    pop_in(js, fr(sid, 34.08), 1.0, 8)
+    anim(js, "rotation_euler", fr(sid, 34.3), n_all(n), (0, 0, .35), (0, 0, -.35), "inout")
     ms = W.MB("ms")
     for k in range(6):                                                    # syal biru-putih + topi
         ms.box(-.9 + k * .3, -.06, 0, -.6 + k * .3, .06, .28, "bb_blue" if k % 2 == 0 else "bb_white")
     ms.sphere(0, 0, .55, .42, "bb_blue", sz=.3)
     ms.box(-.1, -.75, .45, .1, -.35, .5, "bb_navy")
     mo = ms.build((0, 0, .45))
-    pop_in(mo, fr(sid, 35.02), 1.0, 8)
-    spin(mo, fr(sid, 35.2), n_all(n), .4)
+    pop_in(mo, fr(sid, 35.02), 1.6, 8)
+    anim(mo, "rotation_euler", fr(sid, 35.2), n_all(n), (0, 0, -.4), (0, 0, .4), "inout")
     gr = P.gear("gr", .75, 12, .3, "hd_gold" if "hd_gold" in lp.PAL else "gear", (2.1, 0, 1.3))
-    gr.rotation_euler.x = math.pi / 2
     pop_in(gr, fr(sid, 35.80), 1.0, 8)
-    anim(gr, "rotation_euler", fr(sid, 35.8), n_all(n), (math.pi / 2, 0, 0), (math.pi / 2, 2.0, 0), "linear")
+    anim(gr, "rotation_euler", fr(sid, 35.8), n_all(n), (0, 0, 0), (0, 2.0, 0), "linear")
     for k, (lb, x, t) in enumerate((("JERSEY", -2.1, 34.08), ("MERCH", 0, 35.02), ("OPERASIONAL", 2.1, 35.80))):
-        tl = navy(f"l{k}", lb, (x, -1.0, 2.75), .28)
+        tl = blue(f"l{k}", lb, (x, -1.05, .2), .28)
         pop_in(tl, fr(sid, t), 1.0, 5)
     p1 = gold("p1", "+Rp13 M", (0, -1.0, 4.4), .62)
     stamp_in(p1, fr(sid, 36.36), 1.0, 6)
