@@ -7,7 +7,7 @@ Hasil render (PNG/MP4) tidak disimpan di sini, semuanya ada di Google Drive.
 
 | Folder | Isi |
 |---|---|
-| `stabilo/` | Mesin render: `gen.js` (komponen brand + generator brand kit), `post.js` (template berita lama), `news.js`, `feature.js` (template Feature), `feature-pdm.js`, `carvid.js` (slide video carousel), `reel.js` (Reels 1080x1920) |
+| `stabilo/` | Mesin render: `gen.js` (komponen brand + generator brand kit), `post.js` (template berita lama), `news.js`, `feature.js` (template Feature), `feature-pdm.js`, `carvid.js` (slide video carousel), `reel.js` (Reels 1080x1920), `reel-full.js` (Reels layar penuh + bubble hook di awal) |
 | `stabilo/fonts/` | Anton dan Archivo (TTF/WOFF2) beserta lisensi OFL |
 | `tools/` | Skrip bantu Python: unduh video HLS, cari og:image, cari foto Wikimedia Commons, transkripsi Whisper |
 | `brand-kit/` | Logo PNG (`01_Logo`), halaman brand kit HTML, dan README brand kit |
@@ -46,6 +46,14 @@ Naikkan `crf` di config kalau file lebih dari 3 MB.
 ```bash
 node stabilo/reel.js konten/reel/reel-fam.js hasil/reel-fam.mp4
 ```
+
+**Reels layar penuh** (video asli memenuhi layar, bubble hook muncul hanya di detik-detik awal, default 5 detik):
+
+```bash
+node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
+```
+
+Atur `bubble.until` (detik), `bubble.top` (posisi), dan `bubble.size`. Pakai `endText: null` untuk menghapus end card.
 
 **Template berita lama** (single dan carousel):
 
