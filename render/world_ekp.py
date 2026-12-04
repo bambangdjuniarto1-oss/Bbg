@@ -268,7 +268,7 @@ def south_district(seed=13):
         x += w + rnd.uniform(.6, 1.6)
     mb.build()
     for k, (body, loc, size, key_) in enumerate(signs):
-        _text(f"ekp_sg{k}", body, loc, size, key_, em=3.0, depth=.06)
+        _text(f"ekp_sg{k}", body, loc, size, key_, em=3.0, depth=.06, rot=(math.pi / 2, 0, math.pi))  # muka kafe menghadap +y
     # perumahan warga di belakang deret kafe
     T_ = OJ.T
     k = 0
