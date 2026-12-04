@@ -79,10 +79,10 @@ SPEC = {
     "ggm_id": dict(logo="ggm/tex/lg_gg.png", card_imgs=["ggm/r/G03/frames/0150.png", "ggm/r/G14/frames/0150.png"],
                    tile_glob=["ggm/r/G0[1-9]/frames/00[4-9]0.png", "ggm/r/G1[0-9]/frames/00[4-9]0.png"],
                    title="Rokok Rp26 Ribu, Siapa Paling Untung?", foot="Bedah Bisnis", accent="#E11D2E", bg="#16060A"),
-    "gok": dict(label="12.12 · ONE Rp100K T-SHIRT", hero="-Rp19.250", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
+    "gok": dict(label="BEFORE YOU CHECK OUT", hero="12.12", hero_size=290, card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
                 tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
                 title="Free Shipping? It's in the Price.", accent="#EE4D2D", bg="#170A06"),
-    "gok_id": dict(label="12.12 · 1 KAOS Rp100.000", hero="-Rp19.250", card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
+    "gok_id": dict(label="SEBELUM KAMU CHECKOUT", hero="12.12", hero_size=290, card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
                    tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
                    title="Gratis Ongkir? Pindah ke Harga.", foot="Bedah Bisnis", accent="#EE4D2D", bg="#170A06"),
 }
@@ -267,15 +267,17 @@ def build(key, frames_dir):
         canvas.alpha_composite(glow(lay, acc, 40, 1.4), (0, 230))
         canvas.alpha_composite(lay, (0, 230))
     else:
+        hs0 = sp.get("hero_size", 196)                  # headline pendek (mis. "12.12") boleh lebih besar
+        up = -60 if hs0 > 196 else 0                   # angkat headline besar supaya tidak menabrak kartu
         lab = text_layer(sp["label"], font(34), acc + (255,), 7)
-        canvas.alpha_composite(lab, (0, 300))
-        hs = 196
+        canvas.alpha_composite(lab, (0, 290 if up else 300))
+        hs = hs0
         while font(hs).getlength(sp["hero"]) - 6 * len(sp["hero"]) > 960:
             hs -= 6
         hero = text_layer(sp["hero"], font(hs), (255, 255, 255, 255), -6)
-        canvas.alpha_composite(glow(hero, acc, 34, 2.2), (0, 362 + (196 - hs) // 2))
-        canvas.alpha_composite(glow(hero, acc, 10, 1.2), (0, 362 + (196 - hs) // 2))
-        canvas.alpha_composite(hero, (0, 362 + (196 - hs) // 2))
+        canvas.alpha_composite(glow(hero, acc, 34, 2.2), (0, 362 + (196 - hs) // 2 + up))
+        canvas.alpha_composite(glow(hero, acc, 10, 1.2), (0, 362 + (196 - hs) // 2 + up))
+        canvas.alpha_composite(hero, (0, 362 + (196 - hs) // 2 + up))
 
     # ---- judul + teks kecil
     ts = 118
