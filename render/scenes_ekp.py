@@ -65,7 +65,9 @@ def n_all(n):
 
 
 def kota(n):
-    return E.city_ekp(n_all(n))
+    info = E.city_ekp(n_all(n))
+    hide_nexai()                                          # menara NexAI (selatan GBLA) menghalangi kamera stadion
+    return info
 
 
 def blue(name, body, loc, size=.5, rot_z=0.0):
@@ -158,7 +160,6 @@ def e01(n, A_):
     (antrean bobotoh), pelat emas Rp400 MILIAR menghentak di atas stadion, koin beterbangan ke seluruh kota."""
     sid = "E01"
     info = kota(n)
-    hide_nexai()                                          # menara NexAI menutup pelat di akhir dive
     g = info["gbla"]
     cx, cy = B.GBLA_C
     top = g["top"]
