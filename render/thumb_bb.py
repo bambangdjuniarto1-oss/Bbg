@@ -81,10 +81,10 @@ SPEC = {
                    title="Rokok Rp26 Ribu, Siapa Paling Untung?", foot="Bedah Bisnis", accent="#E11D2E", bg="#16060A"),
     "gok": dict(label="BEFORE YOU CHECK OUT", hero="12.12", hero_size=290, card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
                 tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
-                title="Free Shipping? It's in the Price.", accent="#EE4D2D", bg="#170A06"),
+                title="Free Shipping? You Still Pay for It.", accent="#EE4D2D", bg="#170A06"),
     "gok_id": dict(label="SEBELUM KAMU CHECKOUT", hero="12.12", hero_size=290, card_imgs=["gok/full/O01/frames/0090.png", "gok/full/O09/frames/0060.png"],
                    tile_glob=["gok/full/O0[679]/frames/00[4-9]0.png", "gok/full/O1[01458]/frames/00[4-9]0.png", "gok/full/O2[01]/frames/00[4-9]0.png"],
-                   title="Gratis Ongkir? Pindah ke Harga.", foot="Bedah Bisnis", accent="#EE4D2D", bg="#170A06"),
+                   title="Gratis Ongkir? Kamu Tetap Bayar.", foot="Bedah Bisnis", accent="#EE4D2D", bg="#170A06"),
 }
 ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id"]
 
