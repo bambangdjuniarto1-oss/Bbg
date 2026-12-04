@@ -296,9 +296,9 @@ def e07(n, A_):
     ii = E.illume_interior(n_frames=n_all(n))
     az = -58
     rz = face(az)
-    p1 = blue("p1", "x Rp60 RIBU", (1.0, -3.0, 5.0), .62, rz)
+    p1 = blue("p1", "x Rp60 RIBU", (-1.9, -3.0, 4.7), .52, rz)
     pop_in(p1, fr(sid, 22.78), 1.0, 6)
-    p2 = gold("p2", "= Rp15 M", (1.0, -3.0, 6.3), .82, rz)
+    p2 = gold("p2", "= Rp15 M", (-1.9, -3.0, 5.85), .7, rz)
     stamp_in(p2, fr(sid, 23.80), 1.0, 6)
     for k, p in enumerate(ii["people"]):
         if k % 3 != 2:
