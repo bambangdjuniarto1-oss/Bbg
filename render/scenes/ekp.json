@@ -1,0 +1,1080 @@
+{
+ "scenes": [
+  {
+   "id": "E01",
+   "bubble": "**Rp400 miliar** tiap Persib main",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E02",
+   "bubble": "Kata **Deputy CEO Persib**",
+   "labels": [
+    {
+     "anchor": "AD",
+     "title": "PT PERSIB BANDUNG BERMARTABAT",
+     "sub": "foto: persib.co.id",
+     "color": "cyan",
+     "t": 7.6,
+     "lift": 40,
+     "until": 8.8
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E03",
+   "bubble": "GBLA: **24 ribu** penonton",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E04",
+   "bubble": "1 bobotoh **Rp500 ribu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E05",
+   "bubble": "Stadion **cuma 3%**",
+   "labels": [
+    {
+     "anchor": "PIE",
+     "title": "HITUNGAN KASAR",
+     "sub": "asumsi angka dari naskah, bukan data resmi",
+     "color": "gold",
+     "t": 17.9,
+     "lift": 40,
+     "until": 18.6
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E06",
+   "bubble": "Nobar **kafe & warkop**",
+   "labels": [
+    {
+     "anchor": "IL",
+     "title": "ILLUME COFFEE",
+     "sub": "Margahayu, Bandung",
+     "color": "gold",
+     "t": 19.7,
+     "lift": 40,
+     "until": 21.0
+    }
+   ],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E07",
+   "bubble": "250rb x 60rb = **Rp15 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E08",
+   "bubble": "Nobar **di rumah**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E09",
+   "bubble": "3 juta x 20rb = **Rp60 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E10",
+   "bubble": "Paling gede: **yang di rumah**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E11",
+   "bubble": "Jersey + merch + operasional **13 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E12",
+   "bubble": "Total **Rp100 miliar**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E13",
+   "bubble": "100 M jadi 400 M? **Pindah tangan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E14",
+   "bubble": "Rp50rb: **warkop > kopi > ojol**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E15",
+   "bubble": "4x pindah tangan = **Rp400 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E16",
+   "bubble": "**Pelajaran bisnis**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E17",
+   "bubble": "Persib = **denyut nadi Bandung**",
+   "labels": [
+    {
+     "anchor": "QC",
+     "title": "PARAFRASE",
+     "sub": "peluncuran Bandros Jalan-Jalan Persib, Okt 2025",
+     "color": "cyan",
+     "t": 54.0,
+     "lift": 40,
+     "until": 55.6
+    }
+   ],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E18",
+   "bubble": "Dorong **ekonomi kreatif**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E19",
+   "bubble": "Jadwal main = **kalender jualan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E20",
+   "bubble": "Promo nobar • **paket • menu biru**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E21",
+   "bubble": "Pakai **momennya**, bukan logonya",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E22",
+   "bubble": "Rame **belum tentu untung**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E23",
+   "bubble": "**Hitung HPP** • link di bio",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E24",
+   "bubble": "**4x pindah tangan** dalam 1 laga",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "E25",
+   "bubble": "**MASUK AKAL / KEGEDEAN?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "E26",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  }
+ ],
+ "hero": [
+  {
+   "t0": 0.05,
+   "t1": 1.6,
+   "text": "Rp**400** M",
+   "sub": "berputar di Bandung tiap Persib main (versi naskah)",
+   "style": "gold",
+   "size": 132,
+   "y": 1480,
+   "count": {
+    "t0": 0.05,
+    "t1": 0.75,
+    "frm": 0,
+    "to": 400,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 10.74,
+   "t1": 12.75,
+   "text": "**24.000**",
+   "sub": "rata-rata penonton GBLA per laga",
+   "style": "gold",
+   "size": 120,
+   "y": 1480,
+   "count": {
+    "t0": 10.74,
+    "t1": 11.4,
+    "frm": 0,
+    "to": 24000,
+    "fmt": "{:,}"
+   }
+  },
+  {
+   "t0": 18.65,
+   "t1": 19.35,
+   "text": "**3**%",
+   "sub": "Rp12 M dari Rp400 M",
+   "style": "red",
+   "size": 140,
+   "y": 1480
+  },
+  {
+   "t0": 31.77,
+   "t1": 33.55,
+   "text": "**60 M** > 15 M > 12 M",
+   "sub": "rumah vs nobar vs stadion",
+   "style": "gold",
+   "size": 96,
+   "y": 1480
+  },
+  {
+   "t0": 50.52,
+   "t1": 51.55,
+   "text": "Rp**400** M",
+   "sub": "Rp100 M x 4 kali pindah tangan",
+   "style": "gold",
+   "size": 132,
+   "y": 1480,
+   "count": {
+    "t0": 50.52,
+    "t1": 51.0,
+    "frm": 100,
+    "to": 400,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "comments": [
+  {
+   "t": 79.4,
+   "text": "MASUK AKAL, warkop deket GBLA rame tiap Persib main",
+   "y": 1400
+  },
+  {
+   "t": 80.0,
+   "text": "KEGEDEAN, 3 juta yang jajan di rumah kebanyakan",
+   "y": 1550
+  },
+  {
+   "t": 80.6,
+   "text": "MASUK AKAL! omzet kafe gue naik tiap nobar",
+   "y": 1700
+  }
+ ],
+ "comment_scene": "E25",
+ "bisubs": [
+  [
+   0,
+   1.658,
+   "**400 miliar** rupiah",
+   ""
+  ],
+  [
+   1.658,
+   3.335,
+   "muter di **Bandung**",
+   ""
+  ],
+  [
+   3.335,
+   5.049,
+   "setiap **Persib main**.",
+   ""
+  ],
+  [
+   5.049,
+   7.413,
+   "Itu kata **Deputy CEO**",
+   ""
+  ],
+  [
+   7.413,
+   8.858,
+   "**Persib** sendiri.",
+   ""
+  ],
+  [
+   8.858,
+   10.676,
+   "**GBLA** rata-rata keisi",
+   ""
+  ],
+  [
+   10.676,
+   13.481,
+   "**24 ribu** orang.",
+   ""
+  ],
+  [
+   13.481,
+   14.735,
+   "Satu bobotoh bisa habis",
+   ""
+  ],
+  [
+   14.735,
+   16.399,
+   "**500 ribu** sekali datang.",
+   ""
+  ],
+  [
+   16.399,
+   18.426,
+   "Totalnya **12 miliar**.",
+   ""
+  ],
+  [
+   18.426,
+   19.372,
+   "Cuma **3%**.",
+   ""
+  ],
+  [
+   19.372,
+   20.699,
+   "**Nobar** di kafe sama warkop",
+   ""
+  ],
+  [
+   20.699,
+   22.226,
+   "anggap **250 ribu** orang,",
+   ""
+  ],
+  [
+   22.226,
+   23.745,
+   "masing-masing **60 ribu**.",
+   ""
+  ],
+  [
+   23.745,
+   24.854,
+   "**15 miliar**.",
+   ""
+  ],
+  [
+   24.854,
+   25.954,
+   "Yang nonton **di rumah**",
+   ""
+  ],
+  [
+   25.954,
+   27.572,
+   "anggap **3 juta** orang",
+   ""
+  ],
+  [
+   27.572,
+   29.045,
+   "jajan **20 ribu**.",
+   ""
+  ],
+  [
+   29.045,
+   31.113,
+   "**60 miliar**.",
+   ""
+  ],
+  [
+   31.113,
+   31.949,
+   "Yang nyumbang **paling gede**",
+   ""
+  ],
+  [
+   31.949,
+   33.676,
+   "justru yang **nggak ke stadion**.",
+   ""
+  ],
+  [
+   33.676,
+   35.613,
+   "Tambah **jersey**, **merchandise**,",
+   ""
+  ],
+  [
+   35.613,
+   38.081,
+   "sama operasional **13 miliar**.",
+   ""
+  ],
+  [
+   38.081,
+   40.381,
+   "Totalnya **100 miliar**.",
+   ""
+  ],
+  [
+   40.381,
+   41.772,
+   "Biar jadi **400**,",
+   ""
+  ],
+  [
+   41.772,
+   43.195,
+   "uangnya harus **pindah tangan**.",
+   ""
+  ],
+  [
+   43.195,
+   45.031,
+   "50 ribu kamu di **warkop**",
+   ""
+  ],
+  [
+   45.031,
+   46.376,
+   "dipakai belanja **kopi**,",
+   ""
+  ],
+  [
+   46.376,
+   47.649,
+   "terus dipakai bayar **ojol**.",
+   ""
+  ],
+  [
+   47.649,
+   48.681,
+   "Kalau tiap rupiah pindah tangan",
+   ""
+  ],
+  [
+   48.681,
+   49.535,
+   "**empat kali**,",
+   ""
+  ],
+  [
+   49.535,
+   51.626,
+   "**100 miliar** jadi **400**.",
+   ""
+  ],
+  [
+   51.626,
+   53.19,
+   "**Pelajaran bisnisnya**.",
+   ""
+  ],
+  [
+   53.19,
+   54.463,
+   "Pak Adhitia sendiri bilang,",
+   ""
+  ],
+  [
+   54.463,
+   55.608,
+   "Persib itu bagian dari",
+   ""
+  ],
+  [
+   55.608,
+   56.554,
+   "**denyut nadi Bandung**",
+   ""
+  ],
+  [
+   56.554,
+   59.058,
+   "yang ikut dorong **ekonomi kreatif**.",
+   ""
+  ],
+  [
+   59.058,
+   60.04,
+   "Jadi **jadwal Persib main** itu",
+   ""
+  ],
+  [
+   60.04,
+   62.213,
+   "**kalender jualan gratis** buat kamu.",
+   ""
+  ],
+  [
+   62.213,
+   63.267,
+   "Bikin **promo nobar**,",
+   ""
+  ],
+  [
+   63.267,
+   64.449,
+   "**paket jam tanding**,",
+   ""
+  ],
+  [
+   64.449,
+   65.931,
+   "**menu warna biru**.",
+   ""
+  ],
+  [
+   65.931,
+   66.922,
+   "**Pakai momennya**,",
+   ""
+  ],
+  [
+   66.922,
+   68.09,
+   "**bukan logonya**.",
+   ""
+  ],
+  [
+   68.09,
+   69.531,
+   "Ingat, **rame**,",
+   ""
+  ],
+  [
+   69.531,
+   70.758,
+   "**belum tentu untung**.",
+   ""
+  ],
+  [
+   70.758,
+   71.849,
+   "Hitung dulu **HPP-nya**.",
+   "",
+   1600
+  ],
+  [
+   71.849,
+   74.399,
+   "Kalkulatornya ada di **link bio**.",
+   "",
+   1600
+  ],
+  [
+   74.399,
+   76.467,
+   "**Empat kali pindah tangan**",
+   ""
+  ],
+  [
+   76.467,
+   78.34,
+   "dalam satu laga.",
+   ""
+  ],
+  [
+   78.34,
+   80.295,
+   "**Masuk akal** atau **kegedean?**",
+   ""
+  ],
+  [
+   80.295,
+   81.358,
+   "Tulis di **komen**.",
+   ""
+  ],
+  [
+   81.358,
+   83.364,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.05,
+    1.3
+   ],
+   [
+    1.7,
+    0.5
+   ],
+   [
+    3.96,
+    0.8
+   ],
+   [
+    5.62,
+    1.0
+   ],
+   [
+    6.98,
+    0.9
+   ],
+   [
+    7.47,
+    0.5
+   ],
+   [
+    9.39,
+    0.6
+   ],
+   [
+    10.74,
+    1.2
+   ],
+   [
+    13.8,
+    0.4
+   ],
+   [
+    14.05,
+    0.4
+   ],
+   [
+    14.3,
+    0.4
+   ],
+   [
+    14.79,
+    1.2
+   ],
+   [
+    15.51,
+    0.5
+   ],
+   [
+    16.46,
+    0.6
+   ],
+   [
+    17.24,
+    1.1
+   ],
+   [
+    18.6,
+    0.7
+   ],
+   [
+    18.65,
+    1.3
+   ],
+   [
+    20.05,
+    0.7
+   ],
+   [
+    20.39,
+    0.7
+   ],
+   [
+    21.07,
+    1.1
+   ],
+   [
+    22.78,
+    0.7
+   ],
+   [
+    23.7,
+    1.0
+   ],
+   [
+    23.8,
+    1.2
+   ],
+   [
+    25.07,
+    0.6
+   ],
+   [
+    26.58,
+    1.1
+   ],
+   [
+    27.63,
+    0.7
+   ],
+   [
+    29.11,
+    0.6
+   ],
+   [
+    29.69,
+    1.2
+   ],
+   [
+    31.2,
+    0.4
+   ],
+   [
+    31.5,
+    0.5
+   ],
+   [
+    31.77,
+    1.1
+   ],
+   [
+    32.52,
+    0.9
+   ],
+   [
+    34.08,
+    0.7
+   ],
+   [
+    35.02,
+    0.7
+   ],
+   [
+    35.8,
+    0.7
+   ],
+   [
+    36.36,
+    1.2
+   ],
+   [
+    38.82,
+    1.3
+   ],
+   [
+    40.44,
+    0.7
+   ],
+   [
+    40.88,
+    1.0
+   ],
+   [
+    42.25,
+    0.9
+   ],
+   [
+    43.26,
+    0.9
+   ],
+   [
+    44.71,
+    0.8
+   ],
+   [
+    45.84,
+    0.8
+   ],
+   [
+    47.29,
+    0.9
+   ],
+   [
+    48.29,
+    0.5
+   ],
+   [
+    48.49,
+    0.5
+   ],
+   [
+    48.69,
+    0.5
+   ],
+   [
+    48.89,
+    0.5
+   ],
+   [
+    49.59,
+    0.7
+   ],
+   [
+    50.52,
+    1.4
+   ],
+   [
+    52.16,
+    1.0
+   ],
+   [
+    53.34,
+    1.0
+   ],
+   [
+    55.96,
+    1.1
+   ],
+   [
+    57.52,
+    1.1
+   ],
+   [
+    59.24,
+    0.9
+   ],
+   [
+    60.1,
+    0.9
+   ],
+   [
+    60.86,
+    1.1
+   ],
+   [
+    62.49,
+    0.8
+   ],
+   [
+    63.33,
+    0.7
+   ],
+   [
+    64.51,
+    0.8
+   ],
+   [
+    66.21,
+    0.9
+   ],
+   [
+    67.17,
+    1.2
+   ],
+   [
+    69.08,
+    0.8
+   ],
+   [
+    69.73,
+    1.1
+   ],
+   [
+    71.22,
+    1.0
+   ],
+   [
+    73.31,
+    1.0
+   ],
+   [
+    75.13,
+    1.0
+   ],
+   [
+    76.91,
+    1.0
+   ],
+   [
+    78.62,
+    0.8
+   ],
+   [
+    79.26,
+    1.0
+   ],
+   [
+    80.36,
+    0.5
+   ],
+   [
+    81.42,
+    0.6
+   ]
+  ],
+  "flash": [
+   [
+    0.05,
+    0.2,
+    "w"
+   ],
+   [
+    5.62,
+    0.14,
+    "w"
+   ],
+   [
+    10.74,
+    0.18,
+    "w"
+   ],
+   [
+    14.79,
+    0.18,
+    "w"
+   ],
+   [
+    18.65,
+    0.2,
+    "r"
+   ],
+   [
+    21.07,
+    0.16,
+    "w"
+   ],
+   [
+    23.7,
+    0.22,
+    "w"
+   ],
+   [
+    26.58,
+    0.16,
+    "w"
+   ],
+   [
+    29.69,
+    0.18,
+    "w"
+   ],
+   [
+    31.77,
+    0.18,
+    "w"
+   ],
+   [
+    36.36,
+    0.16,
+    "w"
+   ],
+   [
+    38.82,
+    0.22,
+    "w"
+   ],
+   [
+    42.25,
+    0.16,
+    "w"
+   ],
+   [
+    50.52,
+    0.26,
+    "w"
+   ],
+   [
+    52.2,
+    0.2,
+    "w"
+   ],
+   [
+    55.96,
+    0.16,
+    "w"
+   ],
+   [
+    60.86,
+    0.18,
+    "w"
+   ],
+   [
+    67.17,
+    0.2,
+    "r"
+   ],
+   [
+    69.73,
+    0.2,
+    "r"
+   ],
+   [
+    73.31,
+    0.16,
+    "w"
+   ],
+   [
+    76.91,
+    0.18,
+    "w"
+   ],
+   [
+    79.26,
+    0.16,
+    "r"
+   ]
+  ],
+  "chroma": [
+   [
+    0.05,
+    0.35
+   ],
+   [
+    18.65,
+    0.3
+   ],
+   [
+    23.7,
+    0.3
+   ],
+   [
+    38.82,
+    0.35
+   ],
+   [
+    50.52,
+    0.4
+   ],
+   [
+    67.17,
+    0.3
+   ],
+   [
+    69.73,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
