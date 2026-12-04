@@ -730,7 +730,7 @@ def e25(n, A_):
     stamp_in(b2, fr(sid, 79.26), 1.0, 6)
     pulse(b1, fr(sid, 79.0), n_all(n), .05, 18)
     pulse(b2, fr(sid, 79.6), n_all(n), .05, 18)
-    cm = navy("cm", "TULIS DI KOMEN", (0, -.6, 3.45), .34)
+    cm = blue("cm", "TULIS DI KOMEN", (0, -.6, 3.45), .36)
     pop_in(cm, fr(sid, 80.36), 1.0, 6)
     neon_cam(sid, 78.33, 81.35, 2.6, 12.6, (-96, -88))
     A_["B1"] = (b1, (0, 0, 1.0))
