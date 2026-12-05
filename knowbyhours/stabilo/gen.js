@@ -32,6 +32,8 @@ function sym(px, o = {}) {
 }
 const wm = (fs, s) => `<span class="anton" style="display:block;font-size:${fs}px;line-height:1;color:${s.text};--hlb:${s.hlb};--hlt:${s.hlt};white-space:nowrap"><span class="hl">KNOW</span>BYHOURS</span>`;
 const lockup = (fs, s, op = 1) => `<div style="display:flex;align-items:center;gap:${.32 * fs}px;opacity:${op}">${sym(1.45 * fs, s)}${wm(fs, s)}</div>`;
+// sub-brand lockup: logo + outlined tag (e.g. FOOTBALL for @knowbyhours.football)
+const tagLockup = (fs, s, label = 'FOOTBALL', op = 1) => `<div style="display:flex;align-items:center;gap:${.36 * fs}px;opacity:${op}">${lockup(fs, s)}<span style="display:block;flex:none;border:${Math.max(2, Math.round(.11 * fs))}px solid ${s.hlb};color:${s.hlb};font:800 ${Math.round(.56 * fs)}px/1 Archivo;letter-spacing:.2em;padding:${Math.round(.3 * fs)}px ${Math.round(.32 * fs)}px ${Math.round(.26 * fs)}px ${Math.round(.42 * fs)}px">${label}</span></div>`;
 const stacked = (fs, s) => `<div style="display:flex;flex-direction:column;align-items:center;gap:${.34 * fs}px">${sym(2.3 * fs, s)}${wm(fs, s)}</div>`;
 const chev = (h, c) => `<svg height="${h}" width="${h * 2.7}" viewBox="0 0 54 20" style="display:block;flex:none"><g fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="square"><polyline points="4,3 12,10 4,17"/><polyline points="22,3 30,10 22,17"/><polyline points="40,3 48,10 40,17"/></g></svg>`;
 const abs = (style, html = '') => `<div style="position:absolute;${style}">${html}</div>`;
@@ -181,13 +183,14 @@ function frameIsi(w, h, dark = false, extra = '') {
     + abs(`left:${m}px;bottom:${m}px;font:600 ${Math.round(22 * u)}px/1 Archivo;color:${G};letter-spacing:.1em`, 'SUMBER:')
     + abs(`right:${m}px;bottom:${m - 8 * u}px`, swipe(Math.round(36 * u), dark ? 'light' : 'dark')) + extra;
 }
-function frameCTA(w, h) {
+function frameCTA(w, h, o = {}) {
+  const handle = o.handle || '@knowbyhours', logoHtml = o.tag ? tagLockup(46 * Math.min(w, h) / 1080, S.onyellow, o.tag) : null;
   const u = Math.min(w, h) / 1080, tall = h / w > 1.6;
   const act = (n, l) => `<div style="display:flex;flex-direction:column;align-items:center;gap:${16 * u}px"><div style="width:${120 * u}px;height:${120 * u}px;background:${K};display:flex;align-items:center;justify-content:center">${icon(n, 56 * u, Y)}</div><span style="font:800 ${22 * u}px/1 Archivo;letter-spacing:.14em;color:${K}">${l}</span></div>`;
   return bg(Y) + abs(`inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${(tall ? 90 : 60) * u}px;text-align:center`,
     `<div>${hlText('UDAH TAHU?', 170 * u, K, K, Y)}${hlText('<span class="hl">JANGAN DISIMPAN</span><br><span class="hl">SENDIRI.</span>', 76 * u, K, K, Y, `margin-top:${18 * u}px;line-height:1.12`)}</div>
      <div style="display:flex;gap:${56 * u}px">${act('save', 'SIMPAN')}${act('share', 'BAGIKAN')}${act('comment', 'KOMENTAR')}</div>
-     <div style="display:flex;flex-direction:column;align-items:center;gap:${18 * u}px"><span style="font:800 ${22 * u}px/1 Archivo;letter-spacing:.3em;color:${K}">FOLLOW</span>${lockup(46 * u, S.onyellow)}<span style="font:600 ${28 * u}px/1 Archivo;color:${K}">@knowbyhours</span></div>`);
+     <div style="display:flex;flex-direction:column;align-items:center;gap:${18 * u}px"><span style="font:800 ${22 * u}px/1 Archivo;letter-spacing:.3em;color:${K}">FOLLOW</span>${logoHtml || lockup(46 * u, S.onyellow)}<span style="font:600 ${28 * u}px/1 Archivo;color:${K}">${handle}</span></div>`);
 }
 function frameStoryPost() {
   const w = 1080, h = 1920;
@@ -353,7 +356,7 @@ async function guide() {
     mini(400, 225, '<b>X / LinkedIn landscape</b><br>Kiri bawah · 100%', abs('left:14px;bottom:12px', lockup(10, S.reverse)))));
 }
 
-module.exports = { FONTCSS, BASE, S, Y, K, W, G, B, sym, wm, lockup, stacked, chev, abs, bg, grad, hlText, tag, swipe, icon, frameCTA, PHOTO };
+module.exports = { FONTCSS, BASE, S, Y, K, W, G, B, sym, wm, lockup, tagLockup, stacked, chev, abs, bg, grad, hlText, tag, swipe, icon, frameCTA, PHOTO };
 if (require.main === module) (async () => {
   browser = await chromium.launch();
   const only = process.argv[2];

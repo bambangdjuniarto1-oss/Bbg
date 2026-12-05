@@ -1,9 +1,9 @@
 // KnowByHours full-screen Reel: the original footage fills 1080x1920, a hook bubble shows only at the start
 // (default 5 s), logo + credit stay small on top, optional end card. node reel-full.js <cfg.js> <out.mp4>
-// cfg: {segments:[{file,s,d,crop}], credit, bubble:{kick,text,size,until,top,tail:'down'|'up',tailX}, endText|null, crf, bright}
+// cfg: {tag:'FOOTBALL' (opsional, logo sub-brand), handle, segments:[{file,s,d,crop}], credit, bubble:{kick,text,size,until,top,tail:'down'|'up',tailX}, endText|null, crf, bright}
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const { FONTCSS, BASE, S, Y, K, W, sym, wm, lockup } = require('./gen.js');
+const { FONTCSS, BASE, S, Y, K, W, sym, wm, lockup, tagLockup } = require('./gen.js');
 const cfg = require(path.resolve(process.argv[2])), OUT = process.argv[3];
 const TMP = path.join(path.dirname(OUT), '_fulltmp_' + path.basename(OUT, '.mp4')); fs.mkdirSync(TMP, { recursive: true });
 const doc = (w, h, body) => `<!doctype html><html><head><meta charset="utf-8"><style>${FONTCSS}${BASE}</style></head><body><div style="position:relative;width:${w}px;height:${h}px;overflow:hidden">${body}</div></body></html>`;
@@ -14,7 +14,7 @@ const bub = cfg.bubble, UNTIL = bub.until || 5, TOP = bub.top || 230;
   const png = async (f, w, h, body, tr = true) => { await p.setViewportSize({ width: w, height: h }); await p.setContent(doc(w, h, body)); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: path.join(TMP, f), omitBackground: tr }); };
   // persistent brand layer: soft top shade, logo, credit
   await png('top.png', 1080, 1920, `<div style="position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))"></div>
-    <div style="position:absolute;left:44px;top:48px">${lockup(26, S.reverse)}</div>
+    <div style="position:absolute;left:44px;top:48px">${cfg.tag ? tagLockup(26, S.reverse, cfg.tag) : lockup(26, S.reverse)}</div>
     <div style="position:absolute;right:44px;top:54px;font:700 19px/1 Archivo;letter-spacing:.08em;color:#fff;background:rgba(11,11,12,.55);padding:9px 12px;text-transform:uppercase">${cfg.credit}</div>`);
   // hook bubble (white speech bubble; tail points down by default, 'up' when the bubble sits below the speaker)
   await png('bubble.png', 1080, 1920, `<div style="position:absolute;left:60px;right:60px;top:${TOP}px">
@@ -29,7 +29,7 @@ const bub = cfg.bubble, UNTIL = bub.until || 5, TOP = bub.top || 230;
     </div></div>`);
   if (cfg.endText !== null) await png('end.png', 1080, 1920, `<div style="position:absolute;inset:0;background:${Y}"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;padding-bottom:200px">
-      ${sym(220, { tile: K, k: Y, dot: Y })}${wm(110, S.onyellow)}
+      ${sym(220, { tile: K, k: Y, dot: Y })}${wm(110, S.onyellow)}${cfg.tag ? `<div style="font:800 44px/1 Archivo;letter-spacing:.3em;color:${K};border:6px solid ${K};padding:16px 20px 14px 32px;margin-top:-20px">${cfg.tag}</div>` : ''}${cfg.handle ? `<div style="font:600 40px/1 Archivo;color:${K};margin-top:-20px">${cfg.handle}</div>` : ''}
       <p class="anton" style="font-size:64px;color:${K};text-align:center;line-height:1.1">${cfg.endText || 'FOLLOW<br>BIAR NGGAK KETINGGALAN'}</p></div>`, false);
   await b.close();
 

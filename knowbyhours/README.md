@@ -7,7 +7,7 @@ Hasil render (PNG/MP4) tidak disimpan di sini, semuanya ada di Google Drive.
 
 | Folder | Isi |
 |---|---|
-| `stabilo/` | Mesin render: `gen.js` (komponen brand + generator brand kit), `post.js` (template berita lama), `news.js`, `feature.js` (template Feature), `feature-pdm.js`, `carvid.js` (slide video carousel), `reel.js` (Reels 1080x1920), `reel-full.js` (Reels layar penuh + bubble hook di awal) |
+| `stabilo/` | Mesin render: `gen.js` (komponen brand + generator brand kit), `post.js` (template berita lama), `news.js`, `feature.js` (template Feature), `feature-pdm.js`, `carvid.js` (slide video carousel), `reel.js` (Reels 1080x1920), `reel-full.js` (Reels layar penuh + bubble hook di awal), `football.js` + `football-themes.js` (akun knowbyhours.football) |
 | `stabilo/fonts/` | Anton dan Archivo (TTF/WOFF2) beserta lisensi OFL |
 | `tools/` | Skrip bantu Python: unduh video HLS, cari og:image, cari foto Wikimedia Commons, transkripsi Whisper |
 | `brand-kit/` | Logo PNG (`01_Logo`), halaman brand kit HTML, dan README brand kit |
@@ -54,6 +54,30 @@ node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
 ```
 
 Atur `bubble.until` (detik), `bubble.top` (posisi), `bubble.size`, dan `bubble.tail: 'up'` + `tailX` kalau bubble ditaruh di bawah wajah. Pakai `endText: null` untuk menghapus end card.
+
+**Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football:
+
+```bash
+node stabilo/football.js konten/football/contoh-hasil.js hasil/fb-hasil
+```
+
+Tema (`theme:'ucl'`) ada di `stabilo/football-themes.js`: `news`, `hasil`, `transfer`, `ucl`, `uel`, `uecl`, `afc`, `epl`, `laliga`, `seriea`, `bundes`, `ligue1`, `indo`. Override sebagian: `theme:{base:'ucl', pattern:'dots'}`.
+Tim ditulis sekali di `teams` (kode 3 huruf, `name`, `color`, `color2`, opsional `crest` = logo resmi). Slide tanpa `photo` menampilkan placeholder.
+
+| Layout | Untuk |
+|---|---|
+| `cover`, `coverFull` | Cover bingkai Feature / foto penuh (opsi `chip`: BREAKING, HIGHLIGHT, RESMI) |
+| `score` | Skor akhir: papan skor, pencetak gol, venue + jam WIB (`pen` untuk adu penalti) |
+| `stats` | Statistik laga, bar dua sisi |
+| `timeline` | Momen kunci per menit (`goal`, `pen`, `own`, `red`, `yellow`, `var`, `sub`, `miss`, `ht`) |
+| `transfer` | Dari → ke, detail, meter status RUMOR / NEGOSIASI / HERE WE GO / RESMI |
+| `fixtures` | Jadwal jam WIB (`['tgl','SABTU, 6 DES']` untuk judul tanggal) |
+| `table` | Klasemen + zona warna (`ucl`, `uel`, `uecl`, `po`, `deg`) dan baris highlight `hi` |
+| `player` | Statistik pemain (angka besar 2 kolom) |
+| `quote` | Quote pelatih/pemain |
+| `facts`, `note`, `ask` | Sama seperti Feature |
+
+Contoh per topik (data fiktif) ada di `konten/football/contoh-*.js`: news, hasil, transfer, ucl, uel, afc, highlight. Reels football: `reel-full.js` dengan `tag:'FOOTBALL'` dan `handle` (lihat `konten/football/reel-highlight-contoh.js`).
 
 **Template berita lama** (single dan carousel):
 
