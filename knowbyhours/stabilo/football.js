@@ -93,7 +93,13 @@ const L = {
 
   // Dua foto berdampingan (mis. IN vs OUT). left/right: {photo, pos, zoom, name, label, out:true -> hitam-putih}
   split: (s, tall) => {
-    const H = tall ? 1180 : 960, side = (p, x) => `<div style="position:absolute;left:${x}px;top:0;width:540px;height:${H}px;overflow:hidden">
+    const H = tall ? 1180 : 960;
+    // panel angka (tanpa foto): {big:'2031', label:'UNTIL', note:'30 June'}
+    const panel = (p, x) => `<div style="position:absolute;left:${x}px;top:0;width:540px;height:${H}px;background:${Y};display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+        ${p.label ? `<span style="font:800 26px/1 Archivo;letter-spacing:.28em;color:${K};border:4px solid ${K};padding:12px 18px 10px">${p.label}</span>` : ''}
+        <div class="anton" style="font-size:${p.bs || 230}px;line-height:1;color:${K};margin-top:22px">${p.big}</div>
+        ${p.note ? `<div class="anton" style="font-size:44px;line-height:1.1;color:${K};margin-top:10px">${p.note}</div>` : ''}</div>`;
+    const side = (p, x) => p.big ? panel(p, x) : `<div style="position:absolute;left:${x}px;top:0;width:540px;height:${H}px;overflow:hidden">
         ${photoBox(`inset:0;${p.out ? 'filter:grayscale(1) brightness(.75)' : ''}`, p.photo, p.pos || 'center top', TX.photo, p.zoom)}
         <div style="position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75))"></div>
         <div style="position:absolute;left:30px;right:30px;bottom:${tall ? 60 : 44}px">${p.label ? `<span style="display:inline-block;font:800 24px/1 Archivo;letter-spacing:.18em;padding:12px 16px 10px;${p.out ? `border:3px solid ${W};color:${W}` : `background:${Y};color:${K}`}">${p.label}</span>` : ''}

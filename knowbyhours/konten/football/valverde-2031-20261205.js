@@ -3,8 +3,8 @@
 const P = 'bahan/football/valverde/';
 module.exports = { theme: { base: 'laliga', deep: '#1b1446', mid: '#33287e', dark: '#0b0824', tint: '#E4E0F7', pattern: 'rays' },
   slides: [
-    { layout: 'cover', photo: P + 'valverde.jpg', pos: '60% 30%', credit: 'Photo: Real Madrid / Wikimedia Commons (CC BY 3.0)',
-      kick: 'Real Madrid · Official', title: 'Captain Fede, <span class="hl">locked in until 2031</span>',
+    { layout: 'coverFull', photo: P + 'action.jpg', pos: 'center 30%', credit: 'Photo: CREDIT',
+      kick: 'Real Madrid · Official', title: 'Captain Fede, <span class="hl" style="white-space:nowrap">locked in</span> <span class="hl" style="white-space:nowrap">until 2031</span>',
       sub: 'The club confirmed the new deal on Friday.' },
     { layout: 'facts', kick: 'BY THE NUMBERS', title: 'Nine seasons <span class="hl">in white</span>', items: [
       ['2031', 'New contract runs until 30 June 2031'],
