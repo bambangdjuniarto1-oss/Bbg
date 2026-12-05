@@ -1,46 +1,67 @@
-# KnowByHours — brief kerja untuk Claude
+# Bidan Rika — Mom & Baby Care: brief kerja untuk Claude
 
-Repo ini berisi mesin pembuat konten KnowByHours (folder `knowbyhours/`). Baca `knowbyhours/README.md` untuk perintah render. Brief ini berisi aturan tetap dari pemilik akun. Ikuti semuanya tanpa perlu diingatkan lagi.
+Branch ini khusus untuk mengelola konten akun Instagram **@momandbabycarebidanrika** (Bidan Rika, Mom & Baby Care). Folder kerjanya `bidanrika/`.
 
-## Cara kerja
+Folder `knowbyhours/` berisi mesin konten milik akun lain (KnowByHours). Pakai **hanya sebagai contoh teknis**: cara render HTML ke PNG dengan Playwright, video dengan ffmpeg, serta struktur template dan config. **Jangan** pakai identitas, warna, logo, atau gaya bahasa KnowByHours untuk akun ini.
+
+## Tentang akun
+
+- Bidan bersertifikat dengan layanan **homecare only** (bidan datang ke rumah). Area: Cileungsi, Cibubur, Depok, Bekasi, dan sekitarnya.
+- Layanan:
+  - **Baby/Kid Spa:** pijat bayi, pijat terapi (kembung, konstipasi, pilek, susah makan), baby swim, cukur bayi, tindik.
+  - **Newborn Care:** perawatan tali pusat, memandikan, dan edukasi menyusui.
+  - **Laktasi:** pijat laktasi atau akuprelaktasi (oxytocin, prolactin, breast acupressure).
+  - **Pregnancy massage, postnatal/postpartum care, dan mom treatment.**
+- Nama yang pernah dipakai: "Bidan Rika Mom & Baby Spa" dengan handle lama @momandbabyspabidanrika. Sekarang namanya **"Bidan Rika Mom & Baby Care"**.
+- Booking lewat WhatsApp. Minta nomor WA dan link (linktr.ee) yang berlaku ke user, jangan menebak.
+- Screenshot profil dan feed saat ini ada di Google Drive, folder **"Bidan Rika – Konten" → "00 Referensi"** (4 file PNG). Download lewat konektor Drive (cari dengan nama) dan lihat dulu sebelum mendesain. Jangan di-commit ke repo karena berisi nomor WA dan chat klien.
+
+### Kondisi feed sekarang (hasil pengamatan)
+
+- Tampilan feed belum konsisten. Font campur aduk (script, serif, bubble, sans), dan warnanya berganti-ganti antara dusty pink, cream, beige, peach, dan lilac. Banyak yang memakai template Canva yang berbeda-beda.
+- Logo yang ada: tulisan "Bidan Rika" warna terakota/salmon, sub "Mom & Baby Care", dan ilustrasi garis tangan yang menggendong bayi. Logo ini adalah aset utama yang harus dipertahankan.
+- Pilar konten yang sudah ada:
+  - **Edukasi:** MPASI, bahasa bayi, durasi tidur, cara memegang payudara, nursing strike, cluster feeding, DBF, mitos/fakta.
+  - **Testimoni:** screenshot chat klien.
+  - **Promo:** 11.11 dan diskon.
+  - **Layanan dan Reels dokumentasi treatment.**
+  - **Hari besar dan lowongan kerja.**
+
+## Cara kerja (wajib)
 
 - **Kerja sesuai perintah saja.** Jangan bikin atau kirim konten otomatis, dan jangan bikin jadwal otomatis.
 - **Preview dulu.** Kirim hasil (PNG/MP4 + caption) sebagai preview di chat. Upload ke Google Drive hanya setelah user bilang **"kirim"**.
-- Topik yang berbeda = konten yang berbeda (folder sendiri).
-- Bahasa ke user: santai, "gue/lo", singkat dan jelas.
+- Satu topik = satu konten (folder sendiri).
+- Bahasa ke user (pengelola akun): santai, "gue/lo", singkat dan jelas.
 
-## Identitas "Stabilo"
+## Suara brand (untuk caption dan teks di desain)
 
-- Warna: hitam `#0B0B0C`, kuning `#FFE14D`, putih, abu `#8A8A8F`. Font Anton (judul) + Archivo (teks).
-- Kata kunci di judul diberi highlight kuning (`<span class="hl">`).
-- Simbol K, wordmark KNOWBYHOURS dengan kata KNOW di-highlight. Komponen ada di `knowbyhours/stabilo/gen.js` (`sym`, `wm`, `lockup`).
-- Template favorit user: **Feature** (`stabilo/feature.js`). Warna latar mengikuti topik, kuning tetap aksen, cover harus framing-nya rapi (wajah tidak terpotong, judul tidak menabrak frame).
-- Tanpa label kategori.
+- Hangat, lembut, dan menenangkan. Terdengar seperti bidan yang berpengalaman sekaligus dekat. Sapa audiens dengan "Bunda/Bun" dan "Ayah", sebut bayi "Si Kecil".
+- Jangan terdengar seperti AI. Kalimatnya pendek dan wajar, dengan emoji secukupnya.
+- Setiap post punya **hook** di awal dan **CTA** di akhir (biasanya booking via WA, atau save/share untuk konten edukasi).
 
-## Aturan konten
+## Aturan konten (konten kesehatan ibu & anak)
 
-- Suara copywriter manusia, jangan terdengar seperti AI. Nada caption mengikuti topik.
-- Setiap post punya **hook** dan **CTA**.
-- Fakta minimal dikonfirmasi **2 sumber**. Tulis sumber di caption.
-- Foto terang, sumber minimal 720p, output 1080. Jangan pakai foto arsip untuk peristiwa terkini.
-- **Dilarang:** foto/video Getty, Shutterstock, iStock, AFP, Reuters, AP, dan gambar AI.
-- Kredit foto/video ditulis **di gambar dan di caption**.
-- Tersangka pidana: wajah ditutup hitam dan nama ditulis inisial.
-- Reels harus **video asli dengan suara asli**, bukan grafis animasi.
+- Edukasi kesehatan wajib bersumber dari **Kemenkes RI, IDAI, WHO/UNICEF, atau jurnal**, dengan minimal 2 sumber. Tulis sumbernya di caption atau di slide.
+- Jangan membuat klaim medis berlebihan atau janji hasil (misalnya "ASI pasti langsung deras" atau "menyembuhkan"). Pakai bahasa yang aman seperti "membantu" dan "dapat mendukung".
+- Untuk kondisi yang perlu dokter, sebutkan kapan harus ke dokter atau faskes.
+- **Testimoni:** samarkan nama/nomor klien (inisial atau "Mama D."), kecuali user bilang sudah ada izin.
+- **Wajah bayi atau klien** hanya boleh ditampilkan dari dokumentasi yang dikirim user (anggap sudah ada izin orang tua). Kalau ragu, tanya.
+- **Dilarang:** foto/video Getty, Shutterstock, iStock, AFP, Reuters, AP, foto stok ber-watermark, dan gambar AI. Utamakan dokumentasi asli dari user.
+- Foto terang, sumber minimal 720p, output 1080.
+- Reels memakai video asli dengan suara asli atau musik, bukan grafis animasi semata.
 
 ## Ukuran & format
 
 | Output | Ukuran |
 |---|---|
 | IG/FB | 1080x1350 PNG |
-| TikTok | 1080x1920 PNG |
+| TikTok/Story | 1080x1920 PNG |
 | Video/Reels | 1080x1920, 30fps, HEVC (`libx265`, `-tag:v hvc1`), **maks 3 MB** (naikkan `crf` kalau lebih) |
-
-Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (lihat contoh `konten/reel/reel-full-jokowi.js`). Bubble jangan menutupi wajah; kalau perlu taruh di bawah wajah dengan `tail:'up'`.
 
 ## Google Drive
 
-- Folder induk: **"KnowByHours – Konten Harian"** (cari dengan nama). Di dalamnya ada folder per hari, misalnya `2026-12-04 Jumat`.
+- Folder induk khusus akun ini: **"Bidan Rika – Konten"** (sudah ada, terpisah dari folder KnowByHours). Di dalamnya buat folder per hari, misalnya `2026-12-05 Sabtu`, dan folder `01 Brand Kit` untuk brand kit.
 - Satu subfolder per konten, **tanpa ZIP**.
 - Nama file: `IG-FB_slide-01.png`, `TikTok_slide-01.png`, `IG-FB_COVER.png`, `TikTok_COVER.png`, video `Reels_1080x1920.mp4`.
 - Caption dalam Google Doc berjudul `00 CAPTION & JADWAL — <judul>` (upload teks `text/plain` supaya jadi Google Doc).
@@ -48,16 +69,8 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 
 ## Catatan teknis
 
-- Render: Node + Playwright (Chromium sudah terpasang di sesi cloud) lalu ffmpeg. Jalankan dari folder `knowbyhours/`.
-- Bahan (foto/video sumber) taruh di `knowbyhours/bahan/` atau scratchpad. Hasil render jangan di-commit (sudah di `.gitignore`).
-- Transkripsi: `tools/sttw.py` (faster-whisper `medium`). Model di-download sekali ke scratchpad; pakai `HF_HUB_DISABLE_XET=1`.
-- Banyak situs berita lokal diblokir proxy. Jangan minta tambah allowlist untuk megapolitan.kompas.com dan detik.com (sudah ditolak user). Pakai sumber lain yang bisa diakses.
-- Simpan perubahan skrip/template ke branch `knowbyhours-konten`, lalu commit dan push.
-
-## Akun knowbyhours.football (info bola seluruh dunia)
-
-- Identitas tetap Stabilo, dengan tag **FOOTBALL** di logo.
-- Format yang direncanakan: Skor Akhir, Transfer, Jadwal (jam WIB), Klasemen, Statistik, Quote pelatih/pemain.
-- Foto pertandingan kebanyakan milik Getty/AFP/Reuters/AP, dan itu dilarang. Pakai foto resmi klub/liga/federasi (kredit ke mereka), Wikimedia Commons, atau frame dari video resmi klub.
-- Reels: hindari cuplikan siaran TV (rawan klaim hak cipta). Pakai konferensi pers, video akun resmi klub/pemain (dengan kredit), latihan, atau perkenalan pemain.
-- Konten football disimpan di folder Drive terpisah dari akun utama (buat saat konten pertama dikirim).
+- Render: Node + Playwright (Chromium sudah terpasang di sesi cloud) lalu ffmpeg. Contoh mesin ada di `knowbyhours/stabilo/` (`gen.js` untuk komponen brand dan brand kit, `feature.js` untuk carousel, `reel-full.js` untuk Reels).
+- Font: pakai font Google Fonts berlisensi OFL. Cara paling gampang adalah lewat npm `@fontsource/<nama-font>` (registry npm bisa diakses), lalu salin file woff2/ttf beserta lisensinya ke `bidanrika/fonts/`.
+- Bahan (foto/video dari user) taruh di `bidanrika/bahan/` atau scratchpad. Hasil render jangan di-commit (tambahkan ke `.gitignore`).
+- Repo ini publik. Jangan commit nomor WA, data klien, atau dokumentasi pasien.
+- Simpan skrip, template, font, dan logo ke branch `bidanrika-konten`, lalu commit dan push.
