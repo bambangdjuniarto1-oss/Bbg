@@ -13,7 +13,7 @@ module.exports = { theme: { base: 'news', deep: '#0a2554', mid: '#15408f', dark:
       ['RONALDO', 'Not in the squad: Al Nassr play the Saudi Super Cup semi-final that day'],
       ['NEVER', 'Times Ronaldo has been to Argentina, according to Tévez']],
       src: 'Sources: ESPN, Goal, ANI, Vanguard' },
-    { layout: 'quote', photo: T + 'tevez.jpg', pos: 'center 25%', credit: 'Photo: CREDIT',
+    { layout: 'quote', photo: T + 'tevez.jpg', pos: 'center 25%', credit: 'Photo: Agencia de Noticias ANDES / Wikimedia Commons (CC BY-SA 2.0)',
       quote: '“He tells me: ‘Carlos, I need to ask permission.’ <span class="hl">I’d love for him to come.</span>”',
       name: 'Carlos Tévez', role: 'Before the squads were announced (via Davoo Xeneize)', src: 'Source: ESPN' },
     { layout: 'ask', kick: 'SO', title: 'Messi and Ronaldo, <span class="hl">same team?</span>', body: 'Would you still want to see it, even in a farewell game?', options: ['100%', 'ONCE IS ENOUGH', 'NOT NEEDED'] },
