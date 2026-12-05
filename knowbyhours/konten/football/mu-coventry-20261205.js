@@ -4,7 +4,7 @@
 // Photo: TBD (official club photo needed; manutd.com blocks automated access).
 const P = 'bahan/football/mu-coventry/';
 module.exports = { theme: { base: 'epl', deep: '#3d0a0f', mid: '#7a1420', dark: '#1c0306', tint: '#F8DDE0', pattern: 'grid' },
-  teams: { MUN: { name: 'Man United', color: '#DA291C', color2: '#FBE122' }, COV: { name: 'Coventry', color: '#6CB4EE', color2: '#FFFFFF' } },
+  teams: { MUN: { name: 'Man United', crest: 'bahan/football/crest/manutd.png' }, COV: { name: 'Coventry', crest: 'bahan/football/crest/coventry.png' } },
   slides: [
     { layout: 'scoreFull', photo: null, pos: 'center 25%', credit: 'Photo: CREDIT',
       title: 'Protests outside, <span class="hl" style="white-space:nowrap">a win inside</span>',
