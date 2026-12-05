@@ -55,7 +55,7 @@ node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
 
 Atur `bubble.until` (detik), `bubble.top` (posisi), `bubble.size`, dan `bubble.tail: 'up'` + `tailX` kalau bubble ditaruh di bawah wajah. Pakai `endText: null` untuk menghapus end card.
 
-**Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football:
+**Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football. Semua teks bahasa Inggris (SWIPE, P/W/D/L/GD/PTS, RUMOUR → OFFICIAL, CTA "NOW YOU KNOW."). Zona waktu jadwal default WIB, ganti dengan `tz`:
 
 ```bash
 node stabilo/football.js konten/football/contoh-hasil.js hasil/fb-hasil
@@ -66,12 +66,12 @@ Tim ditulis sekali di `teams` (kode 3 huruf, `name`, `color`, `color2`, opsional
 
 | Layout | Untuk |
 |---|---|
-| `cover`, `coverFull` | Cover bingkai Feature / foto penuh (opsi `chip`: BREAKING, HIGHLIGHT, RESMI) |
+| `cover`, `coverFull` | Cover bingkai Feature / foto penuh (opsi `chip`: BREAKING, HIGHLIGHTS, OFFICIAL) |
 | `score` | Skor akhir: papan skor, pencetak gol, venue + jam WIB (`pen` untuk adu penalti) |
 | `stats` | Statistik laga, bar dua sisi |
 | `timeline` | Momen kunci per menit (`goal`, `pen`, `own`, `red`, `yellow`, `var`, `sub`, `miss`, `ht`) |
-| `transfer` | Dari → ke, detail, meter status RUMOR / NEGOSIASI / HERE WE GO / RESMI |
-| `fixtures` | Jadwal jam WIB (`['tgl','SABTU, 6 DES']` untuk judul tanggal) |
+| `transfer` | Dari → ke, detail, meter status RUMOUR / TALKS / HERE WE GO / OFFICIAL |
+| `fixtures` | Jadwal jam WIB (`['tgl','SATURDAY 6 DEC']` untuk judul tanggal) |
 | `table` | Klasemen + zona warna (`ucl`, `uel`, `uecl`, `po`, `deg`) dan baris highlight `hi` |
 | `player` | Statistik pemain (angka besar 2 kolom) |
 | `quote` | Quote pelatih/pemain |

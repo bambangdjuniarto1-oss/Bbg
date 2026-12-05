@@ -1,10 +1,10 @@
-// HIGHLIGHT PERTANDINGAN (carousel). Untuk video, pakai reel-highlight-contoh.js. Data FIKTIF.
+// MATCH HIGHLIGHTS (carousel). For video, use reel-highlight-contoh.js. FICTIONAL data.
 module.exports = { theme: 'epl', teams: require('./_tim-contoh.js'),
  slides: [
-  { layout: 'coverFull', photo: null, credit: 'Foto: situs resmi klub', chip: 'HIGHLIGHT', kick: 'GARUDA FC 3-2 RAJAWALI UTD', title: '5 momen yang <span class="hl">bikin laga ini gila</span>' },
-  { layout: 'timeline', kick: 'MOMEN KUNCI', title: 'Dari <span class="hl">0-2 ke 3-2</span>', items: [
-    ["34'", 'goal', 'Rajawali unggul dua gol'], ["61'", 'goal', 'Sundulan Saputra memantik comeback'],
-    ["70'", 'red', 'Kartu merah ubah jalannya laga'], ["85'", 'var', 'Penalti dianulir VAR'], ["90+3'", 'goal', 'Gol kemenangan di detik akhir']], src: 'Sumber: contoh data fiktif' },
-  { layout: 'quote', photo: null, credit: 'Foto: tangkapan layar konpers resmi klub', quote: 'Babak kedua, <span class="hl">mereka pemain yang berbeda.</span>', name: 'Pelatih Garuda FC', role: 'Usai laga', src: 'Sumber: contoh data fiktif' },
-  { layout: 'ask', kick: 'JADI', title: 'Gol <span class="hl">terbaik?</span>', options: ["61'", "78'", "90+3'"] },
+  { layout: 'coverFull', photo: null, credit: 'Photo: official club website', chip: 'HIGHLIGHTS', kick: 'GARUDA FC 3-2 RAJAWALI UTD', title: '5 moments that <span class="hl">made this game wild</span>' },
+  { layout: 'timeline', kick: 'KEY MOMENTS', title: 'From <span class="hl">0-2 to 3-2</span>', items: [
+    ["34'", 'goal', 'Rajawali go two up'], ["61'", 'goal', 'Saputra’s header sparks the comeback'],
+    ["70'", 'red', 'A red card changes the game'], ["85'", 'var', 'Penalty overturned by VAR'], ["90+3'", 'goal', 'Winner in stoppage time']], src: 'Source: sample data (fictional)' },
+  { layout: 'quote', photo: null, credit: 'Photo: screenshot of official club press conference', quote: 'In the second half, <span class="hl">they were different players.</span>', name: 'Garuda FC head coach', role: 'After the match', src: 'Source: sample data (fictional)' },
+  { layout: 'ask', kick: 'SO', title: 'Best <span class="hl">goal?</span>', options: ["61'", "78'", "90+3'"] },
  ] };

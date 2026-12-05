@@ -1,14 +1,14 @@
-// RUMOR TRANSFER — status: RUMOR / NEGOSIASI / HERE WE GO / RESMI. Data FIKTIF.
+// TRANSFER RUMOUR — status: RUMOUR / TALKS / HERE WE GO / OFFICIAL. FICTIONAL data.
 module.exports = { theme: 'transfer', teams: require('./_tim-contoh.js'),
  slides: [
-  { layout: 'transfer', photo: null, credit: 'Foto: situs resmi klub', kick: 'RUMOR TRANSFER', title: 'Saputra <span class="hl">ke Banteng City?</span>',
-    from: 'GAR', to: 'BTC', status: 'NEGOSIASI',
-    details: [['POSISI', 'Penyerang'], ['USIA', '24 tahun'], ['NILAI', '€45 juta'], ['KONTRAK', 'S.d. 2029']],
-    note: 'Kedua klub dikabarkan sudah bertemu. Belum ada kesepakatan.', src: 'Sumber: contoh data fiktif' },
-  { layout: 'facts', kick: 'KATA SIAPA?', title: 'Seberapa <span class="hl">bisa dipercaya?</span>', items: [
-    ['SUMBER A', 'Jurnalis transfer, rekam jejak tinggi (tier 1)'],
-    ['SUMBER B', 'Media lokal kota klub (tier 2)'],
-    ['KLUB', 'Belum ada pernyataan resmi']], src: 'Sumber: contoh data fiktif' },
-  { layout: 'quote', photo: null, credit: 'Foto: tangkapan layar konpers resmi klub', quote: 'Dia pemain kami. <span class="hl">Saya tidak mau menjualnya.</span>', name: 'Pelatih Garuda FC', role: 'Konferensi pers, Jumat (5/12)', src: 'Sumber: contoh data fiktif' },
-  { layout: 'ask', kick: 'JADI', title: 'Bakal <span class="hl">jadi?</span>', options: ['JADI', 'CUMA RUMOR', 'TUNGGU JANUARI'] },
+  { layout: 'transfer', photo: null, credit: 'Photo: official club website', kick: 'TRANSFER RUMOUR', title: 'Saputra <span class="hl">to Banteng City?</span>',
+    from: 'GAR', to: 'BTC', status: 'TALKS',
+    details: [['POSITION', 'Striker'], ['AGE', '24'], ['FEE', '€45M'], ['CONTRACT', 'Until 2029']],
+    note: 'The two clubs have reportedly met. No agreement yet.', src: 'Source: sample data (fictional)' },
+  { layout: 'facts', kick: 'SAYS WHO?', title: 'How <span class="hl">reliable is it?</span>', items: [
+    ['SOURCE A', 'Transfer journalist with a strong track record (tier 1)'],
+    ['SOURCE B', 'Local media in the club’s city (tier 2)'],
+    ['THE CLUB', 'No official statement yet']], src: 'Source: sample data (fictional)' },
+  { layout: 'quote', photo: null, credit: 'Photo: screenshot of official club press conference', quote: 'He is our player. <span class="hl">I don’t want to sell him.</span>', name: 'Garuda FC head coach', role: 'Press conference, Friday (5 Dec)', src: 'Source: sample data (fictional)' },
+  { layout: 'ask', kick: 'SO', title: 'Will it <span class="hl">happen?</span>', options: ['DONE DEAL', 'JUST A RUMOUR', 'WAIT FOR JANUARY'] },
  ] };

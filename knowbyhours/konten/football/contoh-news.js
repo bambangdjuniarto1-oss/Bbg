@@ -1,12 +1,12 @@
-// NEWS FOOTBALL — berita umum (pelatih dipecat, cedera, sanksi, dll). Data FIKTIF.
+// NEWS FOOTBALL — general news (sackings, injuries, bans, etc). FICTIONAL data.
 module.exports = { theme: 'news', teams: require('./_tim-contoh.js'),
  slides: [
-  { layout: 'coverFull', photo: null, credit: 'Foto: situs resmi klub', chip: 'BREAKING', kick: 'LIGA CONTOH · PEKAN 15', title: 'Lima laga tanpa menang, <span class="hl">pelatihnya dipecat</span>' },
-  { layout: 'facts', kick: 'YANG UDAH PASTI', title: 'Kenapa <span class="hl">dipecat?</span>', items: [
-    ['5 LAGA', 'Tanpa kemenangan, termasuk dua kekalahan kandang beruntun'],
-    ['PERINGKAT 14', 'Turun dari posisi 6 di awal musim'],
-    ['18 BULAN', 'Masa kerjanya sejak ditunjuk musim lalu'],
-    ['INTERIM', 'Asisten pelatih memimpin tim sampai pengganti diumumkan']], src: 'Sumber: contoh data fiktif' },
-  { layout: 'note', kick: 'YANG BELUM JELAS', title: 'Siapa <span class="hl">penggantinya?</span>', paras: ['Klub belum mengumumkan nama. Tulis hanya kandidat yang sudah dikonfirmasi minimal dua media terpercaya.', 'Kalau masih rumor, sebut terang-terangan bahwa itu rumor.'], src: 'Sumber: contoh data fiktif' },
-  { layout: 'ask', kick: 'JADI', title: 'Keputusan <span class="hl">tepat?</span>', body: 'Pecat sekarang atau harusnya dikasih waktu sampai akhir musim?', options: ['TEPAT', 'TERLALU CEPAT', 'TELAT'] },
+  { layout: 'coverFull', photo: null, credit: 'Photo: official club website', chip: 'BREAKING', kick: 'SAMPLE LEAGUE · MATCHWEEK 15', title: 'Five games without a win, <span class="hl">the manager is out</span>' },
+  { layout: 'facts', kick: 'WHAT WE KNOW', title: 'Why was <span class="hl">he sacked?</span>', items: [
+    ['5 GAMES', 'Without a win, including back-to-back home defeats'],
+    ['14TH', 'Down from 6th at the start of the season'],
+    ['18 MONTHS', 'His time in charge since being appointed last season'],
+    ['INTERIM', 'The assistant coach takes over until a successor is named']], src: 'Source: sample data (fictional)' },
+  { layout: 'note', kick: 'STILL UNCLEAR', title: 'Who <span class="hl">replaces him?</span>', paras: ['The club has not named anyone yet. Only list candidates confirmed by at least two reliable outlets.', 'If it is still a rumour, say so clearly.'], src: 'Source: sample data (fictional)' },
+  { layout: 'ask', kick: 'SO', title: 'Right <span class="hl">call?</span>', body: 'Sack him now, or should he have been given until the end of the season?', options: ['RIGHT CALL', 'TOO SOON', 'TOO LATE'] },
  ] };

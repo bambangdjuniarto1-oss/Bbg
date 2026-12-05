@@ -1,4 +1,4 @@
-// KnowByHours FOOTBALL template (@knowbyhours.football) — gaya Feature, logo pakai tag FOOTBALL.
+// KnowByHours FOOTBALL template (@knowbyhours.football) — gaya Feature, logo pakai tag FOOTBALL. Semua teks bahasa Inggris.
 // node stabilo/football.js <cfg.js> <outDir>
 // Layout: cover, coverFull, score, stats, timeline, transfer, fixtures, table, player, quote, facts, note, ask
 // Tim didefinisikan sekali di cfg.teams: { KODE:{name, color, color2, crest?} }. crest = path logo resmi (opsional);
@@ -12,6 +12,7 @@ const cfg = require(path.resolve(process.argv[2]));
 const OUT = process.argv[3];
 const T = typeof cfg.theme === 'string' ? THEMES[cfg.theme] : { ...(THEMES[cfg.theme.base] || THEMES.news), ...cfg.theme };
 const TEAMS = cfg.teams || {};
+const TZ = cfg.tz || 'WIB';
 const TAG = cfg.tag || 'FOOTBALL', HANDLE = cfg.handle || '@knowbyhours.football';
 const mime = f => /\.png$/i.test(f) ? 'image/png' : /\.webp$/i.test(f) ? 'image/webp' : /\.svg$/i.test(f) ? 'image/svg+xml' : 'image/jpeg';
 const img = f => `data:${mime(f)};base64,` + fs.readFileSync(f).toString('base64');
@@ -35,7 +36,7 @@ ${T.pattern === 'pitch' ? `<div style="position:absolute;left:50%;top:58%;width:
 // foto (atau placeholder kalau belum ada)
 const ph = (label = 'FOTO') => `background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 18px,rgba(255,255,255,.03) 18px 36px),${T.dark};display:flex;align-items:center;justify-content:center`;
 const phText = (label) => `<span style="font:800 24px/1.3 Archivo;letter-spacing:.2em;color:rgba(255,255,255,.35);text-align:center;text-transform:uppercase">${label}</span>`;
-const photoBox = (style, photo, pos = 'center', label = 'FOTO RESMI KLUB / LIGA') => photo
+const photoBox = (style, photo, pos = 'center', label = 'OFFICIAL CLUB / LEAGUE PHOTO') => photo
   ? `<div style="position:absolute;${style};background:url(${img(photo)}) ${pos}/cover"></div>`
   : `<div style="position:absolute;${style};${ph()}">${phText(label)}</div>`;
 
@@ -50,7 +51,7 @@ function frame(x, y, w, h, photo, pos = 'center') {
 const logo = () => `<div style="position:absolute;left:48px;top:44px">${tagLockup(26, S.reverse, TAG)}</div>`;
 const credit = t => t ? `<div style="position:absolute;right:48px;top:52px;font:600 15px/1.3 Archivo;letter-spacing:.1em;color:rgba(255,255,255,.75);text-transform:uppercase;text-align:right;max-width:340px">${t}</div>` : '';
 const src = (t, b) => t ? `<div style="position:absolute;left:56px;right:300px;bottom:${b}px;font:600 16px/1.3 Archivo;letter-spacing:.08em;color:rgba(255,255,255,.6);text-transform:uppercase">${t}</div>` : '';
-const swipe = b => `<div style="position:absolute;right:56px;bottom:${b}px;font-family:Anton;font-size:30px;color:${Y};letter-spacing:.04em">GESER →</div>`;
+const swipe = b => `<div style="position:absolute;right:56px;bottom:${b}px;font-family:Anton;font-size:30px;color:${Y};letter-spacing:.04em">SWIPE →</div>`;
 const kick = t => t ? `<div style="font:800 24px/1.2 Archivo;letter-spacing:.22em;color:${Y};margin-bottom:22px;text-transform:uppercase">${t}</div>` : '';
 const H1 = (html, size, extra = '') => `<p class="anton" style="font-size:${size}px;line-height:1.12;color:${W};--hlb:${Y};--hlt:${K};${extra}">${html}</p>`;
 const body = t => `<p style="font:400 31px/1.45 Archivo;color:${T.tint};margin-top:22px">${t}</p>`;
@@ -83,7 +84,7 @@ const L = {
     const pTop = tall ? 160 : 120, pH = s.photo === false ? 0 : (tall ? 640 : 430);
     const goals = side => (s.goals?.[side] || []).map(g => `<div style="font:600 25px/1.35 Archivo;color:${W};white-space:nowrap">${g}</div>`).join('');
     const side = (c, al) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0">${badge(c, tall ? 150 : 128)}<div class="anton" style="font-size:${tall ? 40 : 36}px;line-height:1.05;color:${W};text-align:center">${team(c).name}</div></div>`;
-    return bg() + (pH ? photoBox(`left:0;right:0;top:${pTop}px;height:${pH}px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)`, s.photo, s.pos, 'FOTO PERTANDINGAN<br>(RESMI KLUB / LIGA)') : '') + logo() + credit(s.credit)
+    return bg() + (pH ? photoBox(`left:0;right:0;top:${pTop}px;height:${pH}px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)`, s.photo, s.pos, 'MATCH PHOTO<br>(OFFICIAL CLUB / LEAGUE)') : '') + logo() + credit(s.credit)
       + `<div style="position:absolute;left:56px;right:56px;top:${pTop + pH + (pH ? -10 : 40)}px;bottom:${bottom(tall) + 40}px;display:flex;flex-direction:column;justify-content:center">
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:18px">${chip(s.status || 'FULL TIME')}${chip(s.comp, false)}</div>
         ${s.title ? H1(s.title, s.ts || 60) : ''}
@@ -128,7 +129,7 @@ const L = {
 
   // Transfer: foto pemain, dari → ke, detail, dan meter status rumor.
   transfer: (s, tall) => {
-    const steps = s.steps || ['RUMOR', 'NEGOSIASI', 'HERE WE GO', 'RESMI'], cur = steps.indexOf(s.status);
+    const steps = s.steps || ['RUMOUR', 'TALKS', 'HERE WE GO', 'OFFICIAL'], cur = steps.indexOf(s.status);
     const fW = tall ? 640 : 470, fH = tall ? 760 : 560, fy = tall ? 190 : 130;
     return bg() + logo() + credit(s.credit) + frame(tall ? 220 : 56, fy, fW, fH, s.photo, s.pos)
       + (tall ? '' : `<div style="position:absolute;left:570px;right:56px;top:170px;display:flex;flex-direction:column;gap:22px">${(s.details || []).map(([k, v]) => `<div style="border-left:8px solid ${Y};padding:4px 0 4px 18px"><div style="font:800 19px/1 Archivo;letter-spacing:.18em;color:${T.tint};opacity:.8">${k}</div><div class="anton" style="font-size:44px;line-height:1.1;color:${W};margin-top:8px">${v}</div></div>`).join('')}</div>`)
@@ -144,13 +145,13 @@ const L = {
         </div>` + src(s.src, bottom(tall)) + swipe(bottom(tall));
   },
 
-  // Jadwal (jam WIB). items: ['tgl', 'SABTU, 6 DES'] atau [jam, home, away, info]
+  // Jadwal. items: ['tgl', 'SATURDAY, 6 DEC'] atau [jam, home, away, info]. Zona waktu: cfg.tz (default WIB)
   fixtures: (s, tall) => bg(76) + logo()
     + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 230 : 140}px">${kick(s.kick)}${H1(s.title, 66)}</div>`
     + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 540 : 380}px;display:flex;flex-direction:column;gap:${tall ? 22 : 16}px">${s.items.map(it => it[0] === 'tgl'
         ? `<div style="font:800 22px/1 Archivo;letter-spacing:.2em;color:${Y};margin-top:10px">${it[1]}</div>`
         : `<div style="display:flex;align-items:center;gap:20px;background:rgba(0,0,0,.28);padding:${tall ? 26 : 22}px 22px">
-            <div class="anton" style="flex:none;width:130px;font-size:42px;color:${Y};line-height:1">${it[0]}<div style="font:800 15px/1 Archivo;letter-spacing:.2em;color:${T.tint};margin-top:6px">WIB</div></div>
+            <div class="anton" style="flex:none;width:130px;font-size:42px;color:${Y};line-height:1">${it[0]}<div style="font:800 15px/1 Archivo;letter-spacing:.2em;color:${T.tint};margin-top:6px">${TZ}</div></div>
             <div style="flex:1;display:flex;align-items:center;gap:14px;min-width:0">${badge(it[1], 54)}<span class="anton" style="font-size:30px;color:${W};white-space:nowrap">${team(it[1]).name}</span><span style="font:800 20px/1 Archivo;color:${T.tint};opacity:.7;margin:0 4px">VS</span><span class="anton" style="font-size:30px;color:${W};white-space:nowrap">${team(it[2]).name}</span>${badge(it[2], 54)}</div>
             ${it[3] ? `<div style="flex:none;font:700 18px/1.2 Archivo;letter-spacing:.08em;color:${T.tint};text-align:right;max-width:170px;text-transform:uppercase">${it[3]}</div>` : ''}</div>`).join('')}</div>`
     + src(s.src, bottom(tall)) + swipe(bottom(tall)),
@@ -159,12 +160,12 @@ const L = {
   table: (s, tall) => {
     const n = s.rows.length, rh = Math.min(tall ? 96 : 84, Math.floor(((tall ? 1920 - 330 - 560 : 1350 - 40 - 420) - 60) / (n + 1)));
     const zc = { ucl: Y, uel: '#FF9F43', uecl: '#4CD4A0', deg: '#E03131', po: '#7AA2FF' };
-    const cols = ['M', 'MN', 'S', 'K', 'SG', 'POIN'];
+    const cols = ['P', 'W', 'D', 'L', 'GD', 'PTS'];
     const cell = (t, w, st = '') => `<div style="flex:none;width:${w}px;text-align:center;${st}">${t}</div>`;
     return bg(70) + logo()
       + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 230 : 140}px">${kick(s.kick)}${H1(s.title, 62)}</div>`
       + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 520 : 370}px">
-        <div style="display:flex;align-items:center;height:${rh * .8}px;font:800 18px/1 Archivo;letter-spacing:.12em;color:${T.tint};opacity:.75;padding-left:18px">${cell('#', 50)}<div style="flex:1;padding-left:16px">TIM</div>${cols.map((c, i) => cell(c, i === 5 ? 96 : 64)).join('')}</div>
+        <div style="display:flex;align-items:center;height:${rh * .8}px;font:800 18px/1 Archivo;letter-spacing:.12em;color:${T.tint};opacity:.75;padding-left:18px">${cell('#', 50)}<div style="flex:1;padding-left:16px">TEAM</div>${cols.map((c, i) => cell(c, i === 5 ? 96 : 64)).join('')}</div>
         ${s.rows.map(r => { const hi = (s.hi || []).includes(r[1]), z = s.zones?.[r[0]];
           return `<div style="display:flex;align-items:center;height:${rh}px;margin-top:4px;background:${hi ? Y : 'rgba(0,0,0,.28)'};border-left:8px solid ${z ? zc[z] : 'transparent'};padding-left:10px;color:${hi ? K : W}">
             ${cell(r[0], 50, `font:800 ${rh * .4}px/1 Archivo`)}<div style="flex:1;display:flex;align-items:center;gap:14px;padding-left:10px;min-width:0">${badge(r[1], rh * .72)}<span class="anton" style="font-size:${rh * .46}px;white-space:nowrap;overflow:hidden">${team(r[1]).name}</span></div>
@@ -182,7 +183,7 @@ const L = {
     + src(s.src, bottom(tall)) + swipe(bottom(tall)),
 
   // Quote pelatih/pemain.
-  quote: (s, tall) => photoBox('inset:0', s.photo, s.pos, 'FOTO KONPERS / RESMI')
+  quote: (s, tall) => photoBox('inset:0', s.photo, s.pos, 'PRESS CONFERENCE / OFFICIAL PHOTO')
     + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 20%,${T.dark}CC 50%,${T.dark} 78%)"></div>` + logo() + credit(s.credit)
     + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 400 : 120}px">
         <div class="anton" style="font-size:220px;line-height:.6;color:${Y};height:110px">“</div>
@@ -206,7 +207,7 @@ const L = {
     + `<div style="position:absolute;left:56px;right:56px;top:0;bottom:${tall ? 300 : 0}px;display:flex;flex-direction:column;justify-content:center">`
     + kick(s.kick) + H1(s.title, s.ts || 100) + (s.body ? body(s.body) : '')
     + `<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:44px">${s.options.map((x, i) => `<div style="font-family:Anton;font-size:34px;padding:14px 24px;${i === 0 ? `background:${Y};color:${K}` : `border:4px solid ${Y};color:${Y}`}">${x}</div>`).join('')}</div>`
-    + `<p style="font:700 26px/1.4 Archivo;color:${Y};margin-top:26px">${s.foot || 'Jawab di komentar.'}</p></div>`,
+    + `<p style="font:700 26px/1.4 Archivo;color:${Y};margin-top:26px">${s.foot || 'Tell us in the comments.'}</p></div>`,
 };
 
 (async () => {
@@ -215,7 +216,7 @@ const L = {
   for (const [dir, w, hh] of sets) {
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
     const tall = hh > 1500;
-    const all = cfg.slides.map(s => L[s.layout](s, tall)).concat(cfg.noCTA ? [] : [frameCTA(w, hh, { tag: TAG, handle: HANDLE })]);
+    const all = cfg.slides.map(s => L[s.layout](s, tall)).concat(cfg.noCTA ? [] : [frameCTA(w, hh, { tag: TAG, handle: HANDLE, lang: 'en' })]);
     for (let i = 0; i < all.length; i++) {
       await p.setViewportSize({ width: w, height: hh });
       await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${FONTCSS}${BASE}</style></head><body><div style="position:relative;width:${w}px;height:${hh}px;overflow:hidden">${all[i]}</div></body></html>`);

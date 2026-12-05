@@ -185,11 +185,11 @@ function frameIsi(w, h, dark = false, extra = '') {
 }
 function frameCTA(w, h, o = {}) {
   const handle = o.handle || '@knowbyhours', logoHtml = o.tag ? tagLockup(46 * Math.min(w, h) / 1080, S.onyellow, o.tag) : null;
-  const u = Math.min(w, h) / 1080, tall = h / w > 1.6;
+  const u = Math.min(w, h) / 1080, tall = h / w > 1.6, en = o.lang === 'en';
   const act = (n, l) => `<div style="display:flex;flex-direction:column;align-items:center;gap:${16 * u}px"><div style="width:${120 * u}px;height:${120 * u}px;background:${K};display:flex;align-items:center;justify-content:center">${icon(n, 56 * u, Y)}</div><span style="font:800 ${22 * u}px/1 Archivo;letter-spacing:.14em;color:${K}">${l}</span></div>`;
   return bg(Y) + abs(`inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${(tall ? 90 : 60) * u}px;text-align:center`,
-    `<div>${hlText('UDAH TAHU?', 170 * u, K, K, Y)}${hlText('<span class="hl">JANGAN DISIMPAN</span><br><span class="hl">SENDIRI.</span>', 76 * u, K, K, Y, `margin-top:${18 * u}px;line-height:1.12`)}</div>
-     <div style="display:flex;gap:${56 * u}px">${act('save', 'SIMPAN')}${act('share', 'BAGIKAN')}${act('comment', 'KOMENTAR')}</div>
+    `<div>${hlText(en ? 'NOW YOU KNOW.' : 'UDAH TAHU?', (en ? 150 : 170) * u, K, K, Y)}${hlText(en ? '<span class="hl">DON&rsquo;T KEEP IT</span><br><span class="hl">TO YOURSELF.</span>' : '<span class="hl">JANGAN DISIMPAN</span><br><span class="hl">SENDIRI.</span>', 76 * u, K, K, Y, `margin-top:${18 * u}px;line-height:1.12`)}</div>
+     <div style="display:flex;gap:${56 * u}px">${act('save', en ? 'SAVE' : 'SIMPAN')}${act('share', en ? 'SHARE' : 'BAGIKAN')}${act('comment', en ? 'COMMENT' : 'KOMENTAR')}</div>
      <div style="display:flex;flex-direction:column;align-items:center;gap:${18 * u}px"><span style="font:800 ${22 * u}px/1 Archivo;letter-spacing:.3em;color:${K}">FOLLOW</span>${logoHtml || lockup(46 * u, S.onyellow)}<span style="font:600 ${28 * u}px/1 Archivo;color:${K}">${handle}</span></div>`);
 }
 function frameStoryPost() {
