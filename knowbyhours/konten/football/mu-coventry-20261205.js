@@ -1,0 +1,14 @@
+// Man Utd 3-1 Coventry — Premier League, Sat 5 Dec 2026, Old Trafford (kickoff delayed to 16.37 GMT by fan protests).
+// Facts: ESPN/PA report + beIN, NBC Sports. Cunha 8' 10' (both assisted by Fernandes), Fernandes 30', Rudoni 53' pen.
+// Pochettino's first PL win, ends 11-match league run without a win; United 18th, 11 pts (ESPN table).
+// Photo: TBD (official club photo needed; manutd.com blocks automated access).
+const P = 'bahan/football/mu-coventry/';
+module.exports = { theme: { base: 'epl', deep: '#3d0a0f', mid: '#7a1420', dark: '#1c0306', tint: '#F8DDE0', pattern: 'grid' },
+  teams: { MUN: { name: 'Man United', color: '#DA291C', color2: '#FBE122' }, COV: { name: 'Coventry', color: '#6CB4EE', color2: '#FFFFFF' } },
+  slides: [
+    { layout: 'scoreFull', photo: null, pos: 'center 25%', credit: 'Photo: CREDIT',
+      title: 'Protests outside, <span class="hl" style="white-space:nowrap">a win inside</span>',
+      comp: 'Premier League', home: 'MUN', away: 'COV', score: [3, 1],
+      events: [[['M. Cunha', "8'"], ['M. Cunha', "10'"], ['B. Fernandes', "30'"]], [['J. Rudoni', "53'", 'pen']]],
+      info: 'Old Trafford · Sat, 5 Dec 2026' },
+  ] };
