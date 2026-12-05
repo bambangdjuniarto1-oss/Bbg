@@ -71,5 +71,6 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
   2. Konversi slide IG-FB ke JPEG (`IG_post_slide-XX.jpg`, Instagram wajib JPEG, maks 8 MB).
   3. Upload JPEG ke subfolder konten di Drive, lalu share "anyone with link" (reader).
   4. Posting dengan URL `https://drive.google.com/uc?export=download&id=<ID>`.
+     Reels: upload `Reels_1080x1920.mp4` + `Reels_COVER.jpg` (thumbnail 9:16, JPEG), share dua-duanya, lalu `create_video_post` dengan `video_url`, `cover_url`, `share_to_feed: true`.
   5. Cek permalink lewat `get_data` (field `media_id`, `media_permalink`), lalu arsipkan PNG + doc caption (tandai "SUDAH DIPOSTING" + link).
 
