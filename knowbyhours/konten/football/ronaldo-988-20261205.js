@@ -7,6 +7,5 @@ module.exports = { theme: { base: 'news', deep: '#0d1f4a', mid: '#1b3a85', dark:
     { layout: 'coverFull', photo: P + 'f_22.6.png', pos: 'center 22%', noSwipe: true,
       credit: 'Video: Instagram @spl_ x @433',
       kick: 'Al Nassr 1-0 Al Qadsiah · Saudi Pro League', title: 'Goal 988. <span class="hl" style="white-space:nowrap">Just 12 to go.</span>',
-      sub: 'A header from a João Félix corner, and Ronaldo is one step closer to 1,000 career goals at 41.',
-      meter: { value: 988, max: 1000, label: 'Career goals', ticks: 10 } },
+      sub: 'A header from a João Félix corner, and Ronaldo is one step closer to 1,000 career goals at 41.' },
   ], noCTA: true };
