@@ -1,10 +1,12 @@
 // Tévez farewell (La Bombonera, Sun 20 Dec 2026): Messi in, Ronaldo out. English.
 // Facts: ESPN (2 Dec, Tévez quote via Davoo Xeneize); Goal, ANI, Vanguard (squads released 3–4 Dec: Ronaldo not listed,
 // Al Nassr play Saudi Super Cup semi-final same day). Transfermarkt's "CR7 and Messi on the same team" rumour is outdated.
-const R = 'bahan/football/ronaldo/', T = 'bahan/football/tevez/';
+const R = 'bahan/football/ronaldo/', T = 'bahan/football/tevez/', M = 'bahan/football/messi/';
 module.exports = { theme: { base: 'news', deep: '#0a2554', mid: '#15408f', dark: '#04122b', tint: '#DFE7F8', pattern: 'rays' },
   slides: [
-    { layout: 'coverFull', photo: R + 'f_22.6.png', pos: 'center 22%', credit: 'Photo: video Instagram @spl_ x @433',
+    { layout: 'split', credit: 'Photos: Bryan Berlin / Wikimedia Commons (CC BY-SA 4.0); video Instagram @spl_ x @433',
+      left: { photo: M + 'messi.jpg', pos: 'center 15%', name: 'Lionel Messi', label: 'IN' },
+      right: { photo: R + 'f_22.6.png', pos: '85% 12%', zoom: 1.7, name: 'Cristiano Ronaldo', label: 'OUT', out: true },
       kick: 'Carlos Tévez farewell · La Bombonera · 20 Dec', title: 'Messi’s in. <span class="hl" style="white-space:nowrap">Ronaldo’s out.</span>',
       sub: 'The dream team-up at Tévez’s farewell isn’t happening, for now.' },
     { layout: 'facts', kick: 'WHAT WE KNOW', title: 'The farewell, <span class="hl">explained</span>', items: [

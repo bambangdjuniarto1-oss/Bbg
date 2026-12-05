@@ -91,6 +91,21 @@ const L = {
     + logo() + credit(s.credit)
     + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${s.chip ? `<div style="margin-bottom:20px">${chip(s.chip)}</div>` : ''}${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}${s.sub ? `<p style="font:600 30px/1.4 Archivo;color:${T.tint};margin-top:20px">${s.sub}</p>` : ''}${meter(s.meter, tall)}</div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 56)),
 
+  // Dua foto berdampingan (mis. IN vs OUT). left/right: {photo, pos, zoom, name, label, out:true -> hitam-putih}
+  split: (s, tall) => {
+    const H = tall ? 1180 : 960, side = (p, x) => `<div style="position:absolute;left:${x}px;top:0;width:540px;height:${H}px;overflow:hidden">
+        ${photoBox(`inset:0;${p.out ? 'filter:grayscale(1) brightness(.75)' : ''}`, p.photo, p.pos || 'center top', TX.photo, p.zoom)}
+        <div style="position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75))"></div>
+        <div style="position:absolute;left:30px;right:30px;bottom:${tall ? 60 : 44}px">${p.label ? `<span style="display:inline-block;font:800 24px/1 Archivo;letter-spacing:.18em;padding:12px 16px 10px;${p.out ? `border:3px solid ${W};color:${W}` : `background:${Y};color:${K}`}">${p.label}</span>` : ''}
+          <div class="anton" style="font-size:${tall ? 58 : 52}px;line-height:1.05;color:${W};margin-top:14px">${p.name || ''}</div></div></div>`;
+    return bg() + side(s.left, 0) + side(s.right, 540)
+      + `<div style="position:absolute;left:534px;top:0;width:12px;height:${H}px;background:${Y}"></div>`
+      + `<div style="position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))"></div>`
+      + logo() + credit(s.credit)
+      + `<div style="position:absolute;left:56px;right:56px;top:${H + (tall ? 50 : 36)}px">${kick(s.kick)}${H1(s.title, s.ts || (tall ? 80 : 66))}${s.sub ? `<p style="font:600 ${tall ? 30 : 27}px/1.4 Archivo;color:${T.tint};margin-top:16px">${s.sub}</p>` : ''}</div>`
+      + (s.noSwipe ? '' : swipe(bottom(tall)));
+  },
+
   // Skor akhir: foto atas, papan skor, pencetak gol, venue + jam WIB.
   score: (s, tall) => {
     const pTop = tall ? 160 : 120, pH = s.photo === false ? 0 : (tall ? 640 : 430);
