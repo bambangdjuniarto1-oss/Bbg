@@ -64,3 +64,11 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 - Reels: hindari cuplikan siaran TV (rawan klaim hak cipta). Pakai konferensi pers, video akun resmi klub/pemain (dengan kredit), latihan, atau perkenalan pemain.
 - Konten football disimpan di folder Drive terpisah: **"KnowByHours Football – Konten Harian"** (sejajar dengan folder akun utama). Strukturnya sama: folder per hari, lalu subfolder per konten (mis. `01 Carousel – Toulouse 0-2 PSG`).
 - Catatan: `read_file_content` Drive kadang salah menampilkan emoji (jadi "ð") dan memotong akhir teks. Cek isi Google Doc pakai `download_file_content` (export `text/plain`), jangan upload ulang.
+- **Caption football tanpa hashtag.**
+- **Posting ke Instagram @knowbyhours.football** lewat konektor Windsor.ai (connector `instagram`, akun `17841413804917319`, aksi `create_carousel_post` / `create_image_post` / `create_video_post`). Posting hanya kalau user bilang "post"/"posting" untuk konten itu. Alurnya:
+  1. Preview dulu di chat.
+  2. Konversi slide IG-FB ke JPEG (`IG_post_slide-XX.jpg`, Instagram wajib JPEG, maks 8 MB).
+  3. Upload JPEG ke subfolder konten di Drive, lalu share "anyone with link" (reader).
+  4. Posting dengan URL `https://drive.google.com/uc?export=download&id=<ID>`.
+  5. Cek permalink lewat `get_data` (field `media_id`, `media_permalink`), lalu arsipkan PNG + doc caption (tandai "SUDAH DIPOSTING" + link).
+
