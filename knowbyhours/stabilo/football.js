@@ -44,8 +44,8 @@ ${T.pattern === 'pitch' ? `<div style="position:absolute;left:50%;top:58%;width:
 // foto (atau placeholder kalau belum ada)
 const ph = (label = 'FOTO') => `background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 18px,rgba(255,255,255,.03) 18px 36px),${T.dark};display:flex;align-items:center;justify-content:center`;
 const phText = (label) => `<span style="font:800 24px/1.3 Archivo;letter-spacing:.2em;color:rgba(255,255,255,.35);text-align:center;text-transform:uppercase">${label}</span>`;
-const photoBox = (style, photo, pos = 'center', label = TX.photo) => photo
-  ? `<div style="position:absolute;${style};background:url(${img(photo)}) ${pos}/cover"></div>`
+const photoBox = (style, photo, pos = 'center', label = TX.photo, zoom = 0) => photo
+  ? `<div style="position:absolute;${style};background:url(${img(photo)}) ${pos}/${zoom ? `${Math.round(zoom * 100)}% auto` : 'cover'} no-repeat"></div>`
   : `<div style="position:absolute;${style};${ph()}">${phText(label)}</div>`;
 
 const shapes = { leaf: '0 100% 0 100%', drop: '50% 50% 50% 0', arch: '50% 50% 0 0 / 40% 40% 0 0', circle: '50%', blob: '58% 42% 63% 37% / 45% 55% 45% 55%' };
@@ -104,6 +104,31 @@ const L = {
         ${s.goals ? `<div style="display:flex;justify-content:space-between;gap:30px;margin-top:20px"><div>${goals(0)}</div><div style="text-align:right">${goals(1)}</div></div>` : ''}
         ${s.info ? `<div style="font:600 22px/1.4 Archivo;letter-spacing:.06em;color:${T.tint};margin-top:18px;opacity:.85">${s.info}</div>` : ''}
       </div>` + src(s.src, bottom(tall)) + (s.noSwipe ? '' : swipe(bottom(tall)));
+  },
+
+  // Skor akhir foto penuh (gaya "scorecard"): foto pemain memenuhi frame, papan skor di bawah.
+  // zoom: 1.5–2 untuk crop rapat ke pemain (pos = titik fokus, mis. '42% 22%'). events: [[nama, menit, tipe?], ...] per sisi; tipe: 'og' (gol bunuh diri), 'pen', 'red' (kartu merah).
+  scoreFull: (s, tall) => {
+    const B = tall ? 360 : 70, bp = tall ? 150 : 132, win = s.score[0] > s.score[1] ? 0 : s.score[1] > s.score[0] ? 1 : -1;
+    const ev = side => (s.events?.[side] || []).map(([n, m, t]) => `<div style="display:flex;align-items:center;gap:10px;${side ? 'justify-content:flex-end' : ''};font:600 ${tall ? 27 : 25}px/1.5 Archivo;color:${t === 'red' ? 'rgba(255,255,255,.7)' : W};white-space:nowrap">${t === 'og' ? `<span style="font-weight:800;color:${Y}">(OG)</span>` : ''}<span>${n}${t === 'pen' ? ` <span style="color:${Y}">(P)</span>` : ''}</span><span style="color:rgba(255,255,255,.45)">|</span><span class="anton" style="font-size:1.08em;color:${Y}">${m}</span>${t === 'red' ? '<span style="display:inline-block;width:15px;height:21px;background:#E03131;border-radius:2px"></span>' : ''}</div>`).join('');
+    const num = (v, i) => `<span style="color:${i === win ? Y : W}">${v}</span>`;
+    return photoBox('inset:0', s.photo, s.pos || 'center top', TX.match, s.zoom)
+      + `<div style="position:absolute;left:0;right:0;top:0;height:260px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))"></div>`
+      + `<div style="position:absolute;left:0;right:0;bottom:0;height:${tall ? 1150 : 760}px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,${T.dark}B3 38%,${T.dark}F2 62%,${T.dark} 100%)"></div>`
+      + logo() + credit(s.credit)
+      + `<div style="position:absolute;left:56px;right:56px;bottom:${B}px">
+          ${s.title ? `<div style="margin-bottom:${tall ? 34 : 26}px">${H1(s.title, s.ts || (tall ? 64 : 56))}</div>` : ''}
+          <div style="display:flex;align-items:center;gap:14px;font:800 21px/1 Archivo;letter-spacing:.2em;color:${T.tint};text-transform:uppercase">${chip(s.status || TX.ft)}<span>${s.comp || ''}</span></div>
+          <div style="height:5px;background:${Y};margin-top:18px"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:${tall ? 30 : 22}px 10px">
+            <div style="width:${bp + 60}px;display:flex;flex-direction:column;align-items:center;gap:10px">${badge(s.home, bp)}<span class="anton" style="font-size:26px;color:${W};text-align:center;line-height:1.05">${team(s.home).name}</span></div>
+            <div class="anton" style="font-size:${tall ? 210 : 190}px;line-height:.9;letter-spacing:.02em">${num(s.score[0], 0)}<span style="color:${W};opacity:.5;margin:0 .12em">–</span>${num(s.score[1], 1)}</div>
+            <div style="width:${bp + 60}px;display:flex;flex-direction:column;align-items:center;gap:10px">${badge(s.away, bp)}<span class="anton" style="font-size:26px;color:${W};text-align:center;line-height:1.05">${team(s.away).name}</span></div>
+          </div>
+          <div style="height:2px;background:rgba(255,225,77,.5)"></div>
+          ${s.events ? `<div style="display:flex;justify-content:space-between;gap:24px;margin-top:16px;min-height:40px"><div>${ev(0)}</div><div>${ev(1)}</div></div>` : ''}
+          ${s.info ? `<div style="font:600 20px/1.4 Archivo;letter-spacing:.06em;color:${T.tint};opacity:.75;margin-top:14px">${s.info}</div>` : ''}
+        </div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 30));
   },
 
   // Statistik pertandingan: bar dua sisi per baris.

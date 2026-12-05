@@ -68,6 +68,7 @@ Tim ditulis sekali di `teams` (kode 3 huruf, `name`, `color`, `color2`, opsional
 |---|---|
 | `cover`, `coverFull` | Cover bingkai Feature / foto penuh (opsi `chip`: BREAKING, HIGHLIGHTS, OFFICIAL) |
 | `score` | Skor akhir: papan skor, pencetak gol, venue + jam WIB (`pen` untuk adu penalti) |
+| `scoreFull` | Skor akhir gaya scorecard: foto pemain penuh + papan skor di bawah, pencetak gol per sisi (`events`, tipe `og`/`pen`/`red`), `zoom` untuk crop rapat. Contoh: `contoh-scorefull.js` |
 | `stats` | Statistik laga, bar dua sisi |
 | `timeline` | Momen kunci per menit (`goal`, `pen`, `own`, `red`, `yellow`, `var`, `sub`, `miss`, `ht`) |
 | `transfer` | Dari → ke, detail, meter status RUMOUR / TALKS / HERE WE GO / OFFICIAL |
