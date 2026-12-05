@@ -62,4 +62,5 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 - Format yang direncanakan: Skor Akhir, Transfer, Jadwal (jam WIB), Klasemen, Statistik, Quote pelatih/pemain.
 - Foto pertandingan kebanyakan milik Getty/AFP/Reuters/AP, dan itu dilarang. Pakai foto resmi klub/liga/federasi (kredit ke mereka), Wikimedia Commons, atau frame dari video resmi klub.
 - Reels: hindari cuplikan siaran TV (rawan klaim hak cipta). Pakai konferensi pers, video akun resmi klub/pemain (dengan kredit), latihan, atau perkenalan pemain.
-- Konten football disimpan di folder Drive terpisah dari akun utama (buat saat konten pertama dikirim).
+- Konten football disimpan di folder Drive terpisah: **"KnowByHours Football – Konten Harian"** (sejajar dengan folder akun utama). Strukturnya sama: folder per hari, lalu subfolder per konten (mis. `01 Carousel – Toulouse 0-2 PSG`).
+- Catatan: `read_file_content` Drive kadang salah menampilkan emoji (jadi "ð") dan memotong akhir teks. Cek isi Google Doc pakai `download_file_content` (export `text/plain`), jangan upload ulang.
