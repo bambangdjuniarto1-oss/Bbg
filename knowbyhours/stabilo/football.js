@@ -72,6 +72,10 @@ function badge(c, px) {
 }
 const bottom = tall => tall ? 330 : 40;  // TikTok: sisakan ruang untuk UI caption
 
+// progress menuju target (mis. gol karier 988/1000): {value, max, label}
+const meter = (m, tall) => m ? `<div style="margin-top:${tall ? 34 : 26}px"><div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:800 21px/1 Archivo;letter-spacing:.2em;color:${T.tint};text-transform:uppercase">${m.label || ''}</span><span class="anton" style="font-size:${tall ? 60 : 54}px;line-height:1;color:${Y}">${m.value.toLocaleString('en-US')}<span style="color:${W};opacity:.55"> / ${m.max.toLocaleString('en-US')}</span></span></div>
+  <div style="position:relative;height:22px;margin-top:12px;background:rgba(255,255,255,.18)"><div style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(100, m.value / m.max * 100)}%;background:${Y}"></div>${m.ticks ? Array.from({ length: m.ticks - 1 }, (_, i) => `<div style="position:absolute;top:0;bottom:0;left:${(i + 1) / m.ticks * 100}%;width:3px;background:rgba(0,0,0,.35)"></div>`).join('') : ''}</div></div>` : '';
+
 // ---------- layout ----------
 const L = {
   // Cover gaya Feature: foto dalam bingkai berbentuk, judul di bawah.
@@ -85,7 +89,7 @@ const L = {
     + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,${T.dark}E6 72%,${T.dark} 100%)"></div>`
     + `<div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:${Y}"></div>`
     + logo() + credit(s.credit)
-    + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${s.chip ? `<div style="margin-bottom:20px">${chip(s.chip)}</div>` : ''}${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}${s.sub ? `<p style="font:600 30px/1.4 Archivo;color:${T.tint};margin-top:20px">${s.sub}</p>` : ''}</div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 56)),
+    + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${s.chip ? `<div style="margin-bottom:20px">${chip(s.chip)}</div>` : ''}${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}${s.sub ? `<p style="font:600 30px/1.4 Archivo;color:${T.tint};margin-top:20px">${s.sub}</p>` : ''}${meter(s.meter, tall)}</div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 56)),
 
   // Skor akhir: foto atas, papan skor, pencetak gol, venue + jam WIB.
   score: (s, tall) => {
