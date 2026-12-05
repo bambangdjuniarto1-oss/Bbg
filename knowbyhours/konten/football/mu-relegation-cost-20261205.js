@@ -9,7 +9,7 @@ module.exports = { theme: { base: 'epl', deep: '#3a0a0e', mid: '#6e1219', dark: 
     SUN: { name: 'Sunderland', color: '#EB172B', color2: '#FFFFFF' }, MUN: { name: 'Man United', color: '#DA291C', color2: '#FBE122' },
     CRY: { name: 'Crystal Palace', color: '#1B458F', color2: '#C4122E' } },
   slides: [
-    { layout: 'coverFull', photo: P + 'oldtrafford.jpg', pos: 'center', credit: 'Photo: CREDIT',
+    { layout: 'coverFull', photo: P + 'oldtrafford.jpg', pos: 'center', credit: 'Photo: Arne Müseler / Wikimedia Commons (CC BY-SA 3.0 DE)',
       kick: 'Premier League · 19th after 13 games', title: 'Going down could cost United <span class="hl">£350m</span>',
       sub: 'That’s the estimate from football finance expert Kieran Maguire.' },
     { layout: 'facts', kick: 'WHERE THE MONEY GOES', title: 'A <span class="hl">£300–350m</span> hole', items: [
