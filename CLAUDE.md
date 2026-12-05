@@ -57,7 +57,7 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 ## Akun knowbyhours.football (info bola seluruh dunia)
 
 - Identitas tetap Stabilo, dengan tag **FOOTBALL** di logo.
-- **Semua konten dalam bahasa Inggris** (teks di gambar, caption, CTA, bubble Reels). Ngobrol ke user tetap bahasa Indonesia santai.
+- **Konten dalam bahasa Inggris** (teks di gambar, caption, CTA, bubble Reels), **kecuali konten tentang tim Indonesia** (Timnas, klub liga Indonesia, termasuk saat main di AFC): pakai bahasa Indonesia (`lang:'id'`; tema `indo` otomatis). Ngobrol ke user tetap bahasa Indonesia santai.
 - Template: `stabilo/football.js` (contoh per topik di `konten/football/`).
 - Format yang direncanakan: Skor Akhir, Transfer, Jadwal (jam WIB), Klasemen, Statistik, Quote pelatih/pemain.
 - Foto pertandingan kebanyakan milik Getty/AFP/Reuters/AP, dan itu dilarang. Pakai foto resmi klub/liga/federasi (kredit ke mereka), Wikimedia Commons, atau frame dari video resmi klub.

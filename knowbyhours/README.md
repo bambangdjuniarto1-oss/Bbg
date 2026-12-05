@@ -55,7 +55,7 @@ node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
 
 Atur `bubble.until` (detik), `bubble.top` (posisi), `bubble.size`, dan `bubble.tail: 'up'` + `tailX` kalau bubble ditaruh di bawah wajah. Pakai `endText: null` untuk menghapus end card.
 
-**Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football. Semua teks bahasa Inggris (SWIPE, P/W/D/L/GD/PTS, RUMOUR → OFFICIAL, CTA "NOW YOU KNOW."). Zona waktu jadwal default WIB, ganti dengan `tz`:
+**Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football. Teks default bahasa Inggris (SWIPE, P/W/D/L/GD/PTS, RUMOUR → OFFICIAL, CTA "NOW YOU KNOW."). Konten tim Indonesia pakai `lang:'id'` (GESER, M/MN/S/K/SG/POIN, RUMOR → RESMI, CTA "UDAH TAHU?"); tema `indo` otomatis `id`. Zona waktu jadwal default WIB, ganti dengan `tz`:
 
 ```bash
 node stabilo/football.js konten/football/contoh-hasil.js hasil/fb-hasil
@@ -77,7 +77,7 @@ Tim ditulis sekali di `teams` (kode 3 huruf, `name`, `color`, `color2`, opsional
 | `quote` | Quote pelatih/pemain |
 | `facts`, `note`, `ask` | Sama seperti Feature |
 
-Contoh per topik (data fiktif) ada di `konten/football/contoh-*.js`: news, hasil, transfer, ucl, uel, afc, highlight. Reels football: `reel-full.js` dengan `tag:'FOOTBALL'` dan `handle` (lihat `konten/football/reel-highlight-contoh.js`).
+Contoh per topik (data fiktif) ada di `konten/football/contoh-*.js`: news, hasil, transfer, ucl, uel, afc, highlight, timnas (bahasa Indonesia). Reels football: `reel-full.js` dengan `tag:'FOOTBALL'` dan `handle` (lihat `konten/football/reel-highlight-contoh.js`).
 
 **Template berita lama** (single dan carousel):
 
