@@ -1,0 +1,9 @@
+{ "slug": "contoh-promo", "slides": [
+  { "layout": "promo", "kicker": "Promo akhir tahun", "judul": "Special Treatment Mom &amp; Baby", "awalan": "Diskon s.d.", "angka": "20%",
+    "item": [
+      { "ikon": "bayi", "nama": "Baby / Kid Massage", "label": "11%" },
+      { "ikon": "mom", "nama": "Mom Treatment", "label": "15%" },
+      { "ikon": "hati", "nama": "Paket 2 Treatment", "ket": "Bunda + Si Kecil", "label": "20%" }
+    ],
+    "periode": "1–31 Desember 2026 (contoh)",
+    "syarat": "Contoh syarat: berlaku untuk booking homecare area Cileungsi, Cibubur, Depok, Bekasi & sekitarnya. Kuota terbatas." } ] }

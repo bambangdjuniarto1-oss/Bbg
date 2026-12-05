@@ -1,0 +1,7 @@
+{ "slug": "contoh-layanan", "slides": [
+  { "layout": "layanan", "sub": "Bidan bersertifikat datang ke rumah. Harga di bawah masih contoh.",
+    "grup": [
+      { "nama": "Baby / Kid Spa", "ikon": "bayi", "item": [["Pijat bayi", "Rp ···"], ["Pijat terapi", "Rp ···", "kembung, pilek, susah makan"], ["Baby swim", "Rp ···"], ["Cukur bayi / tindik", "Rp ···"]] },
+      { "nama": "Newborn Care", "ikon": "newborn", "item": [["Perawatan tali pusat & mandi", "Rp ···"], ["Edukasi menyusui", "Rp ···"]] },
+      { "nama": "Mom Care", "ikon": "laktasi", "item": [["Pijat laktasi / akuprelaktasi", "Rp ···"], ["Pregnancy massage", "Rp ···"], ["Postnatal care", "Rp ···"]] }
+    ] } ] }

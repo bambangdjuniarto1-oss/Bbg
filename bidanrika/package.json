@@ -1,0 +1,15 @@
+{
+  "name": "bidanrika-konten",
+  "version": "1.0.0",
+  "description": "Mesin konten & brand kit Bidan Rika Mom & Baby Care",
+  "scripts": {
+    "brandkit": "node brandkit.js",
+    "render": "node render.js"
+  },
+  "license": "ISC",
+  "private": true,
+  "devDependencies": {
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/quicksand": "^5.3.0"
+  }
+}

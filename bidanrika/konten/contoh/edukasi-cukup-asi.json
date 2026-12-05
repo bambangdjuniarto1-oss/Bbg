@@ -1,0 +1,22 @@
+{
+  "slug": "contoh-edukasi-cukup-asi",
+  "slides": [
+    { "layout": "edu_cover", "kategori": "Laktasi", "ikon": "laktasi",
+      "judul": "Si Kecil sudah *cukup ASI* belum ya, Bun?",
+      "sub": "Kenali tandanya dari popok, frekuensi menyusu, dan berat badan.",
+      "foto": "", "bentuk": "arch", "sumberSingkat": "IDAI · WHO · Kemenkes" },
+    { "layout": "edu_isi", "nomor": "1", "kategori": "Laktasi", "ikon": "laktasi",
+      "judul": "Lihat dari *menyusu* & *popok*",
+      "teks": "Di minggu-minggu awal, ini tanda yang paling gampang Bunda pantau di rumah:",
+      "poin": ["Menyusu **8–12 kali** dalam 24 jam", "Mulai hari ke-5: popok basah **minimal 6 kali** sehari", "Warna pipis bening atau kuning muda"] },
+    { "layout": "edu_isi", "nomor": "2", "kategori": "Laktasi", "ikon": "laktasi",
+      "judul": "Pantau juga *berat badan*",
+      "poin": ["Berat lahir biasanya kembali dalam **±2 minggu**", "Si Kecil tampak puas & tenang setelah menyusu", "Aktif dan mudah dibangunkan saat waktunya menyusu"],
+      "dokter": "Pipis kurang dari 6 kali sehari setelah hari ke-5, pipis pekat, Si Kecil sangat lemas/susah dibangunkan, kuning makin luas, atau berat lahir belum kembali di usia 2 minggu." },
+    { "layout": "edu_sumber",
+      "sumber": ["Ikatan Dokter Anak Indonesia (IDAI). *Bagaimana Mengetahui Kecukupan ASI?* idai.or.id", "World Health Organization. *Infant and young child feeding* — Fact sheet. who.int", "Kementerian Kesehatan RI. *Buku Kesehatan Ibu dan Anak (KIA)*, 2023."] },
+    { "layout": "cta", "judul": "ASI terasa kurang lancar, Bun?",
+      "teks": "Pijat laktasi di rumah dapat membantu Bunda lebih rileks & mendukung kelancaran ASI. Konsultasi dulu via WhatsApp, ya." }
+  ],
+  "caption": "Contoh caption ada di halaman 06_Suara-Brand brand guideline."
+}

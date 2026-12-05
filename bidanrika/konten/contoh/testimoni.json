@@ -1,0 +1,9 @@
+{ "slug": "contoh-testimoni", "slides": [
+  { "layout": "testimoni", "layanan": "Pijat Laktasi", "klien": "Mama A.", "lokasi": "Cibubur · contoh tampilan",
+    "chat": [
+      { "dari": "klien", "teks": "Bu bidan, makasih ya kemarin. Badan jadi lebih enteng, tidur juga lebih nyenyak 🙏", "jam": "08.12" },
+      { "dari": "bidan", "teks": "Alhamdulillah, ikut senang Bun. Jangan lupa minum air putih yang cukup ya 😊", "jam": "08.20" },
+      { "dari": "klien", "teks": "Iya bu, nanti saya booking lagi buat Si Kecil pijat ya", "jam": "08.25" }
+    ],
+    "kutipan": "Badan jadi lebih *enteng*",
+    "catatan": "CONTOH TAMPILAN — ganti dengan chat asli klien. Nama & nomor disamarkan." } ] }
