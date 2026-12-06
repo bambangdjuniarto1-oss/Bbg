@@ -19,7 +19,8 @@
    "bubble": "Indofood **panen untung?**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 260
   },
   {
    "id": "I04",
@@ -261,14 +262,7 @@
    "sub": "per bungkus di warung (harga versi naskah)",
    "style": "gold",
    "size": 132,
-   "y": 1480,
-   "count": {
-    "t0": 0.62,
-    "t1": 1.2,
-    "frm": 2000,
-    "to": 4000,
-    "fmt": "{:,}"
-   }
+   "y": 1480
   },
   {
    "t0": 18.72,

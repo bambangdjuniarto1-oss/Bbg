@@ -331,14 +331,14 @@ def i05(n, A_):
     laporan keuangan di tengah; panah hijau naik; pelat PENJUALAN NAIK 14,5%."""
     sid = "I05"
     neon(rig_c=(0, 0, 2.6), rig_s=1.6)
-    nw = card("nw", "nw_icbp", 1.15, (-.6, 1.2, 4.6), .12, .95, sid, 7.4)
-    lk = card("lk", "lapkeu", 3.6, (.15, 0, .3), -.08, .95)
-    slam(lk, fr(sid, 8.1), 6.0, .3, 7, 1.0)
-    p0 = navy("p0", "SAMPAI SEPTEMBER 2026", (0, -1.0, 4.35), .32)
-    pop_in(p0, fr(sid, 7.65), 1.0, 6)
-    p1 = green("p1", "PENJUALAN NAIK 14,5%", (0, -1.2, 1.1), .38)
+    nw = card("nw", "nw_icbp", 2.0, (0, -.6, 2.9), .06, .95, sid, 7.36)   # berita dulu, lalu laporan menimpanya
+    vanish(nw, fr(sid, 8.05), 5)
+    lk = card("lk", "lapkeu", 4.3, (.2, 0, 1.75), -.05, .95)
+    slam(lk, fr(sid, 8.1), 9.0, 1.75, 7, 1.0)
+    p1 = green("p1", "PENJUALAN NAIK 14,5%", (.2, -.9, 6.25), .34)
     stamp_in(p1, fr(sid, 10.23), 1.0, 6)
-    neon_cam(sid, 7.30, 11.05, 2.6, 12.8, (-93, -87))
+    camera(sid, [(7.30, (0, 0, 3.7), -94, 5, 14.2), (9.2, (0, 0, 3.7), -91, 5, 13.7),
+                 (11.05, (0, 0, 3.7), -88, 5, 13.5)], lens=24)
     A_["LK"] = (lk, (0, 0, 3.0))
 
 

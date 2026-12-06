@@ -116,8 +116,7 @@ S = [
 ]
 
 HERO = [
-    hero(0.62, 1.95, "Rp**4.000**", "per bungkus di warung (harga versi naskah)",
-         dict(t0=0.62, t1=1.2, frm=2000, to=4000, fmt="{:,}"), size=132),
+    hero(0.62, 1.95, "Rp**4.000**", "per bungkus di warung (harga versi naskah)", size=132),
     hero(18.72, 19.95, "Rp**9** dari Rp100", "laba bersih 6,1 T / penjualan 64,4 T = 9,5%", style="gold", size=104),
     hero(43.03, 44.45, "+Rp**3** T", "± US$3 miliar tagihan gandum x Rp1.000 (hitungan kasar)",
          dict(t0=43.03, t1=43.5, frm=0, to=3, fmt="{}"), size=132),
@@ -163,7 +162,7 @@ LABELS = {"I05": [lb("LK", "ICBP JAN-SEP 2026", 8.6, "cyan", "penjualan Rp64,45 
           "I18": [lb("BW", "2 x Rp4.000 x 365", 54.7, "gold", "= Rp2,92 juta", 40, until=55.55)],
           "I19": [lb("KL", "2 x Rp2.000 x 365", 56.2, "gold", "= Rp1,46 juta", 40, until=57.05)]}
 # adegan yang plate atasnya tertabrak bubble: gambar 3D digeser turun (piksel output) saat compose
-SHIFT = {}
+SHIFT = {"I03": 260}
 
 scenes = []
 for sid, bub in S:
