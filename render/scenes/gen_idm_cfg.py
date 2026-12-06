@@ -162,7 +162,8 @@ LABELS = {"I05": [lb("LK", "ICBP JAN-SEP 2026", 8.6, "cyan", "penjualan Rp64,45 
           "I18": [lb("BW", "2 x Rp4.000 x 365", 54.7, "gold", "= Rp2,92 juta", 40, until=55.55)],
           "I19": [lb("KL", "2 x Rp2.000 x 365", 56.2, "gold", "= Rp1,46 juta", 40, until=57.05)]}
 # adegan yang plate atasnya tertabrak bubble: gambar 3D digeser turun (piksel output) saat compose
-SHIFT = {"I03": 260}
+SHIFT = {"I03": 260, "I10": 150, "I11": 250, "I12": 240, "I13": 300, "I14": 100,
+         "I17": 110, "I19": 90, "I21": 70, "I23": 60, "I25": 40}
 
 scenes = []
 for sid, bub in S:

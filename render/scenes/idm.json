@@ -99,7 +99,8 @@
    "bubble": "Sisanya ke mana? **Gandum**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "I11",
@@ -116,14 +117,16 @@
     }
    ],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 250
   },
   {
    "id": "I12",
    "bubble": "11 juta ton, **bayar dolar**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 240
   },
   {
    "id": "I13",
@@ -140,14 +143,16 @@
     }
    ],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 300
   },
   {
    "id": "I14",
    "bubble": "Rupiah **melemah Rp1.000**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 100
   },
   {
    "id": "I15",
@@ -168,7 +173,8 @@
    "bubble": "Utang dolar **ikut bengkak**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 110
   },
   {
    "id": "I18",
@@ -202,7 +208,8 @@
     }
    ],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 90
   },
   {
    "id": "I20",
@@ -216,7 +223,8 @@
    "bubble": "Bahan baku ikut dolar = **HPP naik**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 70
   },
   {
    "id": "I22",
@@ -230,7 +238,8 @@
    "bubble": "Kalkulator HPP • **link di bio**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 60
   },
   {
    "id": "I24",
@@ -244,7 +253,8 @@
    "bubble": "**Tulis di komen**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 40
   },
   {
    "id": "I26",
