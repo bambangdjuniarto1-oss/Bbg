@@ -144,7 +144,7 @@
    ],
    "tilt": 0,
    "theme": "city",
-   "shift_y": 300
+   "shift_y": 220
   },
   {
    "id": "I14",
@@ -223,8 +223,7 @@
    "bubble": "Bahan baku ikut dolar = **HPP naik**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon",
-   "shift_y": 70
+   "theme": "neon"
   },
   {
    "id": "I22",

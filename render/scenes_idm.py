@@ -690,14 +690,14 @@ def i21(n, A_):
         pop_in(pl, fr(sid, t), 1.0, 5)
     hb = bar("hb", (0, 2.6, 0), 4.4, "hd_red", 1.2)
     grow(hb, fr(sid, 61.73), fr(sid, 61.73) + 40)
-    p1 = red("p1", "HPP NAIK", (0, -1.2, 4.4), .58)
+    p1 = red("p1", "HPP NAIK", (0, -1.2, 3.5), .58)
     stamp_in(p1, fr(sid, 61.73), 1.0, 6)
-    p2 = navy("p2", "DIAM-DIAM", (0, -1.2, 3.45), .4)
+    p2 = navy("p2", "DIAM-DIAM", (0, -1.2, 2.8), .4)
     stamp_in(p2, fr(sid, 62.87), 1.0, 6)
-    p0 = green("p0", "IKUT DOLAR", (0, -1.0, 5.4), .4)
+    p0 = green("p0", "IKUT DOLAR", (0, -1.0, 3.5), .4)
     pop_in(p0, fr(sid, 59.2), 1.0, 6)
     vanish(p0, fr(sid, 61.6))
-    neon_cam(sid, 58.52, 64.05, 2.6, 13.6, (-84, -96))
+    neon_cam(sid, 58.52, 64.05, 1.3, 13.6, (-84, -96))
     A_["IT"] = (items[1], (0, 0, 1.0))
 
 
