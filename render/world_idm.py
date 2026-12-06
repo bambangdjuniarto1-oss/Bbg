@@ -598,7 +598,7 @@ def mie_street(people=True, n_frames=120, seed=8):
         mm["sign"].location = (18.0, .6, .2 + 5.18 * .62)
         mm["sign"].scale = (.62, .62, .62)
     out["mm"] = mm
-    for k, x in enumerate((-26, -7.5, 9, 28)):
+    for k, x in enumerate((-26, -21, 9, 28)):
         R.street_lamp(f"ms_lamp{k}", x, -5.8, 7.0, -1, 700.0)
     for k, x in enumerate((-31, 33)):
         tr = W.MB(f"ms_tr{k}")
