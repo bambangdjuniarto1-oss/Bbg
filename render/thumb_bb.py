@@ -91,8 +91,16 @@ SPEC = {
     "ekp_id": dict(label="SETIAP PERSIB MAIN", hero="Rp400 M", hero_size=230, card_imgs=["ekp/full/E04/frames/0060.png", "ekp/full/E06/frames/0060.png"],
                    tile_glob=["ekp/full/E0[3478]/frames/00[4-8]0.png", "ekp/full/E1[34]/frames/00[4-8]0.png", "ekp/full/E20/frames/00[4-8]0.png"],
                    title="Satu Laga, Rp400 Miliar Muter.", foot="Bedah Bisnis", accent="#2D6BFF", bg="#06122E"),
+    "idm": dict(label="A Rp4,000 PACK OF NOODLES", hero="Rp380", hero_size=230,
+                card_imgs=["idm/full/I09/frames/0100.png", "idm/full/I11/frames/0090.png"],
+                tile_glob=["idm/full/I0[13]/frames/00[4-6]0.png", "idm/full/I1[2389]/frames/00[4-6]0.png"],
+                title="Price Doubled. Profit Fell.", accent="#F2B31B", bg="#1A0F06"),
+    "idm_id": dict(label="INDOMIE Rp4.000", hero="Rp380", hero_size=230,
+                   card_imgs=["idm/full/I09/frames/0100.png", "idm/full/I11/frames/0090.png"],
+                   tile_glob=["idm/full/I0[13]/frames/00[4-6]0.png", "idm/full/I1[2389]/frames/00[4-6]0.png"],
+                   title="Harga Naik, Untung Malah Turun.", foot="Bedah Bisnis", accent="#F2B31B", bg="#1A0F06"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id"]
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id"]
 
 
 def hexrgb(h):
