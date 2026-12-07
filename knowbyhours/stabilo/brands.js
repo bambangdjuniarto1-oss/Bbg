@@ -19,7 +19,7 @@ module.exports = {
   },
   priden: {
     accent: PB.white, ink: PB.blue, colors: PB, mark: pridenMark, grid: pridenGrid,
-    handle: '@pridenblue',
+    handle: '@pridenblue.football',
     logo: () => `<div style="background:${PB.blue};padding:12px 16px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);background-image:${pridenGrid(14)}">${pridenMark(34)}</div>`,
     cta: (w, h, o = {}) => {
       const u = Math.min(w, h) / 1080, id = o.lang !== 'en';
@@ -31,7 +31,7 @@ module.exports = {
           ${pridenMark(Math.round(250 * u))}
           <div style="font:800 ${54 * u}px/1.15 Archivo;color:${PB.white}">${id ? 'Kabar Persib,<br>tiap hari.' : 'Persib news,<br>every day.'}</div>
           <div style="display:flex;gap:${16 * u}px;flex-wrap:wrap">${(id ? ['SIMPAN', 'BAGIKAN', 'KOMENTAR'] : ['SAVE', 'SHARE', 'COMMENT']).map(act).join('')}</div>
-          <div style="font:600 ${30 * u}px/1 Archivo;color:${PB.white}">${id ? 'Follow' : 'Follow'} ${o.handle || '@pridenblue'}</div>
+          <div style="font:600 ${30 * u}px/1 Archivo;color:${PB.white}">${id ? 'Follow' : 'Follow'} ${o.handle || '@pridenblue.football'}</div>
         </div>`;
     },
   },

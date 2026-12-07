@@ -1,6 +1,6 @@
 # Priden Blue (PRDN) — brief kerja untuk Claude
 
-Akun **Priden Blue** isinya khusus **Persib Bandung**. Mesin dan alurnya sama dengan KnowByHours Football (baca juga `CLAUDE.md` bagian "Cara kerja", "Aturan konten", "Ukuran & format", dan "Catatan teknis"). Semua aturan di sana tetap berlaku, kecuali yang ditimpa di bawah ini.
+Akun **Priden Blue** (**@pridenblue.football**) isinya khusus **Persib Bandung**. Mesin dan alurnya sama dengan KnowByHours Football (baca juga `CLAUDE.md` bagian "Cara kerja", "Aturan konten", "Ukuran & format", dan "Catatan teknis"). Semua aturan di sana tetap berlaku, kecuali yang ditimpa di bawah ini.
 
 ## Cara kerja (sama seperti room KnowByHours)
 
@@ -56,5 +56,4 @@ Akun **Priden Blue** isinya khusus **Persib Bandung**. Mesin dan alurnya sama de
 
 ## Yang masih perlu diisi user
 
-- Handle IG asli (sementara `@pridenblue` di `brands.js` dan `handle` di config).
 - Akun IG Priden di Windsor.ai.
