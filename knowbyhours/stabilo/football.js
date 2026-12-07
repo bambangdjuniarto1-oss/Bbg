@@ -89,7 +89,7 @@ const L = {
       + `<div style="position:absolute;left:56px;right:56px;bottom:${tall ? 380 : 110}px">${s.chip ? `<div style="margin-bottom:20px">${chip(s.chip)}</div>` : ''}${kick(s.kick)}${H1(s.title, tall ? (s.hs || 96) * 1.08 : (s.hs || 86))}${s.sub ? `<p style="font:600 30px/1.4 Archivo;color:${T.tint};margin-top:20px">${s.sub}</p>` : ''}</div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 56));
   },
   // Cover foto penuh (cocok untuk foto pertandingan yang lebar/ramai).
-  coverFull: (s, tall) => photoBox('inset:0', s.photo, s.pos)
+  coverFull: (s, tall) => photoBox('inset:0', s.photo, s.pos, TX.photo, s.zoom)
     + `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,${T.dark}E6 72%,${T.dark} 100%)"></div>`
     + `<div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:${Y}"></div>`
     + logo() + credit(s.credit)
