@@ -16,9 +16,9 @@ const TEAMS = cfg.teams || {};
 const LANG = cfg.lang || (cfg.theme === 'indo' || cfg.theme?.base === 'indo' ? 'id' : 'en');
 const TX = {
   en: { photo: 'OFFICIAL CLUB / LEAGUE PHOTO', match: 'MATCH PHOTO<br>(OFFICIAL CLUB / LEAGUE)', presser: 'PRESS CONFERENCE / OFFICIAL PHOTO', swipe: 'SWIPE →', ft: 'FULL TIME',
-    steps: ['RUMOUR', 'TALKS', 'HERE WE GO', 'OFFICIAL'], cols: ['P', 'W', 'D', 'L', 'GD', 'PTS'], team: 'TEAM', ask: 'Tell us in the comments.' },
+    steps: ['RUMOUR', 'TALKS', 'HERE WE GO', 'OFFICIAL'], cols: ['P', 'W', 'D', 'L', 'GD', 'PTS'], team: 'TEAM', ask: 'Tell us in the comments.', res: { W: 'WON', D: 'DREW', L: 'LOST' } },
   id: { photo: 'FOTO RESMI KLUB / LIGA', match: 'FOTO PERTANDINGAN<br>(RESMI KLUB / LIGA)', presser: 'FOTO KONPERS / RESMI', swipe: 'GESER →', ft: 'FULL TIME',
-    steps: ['RUMOR', 'NEGOSIASI', 'HERE WE GO', 'RESMI'], cols: ['M', 'MN', 'S', 'K', 'SG', 'POIN'], team: 'TIM', ask: 'Jawab di komentar.' },
+    steps: ['RUMOR', 'NEGOSIASI', 'HERE WE GO', 'RESMI'], cols: ['M', 'MN', 'S', 'K', 'SG', 'POIN'], team: 'TIM', ask: 'Jawab di komentar.', res: { W: 'MENANG', D: 'SERI', L: 'KALAH' } },
 }[LANG];
 const TZ = cfg.tz || 'WIB';
 const TAG = cfg.tag || 'FOOTBALL', HANDLE = cfg.handle || '@knowbyhours.football';
@@ -156,6 +156,20 @@ const L = {
         </div>` + (s.noSwipe ? '' : swipe(tall ? 330 : 30));
   },
 
+  // Rekor per laga: logo lawan + hasil. items: [kode, hasil 'W'|'D'|'L', catatan]
+  record: (s, tall) => {
+    const rc = { W: ['#2FB25E', TX.res?.W || 'WON'], D: ['#8A8A8F', TX.res?.D || 'DREW'], L: ['#E03131', TX.res?.L || 'LOST'] };
+    return bg(74) + logo()
+      + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 230 : 140}px">${kick(s.kick)}${H1(s.title, s.ts || 64)}</div>`
+      + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 600 : 430}px;display:flex;flex-direction:column;gap:${tall ? 22 : 16}px">${s.items.map(([c, r, n]) => `
+        <div style="display:flex;align-items:center;gap:24px;background:rgba(0,0,0,.3);border-left:10px solid ${rc[r][0]};padding:${tall ? 22 : 18}px 24px">
+          ${badge(c, tall ? 96 : 84)}
+          <div style="flex:1;min-width:0"><div class="anton" style="font-size:${tall ? 40 : 36}px;line-height:1.05;color:${W}">${team(c).name}</div>${n ? `<div style="font:600 22px/1.3 Archivo;color:${T.tint};margin-top:6px">${n}</div>` : ''}</div>
+          <div style="flex:none;font:800 22px/1 Archivo;letter-spacing:.16em;padding:12px 16px 10px;background:${rc[r][0]};color:${W}">${rc[r][1]}</div></div>`).join('')}</div>`
+      + (s.foot ? `<div style="position:absolute;left:56px;right:56px;top:${tall ? 1290 : 1050}px;font:700 26px/1.4 Archivo;color:${Y}">${s.foot}</div>` : '')
+      + src(s.src, bottom(tall)) + swipe(bottom(tall));
+  },
+
   // Statistik pertandingan: bar dua sisi per baris.
   stats: (s, tall) => {
     const hc = s.homeColor || Y, ac = s.awayColor || W;
@@ -226,7 +240,7 @@ const L = {
         <div style="display:flex;align-items:center;height:${rh * .8}px;font:800 18px/1 Archivo;letter-spacing:.12em;color:${T.tint};opacity:.75;padding-left:18px">${cell('#', 50)}<div style="flex:1;padding-left:16px">${TX.team}</div>${cols.map((c, i) => cell(c, i === 5 ? 96 : 64)).join('')}</div>
         ${s.rows.map(r => { const hi = (s.hi || []).includes(r[1]), z = s.zones?.[r[0]];
           return `<div style="display:flex;align-items:center;height:${rh}px;margin-top:4px;background:${hi ? Y : 'rgba(0,0,0,.28)'};border-left:8px solid ${z ? zc[z] : 'transparent'};padding-left:10px;color:${hi ? K : W}">
-            ${cell(r[0], 50, `font:800 ${rh * .4}px/1 Archivo`)}<div style="flex:1;display:flex;align-items:center;gap:14px;padding-left:10px;min-width:0">${badge(r[1], rh * .72)}<span class="anton" style="font-size:${rh * .46}px;white-space:nowrap;overflow:hidden">${team(r[1]).name}</span></div>
+            ${cell(r[0], 50, `font:800 ${rh * .4}px/1 Archivo`)}<div style="flex:1;display:flex;align-items:center;gap:14px;padding-left:10px;min-width:0">${badge(r[1], rh * .72)}<span class="anton" style="font-size:${rh * .46}px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${team(r[1]).name}</span></div>
             ${r.slice(2, 7).map(v => cell(v, 64, `font:600 ${rh * .4}px/1 Archivo`)).join('')}${cell(r[7], 96, `font-family:Anton;font-size:${rh * .55}px;${hi ? '' : `color:${Y}`}`)}</div>`; }).join('')}
         ${s.legend ? `<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:16px;font:700 18px/1 Archivo;letter-spacing:.08em;color:${T.tint}">${s.legend.map(([z, t]) => `<span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;background:${zc[z]}"></span>${t}</span>`).join('')}</div>` : ''}
       </div>` + src(s.src, bottom(tall)) + swipe(bottom(tall));
