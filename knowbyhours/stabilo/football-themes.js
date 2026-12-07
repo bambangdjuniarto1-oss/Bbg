@@ -14,5 +14,6 @@ module.exports = {
   seriea:   { deep: '#062544', mid: '#0d457a', dark: '#021221', tint: '#D9E8F7', pattern: 'grid',  frame: 'arch' },   // Serie A
   bundes:   { deep: '#3a0606', mid: '#6e0d0d', dark: '#1a0202', tint: '#F6DADA', pattern: 'grid',  frame: 'arch' },   // Bundesliga
   ligue1:   { deep: '#0e1a2b', mid: '#22344f', dark: '#060b13', tint: '#DCE3EE', pattern: 'grid',  frame: 'arch' },   // Ligue 1
+  priden:   { deep: '#123C8C', mid: '#1D55B8', dark: '#08204F', tint: '#DCE6FA', pattern: 'priden', frame: 'arch' },   // Priden Blue (Persib)
   indo:     { deep: '#3b0a0a', mid: '#7a1414', dark: '#1a0303', tint: '#F8DCDC', pattern: 'pitch', frame: 'arch' },   // Timnas / liga Indonesia
 };

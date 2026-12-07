@@ -121,3 +121,7 @@ Ambil og:image dan kandidat kredit foto dari sebuah artikel. Kalau perlu foto Wi
 - Kredit foto atau video ditulis di gambar dan di caption.
 - Tersangka pidana: wajah ditutup dan nama ditulis inisial.
 - Ukuran: IG/FB 1080x1350, TikTok 1080x1920, video 1080x1920 30fps HEVC maksimal 3 MB.
+
+## Priden Blue (Persib)
+
+Brand kedua di mesin football: tambahkan `brand: 'priden', theme: 'priden'` di config (bahasa otomatis Indonesia). Komponen brand ada di `stabilo/brands.js`, contoh di `konten/priden/contoh-skor.js`, brief lengkap di `../PRIDEN.md`.

@@ -1,4 +1,4 @@
-// KnowByHours FOOTBALL template (@knowbyhours.football) — gaya Feature, logo pakai tag FOOTBALL. Teks English, kecuali lang:'id' (tim Indonesia).
+// KnowByHours FOOTBALL template (@knowbyhours.football; brand lain lewat cfg.brand, mis. 'priden' = Priden Blue/Persib) — gaya Feature, logo pakai tag FOOTBALL. Teks English, kecuali lang:'id' (tim Indonesia).
 // node stabilo/football.js <cfg.js> <outDir>
 // Layout: cover, coverFull, score, stats, timeline, transfer, fixtures, table, player, quote, facts, note, ask
 // Tim didefinisikan sekali di cfg.teams: { KODE:{name, color, color2, crest?} }. crest = path logo resmi (opsional);
@@ -6,14 +6,15 @@
 // Slide tanpa `photo` menampilkan kotak placeholder (supaya kelihatan posisi foto saat bikin draf).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const { FONTCSS, BASE, S, Y, K, W, tagLockup, frameCTA } = require('./gen.js');
+const { FONTCSS, BASE, S, W } = require('./gen.js');
+const BRANDS = require('./brands.js');
 const THEMES = require('./football-themes.js');
 const cfg = require(path.resolve(process.argv[2]));
 const OUT = process.argv[3];
 const T = typeof cfg.theme === 'string' ? THEMES[cfg.theme] : { ...(THEMES[cfg.theme.base] || THEMES.news), ...cfg.theme };
 const TEAMS = cfg.teams || {};
 // Bahasa: default English; tim Indonesia (Timnas, klub liga Indonesia) pakai lang:'id'. Tema 'indo' otomatis 'id'.
-const LANG = cfg.lang || (cfg.theme === 'indo' || cfg.theme?.base === 'indo' ? 'id' : 'en');
+const LANG = cfg.lang || (cfg.brand === 'priden' || cfg.theme === 'indo' || cfg.theme?.base === 'indo' ? 'id' : 'en');
 const TX = {
   en: { photo: 'OFFICIAL CLUB / LEAGUE PHOTO', match: 'MATCH PHOTO<br>(OFFICIAL CLUB / LEAGUE)', presser: 'PRESS CONFERENCE / OFFICIAL PHOTO', swipe: 'SWIPE →', ft: 'FULL TIME',
     steps: ['RUMOUR', 'TALKS', 'HERE WE GO', 'OFFICIAL'], cols: ['P', 'W', 'D', 'L', 'GD', 'PTS'], team: 'TEAM', ask: 'Tell us in the comments.', res: { W: 'WON', D: 'DREW', L: 'LOST' } },
@@ -21,7 +22,9 @@ const TX = {
     steps: ['RUMOR', 'NEGOSIASI', 'HERE WE GO', 'RESMI'], cols: ['M', 'MN', 'S', 'K', 'SG', 'POIN'], team: 'TIM', ask: 'Jawab di komentar.', res: { W: 'MENANG', D: 'SERI', L: 'KALAH' } },
 }[LANG];
 const TZ = cfg.tz || 'WIB';
-const TAG = cfg.tag || 'FOOTBALL', HANDLE = cfg.handle || '@knowbyhours.football';
+const BRAND = cfg.brand || 'kbh', BR = BRANDS[BRAND];
+const Y = BR.accent, K = BR.ink;  // aksen + teks di atas aksen (KnowByHours: kuning/hitam, Priden: putih/biru)
+const TAG = cfg.tag || 'FOOTBALL', HANDLE = cfg.handle || BR.handle || '@knowbyhours.football';
 const mime = f => /\.png$/i.test(f) ? 'image/png' : /\.webp$/i.test(f) ? 'image/webp' : /\.svg$/i.test(f) ? 'image/svg+xml' : 'image/jpeg';
 const img = f => `data:${mime(f)};base64,` + fs.readFileSync(f).toString('base64');
 
@@ -33,6 +36,7 @@ const patterns = {
   grid: () => `linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/60px 60px`,
   rays: () => `repeating-conic-gradient(from 0deg at 50% 110%,rgba(255,255,255,.05) 0 4deg,transparent 4deg 12deg)`,
   pitch: () => `repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 120px,transparent 120px 240px)`,  // garis potong rumput
+  priden: () => BRANDS.priden.grid(54),
   stars: () => `radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px) 0 0/46px 46px,radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.8px) 23px 23px/46px 46px`,
 };
 const bg = (a = 78) => `
@@ -56,7 +60,7 @@ function frame(x, y, w, h, photo, pos = 'center') {
 }
 
 // ---------- elemen ----------
-const logo = () => `<div style="position:absolute;left:48px;top:44px">${tagLockup(26, S.reverse, TAG)}</div>`;
+const logo = () => `<div style="position:absolute;left:48px;top:44px">${BR.logo(TAG)}</div>`;
 const credit = t => t ? `<div style="position:absolute;right:48px;top:52px;font:600 15px/1.3 Archivo;letter-spacing:.1em;color:rgba(255,255,255,.75);text-transform:uppercase;text-align:right;max-width:340px">${t}</div>` : '';
 const src = (t, b) => t ? `<div style="position:absolute;left:56px;right:300px;bottom:${b}px;font:600 16px/1.3 Archivo;letter-spacing:.08em;color:rgba(255,255,255,.6);text-transform:uppercase">${t}</div>` : '';
 const swipe = b => `<div style="position:absolute;right:56px;bottom:${b}px;font-family:Anton;font-size:30px;color:${Y};letter-spacing:.04em">${TX.swipe}</div>`;
@@ -288,7 +292,7 @@ const L = {
   for (const [dir, w, hh] of sets) {
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
     const tall = hh > 1500;
-    const all = cfg.slides.map(s => L[s.layout](s, tall)).concat(cfg.noCTA ? [] : [frameCTA(w, hh, { tag: TAG, handle: HANDLE, lang: LANG })]);
+    const all = cfg.slides.map(s => L[s.layout](s, tall)).concat(cfg.noCTA ? [] : [BR.cta(w, hh, { tag: TAG, handle: HANDLE, lang: LANG })]);
     for (let i = 0; i < all.length; i++) {
       await p.setViewportSize({ width: w, height: hh });
       await p.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${FONTCSS}${BASE}</style></head><body><div style="position:relative;width:${w}px;height:${hh}px;overflow:hidden">${all[i]}</div></body></html>`);

@@ -2,6 +2,8 @@
 
 Repo ini berisi mesin pembuat konten KnowByHours (folder `knowbyhours/`). Baca `knowbyhours/README.md` untuk perintah render. Brief ini berisi aturan tetap dari pemilik akun. Ikuti semuanya tanpa perlu diingatkan lagi.
 
+> **Akun Priden Blue (khusus Persib Bandung):** kalau user minta konten Priden/PRDN/Persib, ikuti `PRIDEN.md`.
+
 ## Cara kerja
 
 - **Kerja sesuai perintah saja.** Jangan bikin atau kirim konten otomatis, dan jangan bikin jadwal otomatis.
