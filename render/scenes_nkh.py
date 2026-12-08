@@ -810,7 +810,8 @@ def main():
     if args.frames == "auto":  # hanya frame yang didaftarkan adegan (mis. stamp_in) -> render ulang parsial
         todo = sorted({f for f in AUTO_FRAMES if 1 <= f <= nt})
     elif args.frames:
-        todo = [f for part in args.frames.split(",") for f in range(int(part.split("-")[0]), int(part.split("-")[-1]) + 1)]
+        todo = [f for part in args.frames.split(",") for f in range(int(part.split("-")[0]), int(part.split("-")[-1]) + 1)
+                if f <= nt]
     else:
         todo = range(1, nt + 1)
     for f in todo:

@@ -729,8 +729,8 @@ def r21(n, A_):
         bb.box(-.55 + k * .5, -.3, 1.48, -.35 + k * .5, -.24, 1.68, "hd_ink")
     bo = bb.build((0, .3, 0))
     pop_in(bo, fr(sid, 77.35), 1.0, 6)
-    for k, (body, col, x, z) in enumerate((("PEMBELI!", "hd_blue", -1.6, 3.3), ("PENJUAL!", "hd_gold", 1.6, 2.75),
-                                           ("PENGAWAS!", "hd_navy", -1.4, 1.45))):
+    for k, (body, col, x, z) in enumerate((("PEMBELI!", "hd_blue", -1.5, 3.55), ("PENJUAL!", "hd_gold", 1.5, 3.05),
+                                           ("PENGAWAS!", "hd_navy", -1.45, 2.5))):
         b = sb(f"b{k}", body, (x, -.4, z), .32, col)
         pop_in(b, fr(sid, 77.45) + 4 * k, 1.0, 6)
     p = blue("p", "TULIS DI KOMEN", (0, -1.2, 4.5), .5)

@@ -2,7 +2,7 @@
  "scenes": [
   {
    "id": "R01",
-   "bubble": "Part 1: **Rp19.000** per bungkus ke negara",
+   "bubble": "**Rp19.000**/bungkus ke negara",
    "labels": [],
    "tilt": 0,
    "theme": "city"
@@ -12,7 +12,8 @@
    "bubble": "Ada yang setorannya **Rp0**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 140
   },
   {
    "id": "R03",
@@ -43,14 +44,16 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 190
   },
   {
    "id": "R06",
    "bubble": "Naik **2x lipat**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "R07",
@@ -122,7 +125,8 @@
    "bubble": "**Pabrik legal + pekerja** ikut rugi",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 170
   },
   {
    "id": "R13",
@@ -167,7 +171,8 @@
    "bubble": "**Jangan ikut perang harga**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 300
   },
   {
    "id": "R18",
@@ -185,7 +190,7 @@
   },
   {
    "id": "R20",
-   "bubble": "Salah **pembeli, penjual, atau pengawas?**",
+   "bubble": "Menurutmu **salah siapa?**",
    "labels": [],
    "tilt": 0,
    "theme": "neon"
@@ -195,7 +200,8 @@
    "bubble": "**Tulis di komen**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 110
   },
   {
    "id": "R22",
@@ -213,13 +219,13 @@
    "sub": "setoran cukai dari bungkus tanpa pita",
    "style": "red",
    "size": 150,
-   "y": 1480
+   "y": 1610
   },
   {
    "t0": 20.95,
    "t1": 21.85,
    "text": "**2X**",
-   "sub": "6,9% (2023) > 13,9% (2025), survei UGM via Kemenperin",
+   "sub": "survei UGM via Kemenperin",
    "style": "red",
    "size": 150,
    "y": 1480
@@ -228,7 +234,7 @@
    "t0": 28.77,
    "t1": 30.6,
    "text": "~Rp**60** T",
-   "sub": "CITA: Rp59,86 T (cukai Rp47 T + PPN + pajak rokok)",
+   "sub": "CITA: Rp59,86 T (cukai + PPN + pajak rokok)",
    "style": "red",
    "size": 128,
    "y": 1480,

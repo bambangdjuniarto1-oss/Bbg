@@ -78,7 +78,7 @@ def hero(t0, t1, text, sub="", count=None, style="gold", size=104, y=1480):
 
 
 S = [
-    ("R01", "Part 1: **Rp19.000** per bungkus ke negara"),
+    ("R01", "**Rp19.000**/bungkus ke negara"),
     ("R02", "Ada yang setorannya **Rp0**"),
     ("R03", "Duitnya ke **kantong siapa?**"),
     ("R04", "**Rokok ilegal** = tanpa pita cukai"),
@@ -97,15 +97,15 @@ S = [
     ("R17", "**Jangan ikut perang harga**"),
     ("R18", "Hitung HPP, **menang selain harga**"),
     ("R19", "Kalkulator HPP • **link di bio**"),
-    ("R20", "Salah **pembeli, penjual, atau pengawas?**"),
+    ("R20", "Menurutmu **salah siapa?**"),
     ("R21", "**Tulis di komen**"),
     ("R22", "**Follow** biar nggak ketinggalan"),
 ]
 
 HERO = [
-    hero(6.03, 7.45, "Rp**0**", "setoran cukai dari bungkus tanpa pita", size=150, style="red"),
-    hero(20.95, 21.85, "**2X**", "6,9% (2023) > 13,9% (2025), survei UGM via Kemenperin", size=150, style="red"),
-    hero(28.77, 30.6, "~Rp**60** T", "CITA: Rp59,86 T (cukai Rp47 T + PPN + pajak rokok)",
+    hero(6.03, 7.45, "Rp**0**", "setoran cukai dari bungkus tanpa pita", size=150, style="red", y=1610),
+    hero(20.95, 21.85, "**2X**", "survei UGM via Kemenperin", size=150, style="red"),
+    hero(28.77, 30.6, "~Rp**60** T", "CITA: Rp59,86 T (cukai + PPN + pajak rokok)",
          dict(t0=28.77, t1=29.4, frm=25, to=60, fmt="{}"), size=128, style="red"),
 ]
 
@@ -145,7 +145,7 @@ LABELS = {"R05": [lb("B1", "SURVEI UGM via KEMENPERIN", 19.7, "cyan", "pangsa ro
                      until=42.3)],
           "R13": [lb("TG", "RISET CME", 51.6, "cyan", "Rp25 T ≈ 1,7-1,8 juta beasiswa (Bisnis, 9/4/2026)", 40,
                      until=53.3)]}
-SHIFT = {}
+SHIFT = {"R02": 140, "R05": 190, "R06": 150, "R12": 170, "R17": 300, "R21": 110}
 
 scenes = []
 for sid, bub in S:
