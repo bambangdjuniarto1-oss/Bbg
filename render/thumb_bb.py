@@ -99,8 +99,16 @@ SPEC = {
                    card_imgs=["idm/full/I09/frames/0100.png", "idm/full/I11/frames/0090.png"],
                    tile_glob=["idm/full/I0[13]/frames/00[4-6]0.png", "idm/full/I1[2389]/frames/00[4-6]0.png"],
                    title="Harga Naik, Untung Malah Turun.", foot="Bedah Bisnis", accent="#F2B31B", bg="#1A0F06"),
+    "rki": dict(label="A PACK WITHOUT A TAX STAMP", hero="Rp0", hero_size=260,
+                card_imgs=["rki/full/R09/frames/0110.png", "rki/full/R03/frames/0040.png"],
+                tile_glob=["rki/full/R0[1379]/frames/00[4-6]0.png", "rki/full/R1[024]/frames/00[4-6]0.png"],
+                title="Where Does the Tax Money Go?", accent="#E0262F", bg="#170608"),
+    "rki_id": dict(label="ROKOK TANPA PITA CUKAI", hero="Rp0", hero_size=260,
+                   card_imgs=["rki/full/R09/frames/0110.png", "rki/full/R03/frames/0040.png"],
+                   tile_glob=["rki/full/R0[1379]/frames/00[4-6]0.png", "rki/full/R1[024]/frames/00[4-6]0.png"],
+                   title="Setorannya Rp0. Duitnya ke Mana?", foot="Bedah Bisnis", accent="#E0262F", bg="#170608"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id"]
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id"]
 
 
 def hexrgb(h):
