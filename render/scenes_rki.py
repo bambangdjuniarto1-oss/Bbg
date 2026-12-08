@@ -42,7 +42,17 @@ END_T = 81.2
 CITY = {"R01", "R03", "R07", "R09", "R10", "R12", "R14", "R22"}
 K.TIMELINE, K.END_T, K.CITY = TIMELINE, END_T, CITY
 G0 = WR.G0
-stamp_in, pulse, vanish, spin, face, slam = SG.stamp_in, SG.pulse, SG.vanish, SG.spin, SG.face, SG.slam
+pulse, vanish, spin, face, slam = SG.pulse, SG.vanish, SG.spin, SG.face, SG.slam
+
+
+def stamp_in(ob, f, s=1.0, dur=6, peak=1.28):
+    """hentakan pelat: mulai sedikit lebih besar lalu mengecil — puncak rendah supaya pelat lebar tidak terpotong
+    tepi frame. Frame yang terdampak didaftarkan ke K.AUTO_FRAMES (render ulang parsial --frames auto)."""
+    key(ob, "scale", 1, (.001,) * 3)
+    key(ob, "scale", f - 1, (.001,) * 3)
+    key(ob, "scale", f, (peak * s,) * 3)
+    anim(ob, "scale", f, f + dur, (peak * s,) * 3, (s, s, s), "in")
+    K.AUTO_FRAMES.extend(range(f, f + dur + 1))
 neon = SG.neon
 sb, gold, blue, red, green, navy = SI.sb, SI.gold, SI.blue, SI.red, SI.green, SI.navy
 ped, card, bar, grow = SI.ped, SI.card, SI.bar, SI.grow
@@ -641,26 +651,26 @@ def r18(n, A_):
     stamp_in(p0, fr(sid, 66.81), 1.0, 6)
     vanish(p0, fr(sid, 67.8))
     items = []
-    for k, (x, col, lab, t) in enumerate(((-2.2, "hd_gold", "KUALITAS", 68.3), (0, "hd_blue", "LAYANAN", 68.55),
-                                          (2.2, "hd_green", "LANGGANAN", 68.85))):
-        pdk = ped(f"pd{k}", .85, col, (x, -.6, 0))
+    for k, (x, col, lab, t) in enumerate(((-1.85, "hd_gold", "KUALITAS", 68.3), (0, "hd_blue", "LAYANAN", 68.55),
+                                          (1.85, "hd_green", "LANGGANAN", 68.85))):
+        pdk = ped(f"pd{k}", .78, col, (x, -.6, 0))
         for o in (pdk if isinstance(pdk, tuple) else (pdk,)):
             if hasattr(o, "scale"):
                 pop_in(o, fr(sid, t - .1), tuple(o.scale), 5)
-        lb = sb(f"lb{k}", lab, (x, -1.5, 2.75), .28, "hd_navy")
+        lb = sb(f"lb{k}", lab, (x, -1.5, 2.75), .25, "hd_navy")
         pop_in(lb, fr(sid, t), 1.0, 5)
         items.append(lb)
-    cr = V.crown("cr", (-2.2, -.6, .5), .85, "hd_gold", .6)
+    cr = V.crown("cr", (-1.85, -.6, .5), .8, "hd_gold", .6)
     pop_in(cr, fr(sid, 68.3), .85, 6)
     spin(cr, fr(sid, 68.3), n_all(n), .5)
     ok = L.checkmark("ok", (0, -.7, .6), .85)
     pop_in(ok, fr(sid, 68.55), .85, 6)
-    cu = L.character("cu", "hijab", (2.2, -.6, .45), 0.0, s=1.0)
-    pop_in(cu["body"], fr(sid, 68.85), 1.0, 6)
+    cu = L.character("cu", "hijab", (1.85, -.6, .45), 0.0, s=.95)
+    pop_in(cu["body"], fr(sid, 68.85), .95, 6)
     p1 = gold("p1", "MENANG SELAIN HARGA", (0, -1.4, 4.4), .48)
     stamp_in(p1, fr(sid, 68.29), 1.0, 6)
-    camera(sid, [(66.55, (0, 0, 2.4), -94, 9, 11.4), (68.2, (0, 0, 2.4), -90, 9, 11.4),
-                 (69.90, (0, 0, 2.4), -87, 9, 11.0)], lens=24)
+    camera(sid, [(66.55, (0, 0, 2.4), -94, 9, 11.4), (68.2, (0, 0, 2.4), -90, 9, 11.8),
+                 (69.90, (0, 0, 2.4), -87, 9, 11.6)], lens=24)
     A_["PH"] = (items[1], (0, 0, 0))
 
 

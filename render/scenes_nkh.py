@@ -764,6 +764,9 @@ def n18(n, A):
 SCENES = {f"N{i:02d}": globals()[f"n{i:02d}"] for i in range(1, 19)}
 
 
+AUTO_FRAMES = []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scene", required=True)
@@ -804,8 +807,13 @@ def main():
         data["frames"][f] = pos
     with open(os.path.join(args.out, "anchors.json"), "w") as fh:
         json.dump(data, fh)
-    lo, hi = (1, nt) if not args.frames else map(int, args.frames.split("-"))
-    for f in range(lo, hi + 1):
+    if args.frames == "auto":  # hanya frame yang didaftarkan adegan (mis. stamp_in) -> render ulang parsial
+        todo = sorted({f for f in AUTO_FRAMES if 1 <= f <= nt})
+    elif args.frames:
+        todo = [f for part in args.frames.split(",") for f in range(int(part.split("-")[0]), int(part.split("-")[-1]) + 1)]
+    else:
+        todo = range(1, nt + 1)
+    for f in todo:
         path = os.path.join(args.out, "frames", f"{f:04d}.png")
         if os.path.exists(path) and not args.frames:
             continue
