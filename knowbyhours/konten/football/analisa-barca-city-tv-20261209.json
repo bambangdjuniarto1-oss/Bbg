@@ -1,0 +1,29 @@
+{
+ "_note": "Barça 2-1 Man City (UCL, 8 Dec 2026) — Fermín López 34' diving header (Barça #7). Broadcast clip via x.com/marfawe, commentary removed (silent; music added in IG app). Src = broadcast-9x16.mp4 (band 720x590 scaled into 1080x1920 at y=540, blurred bg).",
+ "src": "bahan/football/barca-city/broadcast-9x16.mp4", "fps": 30,
+ "tracks": {
+  "fermin": {"start": 224, "box": [550, 1082, 66, 60], "end": [150, 250]},
+  "fermin2": {"start": 400, "box": [470, 790, 200, 420], "end": [330, 428]}
+ },
+ "timeline": [
+  {"a": 0, "b": 195},
+  {"a": 196, "b": 225, "speed": 0.5},
+  {"freeze": 226, "dur": 1.2, "zoom": 1.35, "center": [720, 1090]},
+  {"a": 227, "b": 250, "speed": 0.5},
+  {"a": 251, "b": 430}
+ ],
+ "tags": [
+  {"track": "fermin", "text": "FERMÍN", "a": 150, "b": 250, "ring": true},
+  {"track": "fermin2", "text": "FERMÍN", "a": 336, "b": 430}
+ ],
+ "arrows": [
+  {"from": [612, 1098], "to": [905, 1048], "rel": false, "a": 226, "b": 226, "bend": -0.12, "grow": 1}
+ ],
+ "captions": [
+  {"a": 0, "b": 105, "text": "BARÇA <hl>PRESS ON</hl>"},
+  {"a": 110, "b": 175, "text": "FIRST SHOT… <hl>SAVED</hl>"},
+  {"a": 180, "b": 250, "text": "<hl>DIVING HEADER</hl>"},
+  {"a": 255, "b": 330, "text": "BARÇA 1-0 CITY · <hl>34'</hl>"},
+  {"a": 336, "b": 430, "text": "FT: BARÇA <hl>2-1</hl> CITY"}
+ ]
+}
