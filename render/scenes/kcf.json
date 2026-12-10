@@ -222,7 +222,8 @@
    "bubble": "**Follow** biar nggak ketinggalan",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "cta": 0.3
   }
  ],
  "hero": [

@@ -166,6 +166,8 @@ for sid, bub in S:
     if sid in SHIFT:
         scenes[-1]["shift_y"] = SHIFT[sid]
 
+scenes[-1]["cta"] = .3  # tombol + FOLLOW di adegan penutup (detik relatif adegan)
+
 cfg = dict(scenes=scenes, hero=HERO, comments=COMMENTS, comment_scene="K22", bisubs=SUBS, sub_y=1190,
            sub_style=dict(en_size=60, id_size=34, max_w=860),
            fx=dict(punch=PUNCH, flash=FLASH, chroma=CHROMA, pale=PALE), keywords=[])
