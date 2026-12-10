@@ -107,8 +107,18 @@ SPEC = {
                    card_imgs=["rki/full/R09/frames/0110.png", "rki/full/R03/frames/0040.png"],
                    tile_glob=["rki/full/R0[1379]/frames/00[4-6]0.png", "rki/full/R1[024]/frames/00[4-6]0.png"],
                    title="Setorannya Rp0. Duitnya ke Mana?", foot="Bedah Bisnis", accent="#E0262F", bg="#170608"),
+    "kcf": dict(label="A BARISTA'S DAILY WAGE (CLAIMED)", hero="5 CUPS", hero_size=230,
+                card_imgs=["kcf/out/K02/frames/0130.png", "kcf/out/K08/frames/0070.png"],
+                tile_glob=["kcf/out/K0[14589]/frames/00[4-6]0.png", "kcf/out/K1[12]/frames/00[4-6]0.png",
+                           "kcf/out/K2[1]/frames/0[01][0-9]0.png"],
+                title="Rp20,000 Coffee vs a Barista's Pay", accent="#D9822B", bg="#1E120B"),
+    "kcf_id": dict(label="UPAH BARISTA SEHARIAN (KLAIM)", hero="5 GELAS", hero_size=230,
+                   card_imgs=["kcf/out/K02/frames/0130.png", "kcf/out/K08/frames/0070.png"],
+                   tile_glob=["kcf/out/K0[14589]/frames/00[4-6]0.png", "kcf/out/K1[12]/frames/00[4-6]0.png",
+                              "kcf/out/K2[1]/frames/0[01][0-9]0.png"],
+                   title="Es Kopi Rp20.000 vs Gaji Baristanya", foot="Bedah Bisnis", accent="#D9822B", bg="#1E120B"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id"]
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id"]
 
 
 def hexrgb(h):
