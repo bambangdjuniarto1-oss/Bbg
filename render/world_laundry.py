@@ -205,8 +205,8 @@ def _body(mb, lk):
     tube(mb, 0, 0, .78, .92, .22, .15, .2, .14, bottom, n=12)          # pinggul
     acc = lk["acc"]
     if "apron" in acc:
-        mb.box(-.19, -.17, .62, .19, -.13, 1.36, "lw_navy" if lk["top"] != "lw_navy" else "c_white")
-        mb.box(-.1, -.18, 1.0, .1, -.16, 1.12, "lw_yellow")
+        mb.box(-.19, -.17, .62, .19, -.13, 1.36, lk.get("apron", "lw_navy" if lk["top"] != "lw_navy" else "c_white"))
+        mb.box(-.1, -.18, 1.0, .1, -.16, 1.12, lk.get("apron2", "lw_yellow"))
     if "backpack" in acc:
         rbox(mb, -.2, .13, .9, .2, .36, 1.4, "c_coral", c=.07)
         mb.box(-.14, .35, .95, .14, .4, 1.15, "c_coral")

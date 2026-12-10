@@ -182,7 +182,7 @@ CHORDS_F = [
 MOTIF_F = [(0, 74), (.5, 77), (1, 81), (2, 79), (2.5, 77), (3, 76),
            (4, 74), (4.5, 72), (5, 74), (6, 77), (6.5, 76), (7, 72)]
 # variasi G (video bisnis media): gaya beda total, groove hip-hop/business ~94 BPM, lihat render_biz()
-VARIANTS = {"N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
+VARIANTS = {"O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
             "E": (CHORDS_E, MOTIF_E), "F": (CHORDS_F, MOTIF_F)}
 
 
@@ -1450,6 +1450,131 @@ def render_anthem(dur, bpm=124.0, marks=(5.83, 21.30, 27.25, 35.39, 47.40, 60.85
     return buf
 
 
+# ================================================================== CAFE (lo-fi jazzy kedai kopi, orisinal)
+CAFE_CHORDS = [(41, [57, 60, 64, 67]), (40, [55, 59, 62, 64]), (38, [53, 57, 60, 64]), (43, [53, 59, 62, 64])]
+CAFE_TENSE = [(45, [55, 60, 64, 67]), (41, [57, 60, 63, 67]), (38, [53, 57, 60, 65]), (40, [56, 59, 62, 68])]
+CAFE_MOTIF = [(0, 76), (.75, 79), (1.5, 81), (2.5, 79), (3, 76), (4, 74), (4.75, 76), (5.5, 72), (6.5, 74)]
+
+
+def vinyl(dur):
+    t = np.arange(int(dur * SR)) / SR
+    hiss = hp(RNG.standard_normal(len(t)), 3500) * .012
+    cr = np.zeros(len(t))
+    idx = RNG.integers(0, len(t), int(dur * 9))
+    cr[idx] = RNG.uniform(-.25, .25, len(idx))
+    return hiss + bp(cr, 1200, 8000) * .5
+
+
+def soft_kick():
+    t = np.arange(int(.35 * SR)) / SR
+    return np.sin(2 * np.pi * np.cumsum(48 + 90 * np.exp(-t * 32)) / SR) * np.exp(-t * 9) * .9
+
+
+def brush():
+    t = np.arange(int(.32 * SR)) / SR
+    n = bp(RNG.standard_normal(len(t)), 900, 6000) * np.exp(-t * 11)
+    return n * .45 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * .3
+
+
+def render_cafe(dur, bpm=90.0, marks=(7.10, 15.82, 28.40, 34.95, 45.15, 64.02, 74.58)):
+    """lo-fi jazzy kedai kopi: Rhodes maj7, kick lembut + brush swing, bass jari, lonceng motif, kresek piringan.
+    Bagian: intro (kail) -> groove -> groove penuh -> tegang (minor, detak jam) -> jeda (permintaan maaf) ->
+    hangat (pelajaran) -> naik (CTA) -> penutup."""
+    beat = 60.0 / bpm
+    L = int((dur + 4) * SR)
+    dry = np.zeros((2, L))
+    syn = np.zeros((2, L))
+    kinds = ["intro", "main", "main2", "tense", "brk", "warm", "lift", "outro"]
+    bounds = [0.0] + list(marks) + [dur]
+    secs = [(bounds[i], bounds[i + 1], kinds[i]) for i in range(len(kinds))]
+    K, SN, H, HO = soft_kick(), brush(), hat(), hat(True)
+    sw = beat * .5 * 1.32                                     # 8-an diayun (swing)
+    for s0, s1, kind in secs:
+        prog = CAFE_TENSE if kind == "tense" else CAFE_CHORDS
+        nb = int(np.ceil((s1 - s0) / beat))
+        for bt in range(nb):
+            t0 = s0 + bt * beat
+            if t0 >= s1 - .02:
+                break
+            root, notes = prog[(bt // 4) % 4]
+            if bt % 4 == 0:
+                bl = min(4 * beat, s1 - t0) + .25
+                for j, n_ in enumerate(notes):                 # Rhodes digulung sedikit
+                    add(syn, t0 + j * .018, epiano(n_, bl, .8 if kind != "brk" else .55), .9, -.2 + .13 * j)
+            if bt % 4 == 2 and kind not in ("brk", "intro"):
+                for j, n_ in enumerate(notes[1:]):
+                    add(syn, t0 + sw - beat * .5 + j * .012, epiano(n_ + 12, beat * .9, .5), .35, .25)
+            if kind == "intro":
+                if bt % 2 == 0:
+                    add(dry, t0, tick_clock(), .3, .35)
+                add(dry, t0 + beat * .5, tick_clock(), .18, -.35)
+                if bt >= nb - 4:
+                    add(dry, t0, K, .35)
+                continue
+            if kind == "brk":
+                if bt == 0:
+                    add(dry, t0, sub808(root - 12, 2.6), .5)
+                if bt % 2 == 1:
+                    add(dry, t0, rim(), .5, .1)
+                if bt % 4 == 0:
+                    add(dry, t0, finger_bass(root, 3.6 * beat), .55)
+                continue
+            if kind == "tense":
+                add(dry, t0, tick_clock(), .45, .35)
+                add(dry, t0 + beat * .5, tick_clock(), .28, -.35)
+                if bt % 4 == 0:
+                    add(dry, t0, sub808(root - 12, 3.8 * beat), .7)
+                if bt % 2 == 0:
+                    add(dry, t0, K, .7)
+                if bt % 4 == 3:
+                    add(dry, t0, SN, .45, .05)
+                continue
+            outro = kind == "outro"
+            # drum: kick 1 & "dan" 2, brush 2 & 4, hat 8-an swing
+            if bt % 4 in (0, 2):
+                add(dry, t0, K, .85 if not outro else .6)
+            if bt % 4 == 1:
+                add(dry, t0 + sw, K, .5)
+            if bt % 2 == 1:
+                add(dry, t0, SN, .7 if not outro else .5, .05)
+            add(dry, t0, H, .16, .3)
+            add(dry, t0 + sw, HO if (bt % 4 == 3 and kind in ("main2", "lift")) else H, .12, .3)
+            if kind in ("main2", "warm", "lift"):
+                add(dry, t0 + sw * .5, shaker(), .5, -.3)
+            # bass jari: akar + kelima + oktaf
+            bn = [root, root + 7, root + 12, root + 7][bt % 4]
+            add(dry, t0, finger_bass(bn, beat * .9), .75)
+            if bt % 4 == 3:
+                add(dry, t0 + sw, finger_bass(root + 10, beat * .3), .45)
+            # lonceng motif (2 bar dari tiap 4) di main2/warm/lift
+            if kind in ("main2", "warm", "lift") and (bt // 8) % 2 == 0:
+                for lt, ln in CAFE_MOTIF:
+                    if bt % 8 <= lt < bt % 8 + 1:
+                        add(syn, t0 + (lt - bt % 8) * beat, bell(ln, 1.4), .5 if kind != "lift" else .6, .2)
+        if kind in ("main", "main2", "warm", "lift"):
+            add(dry, s0, impact(2.4), .55)
+            add(dry, s0, sub808(prog[0][0] - 12, 1.6), .55)
+        if kind in ("intro", "brk", "tense"):
+            rl = min(1.6, s1 - s0 - .2)
+            add(dry, s1 - rl, swell(rl), .8)
+    for s0, s1, kind in secs:                                 # jeda & tegang: Rhodes diredam
+        if kind in ("brk", "tense", "intro"):
+            i0, i1 = int(s0 * SR), int(s1 * SR)
+            for ch in range(2):
+                syn[ch, i0:i1] = lp(syn[ch, i0:i1], 1500 if kind == "brk" else 2200)
+    v = vinyl(dur + 4)
+    for ch in range(2):
+        dry[ch, : len(v)] += v * .8
+    buf = dry + reverb(syn, 2.0, .28)
+    add(buf, dur - 2.4, impact(2.4), .45)
+    buf = buf[:, : int(dur * SR)]
+    fade = int(1.4 * SR)
+    buf[:, -fade:] *= np.linspace(1, 0, fade)
+    buf = np.tanh(buf * 1.1) / np.tanh(1.1)
+    buf /= np.abs(buf).max() / .89
+    return buf
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -1464,6 +1589,11 @@ def main():
         mk = tuple(float(x) for x in os.environ.get("DOC_MARKS", "7.05,20.31,24.65,46.53,60.52,68.31").split(","))
         kd = os.environ.get("DOC_KINDS")
         sf.write(a.out, render_doc(a.dur, a.bpm, mk, kd.split(",") if kd else None).T, SR, subtype="PCM_16")
+        print("wrote", a.out)
+        return
+    if VARIANTS[a.variant] == "cafe":
+        mk = tuple(float(x) for x in os.environ.get("CAFE_MARKS", "7.10,15.82,28.40,34.95,45.15,64.02,74.58").split(","))
+        sf.write(a.out, render_cafe(a.dur, a.bpm, mk).T, SR, subtype="PCM_16")
         print("wrote", a.out)
         return
     if VARIANTS[a.variant] == "anthem":

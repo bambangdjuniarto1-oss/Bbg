@@ -617,6 +617,60 @@ def horn(d=.38):
 GEN_X.update({"motor": lambda a: motor(a or 1.5), "horn": lambda a: horn(a or .38)})
 
 
+# ---------------------------------------------------------------- kedai kopi
+def ice(d=.7):
+    """es batu berdenting dalam gelas plastik: beberapa klik tinggi berresonansi + gemerisik."""
+    t = tt(d)
+    out = np.zeros_like(t)
+    for _ in range(7):
+        t0 = RNG.uniform(0, d * .55)
+        i = int(t0 * SR)
+        u = t[: len(t) - i]
+        f = RNG.uniform(2200, 5200)
+        out[i:] += (np.sin(2 * np.pi * f * u) + .5 * np.sin(2 * np.pi * f * 1.73 * u)) * np.exp(-u * RNG.uniform(35, 70)) \
+            * RNG.uniform(.3, .8)
+    rustle = _f(RNG.standard_normal(len(t)), 1500, 7000) * np.exp(-t * 6) * .15
+    return _norm(out + rustle, .7)
+
+
+def steam(d=1.2):
+    """mesin espresso: pompa berdengung lalu desis uap (steam wand)."""
+    t = tt(d)
+    pump = np.sign(np.sin(2 * np.pi * 50 * t)) * .15 * np.exp(-t * 2)
+    hiss = _f(RNG.standard_normal(len(t)), 2500, 9000) * np.minimum(1, t / .15) * np.minimum(1, (d - t) / .25)
+    gurgle = _f(RNG.standard_normal(len(t)), 200, 900) * (1 + np.sin(2 * np.pi * 9 * t)) * .25 * (t > d * .4)
+    return _norm(_f(pump, 60, 600) + hiss * .8 + gurgle, .6)
+
+
+def pour(d=1.0):
+    """kopi/susu dituang: aliran berbusa dengan nada naik (gelas terisi)."""
+    t = tt(d)
+    n = RNG.standard_normal(len(t))
+    out = np.zeros_like(t)
+    for k, fc in enumerate(np.linspace(500, 1300, 6)):
+        seg = slice(int(k * len(t) / 6), int((k + 1) * len(t) / 6))
+        out[seg] = _f(n, fc * .8, fc * 1.6)[seg]
+    am = 1 + .6 * np.sin(2 * np.pi * 23 * t) * RNG.uniform(.5, 1)
+    env = np.minimum(1, t / .05) * np.minimum(1, (d - t) / .15)
+    return _norm(out * am * env, .6)
+
+
+def tock(d=1.0, rate=2.0):
+    """jam dinding: tik-tok bergantian (dua nada kayu)."""
+    t = tt(d)
+    out = np.zeros_like(t)
+    for k in range(int(d * rate)):
+        i = int(k / rate * SR)
+        u = t[: len(t) - i]
+        f = 1900 if k % 2 == 0 else 1500
+        out[i:] += np.sin(2 * np.pi * f * u) * np.exp(-u * 90) + _f(RNG.standard_normal(len(u)), 2000, 8000) * np.exp(-u * 160) * .4
+    return _norm(out, .6)
+
+
+GEN_X.update({"ice": lambda a: ice(a or .7), "steam": lambda a: steam(a or 1.2), "pour": lambda a: pour(a or 1.0),
+              "tock": lambda a: tock(a or 1.0)})
+
+
 GEN = {"whoosh": lambda a: whoosh(a or .55), "whoosh_rev": lambda a: whoosh(a or .55, False),
        "whoosh_low": lambda a: whoosh_low(a or .7), "swoosh": lambda a: whoosh(a or .3) * .7,
        "impact": lambda a: impact(), "boom": lambda a: boom(), "riser": lambda a: riser(a or 1.6),
