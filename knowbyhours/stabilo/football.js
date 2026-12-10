@@ -232,6 +232,38 @@ const L = {
             ${it[3] ? `<div style="flex:none;font:700 18px/1.2 Archivo;letter-spacing:.08em;color:${T.tint};text-align:right;max-width:170px;text-transform:uppercase">${it[3]}</div>` : ''}</div>`).join('')}</div>`
     + src(s.src, bottom(tall)) + swipe(bottom(tall)),
 
+  // Bagan gugur. ties: [{label, a:['KODE'] | ['KODE1','KODE2'] (belum pasti -> "A / B"), b:[...]}, ...] (4 laga);
+  // sf: ['SEMIFINAL 1', 'SEMIFINAL 2'] -> laga 1+2 ke SF1, 3+4 ke SF2. info opsional di bawah judul.
+  bracket: (s, tall) => {
+    const Y0 = tall ? 560 : 360, CH = tall ? 200 : 150, G1 = tall ? 28 : 22, G2 = tall ? 70 : 56, CW = 700, X0 = 56;
+    const tops = [0, CH + G1, 2 * CH + G1 + G2, 3 * CH + 2 * G1 + G2].map(v => Y0 + v);
+    const side = (codes, right) => {
+      const one = codes.length === 1, px = one ? 76 : 54;
+      const crests = codes.map(c => badge(c, px)).join(one ? '' : `<span class="anton" style="font-size:30px;color:${T.tint};opacity:.6">/</span>`);
+      const names = one ? `<span class="anton" style="font-size:31px;color:${W};white-space:nowrap">${team(codes[0]).name}</span>`
+        : `<span style="font:800 15px/1.3 Archivo;letter-spacing:.04em;color:${T.tint};text-transform:uppercase;text-align:${right ? 'right' : 'left'}">${codes.map((c, i) => `<span style="white-space:nowrap">${i ? '/ ' : ''}${team(c).name}</span>`).join('<br>')}</span>`;
+      return `<div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;${right ? 'flex-direction:row-reverse' : ''}"><div style="display:flex;align-items:center;gap:6px;flex:none">${crests}</div>${names}</div>`;
+    };
+    const card = (t, y) => `<div style="position:absolute;left:${X0}px;top:${y}px;width:${CW}px;height:${CH}px;background:rgba(0,0,0,.32);border-left:8px solid ${Y};box-sizing:border-box;padding:14px 22px 0 22px">
+        <div style="font:800 16px/1 Archivo;letter-spacing:.22em;color:${Y};text-transform:uppercase">${t.label || ''}</div>
+        <div style="display:flex;align-items:center;gap:14px;height:${CH - 44}px">${side(t.a)}<span style="flex:none;font:800 20px/1 Archivo;color:${T.tint};opacity:.75;margin:0 8px">VS</span>${side(t.b, true)}</div></div>`;
+    const XL = X0 + CW, XJ = XL + 36, XS = XJ + 18, SW = 1080 - 40 - XS;
+    const conn = (i) => {
+      const y1 = tops[2 * i] + CH / 2, y2 = tops[2 * i + 1] + CH / 2, ym = (y1 + y2) / 2, ln = `rgba(255,255,255,.55)`;
+      return `<div style="position:absolute;left:${XL}px;top:${y1 - 2}px;width:${XJ - XL}px;height:4px;background:${ln}"></div>
+        <div style="position:absolute;left:${XL}px;top:${y2 - 2}px;width:${XJ - XL}px;height:4px;background:${ln}"></div>
+        <div style="position:absolute;left:${XJ - 2}px;top:${y1 - 2}px;width:4px;height:${y2 - y1 + 4}px;background:${ln}"></div>
+        <div style="position:absolute;left:${XJ}px;top:${ym - 2}px;width:${XS - XJ}px;height:4px;background:${ln}"></div>
+        <div style="position:absolute;left:${XS}px;top:${ym - 48}px;width:${SW}px;height:96px;background:${Y};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+          <span style="font:800 14px/1 Archivo;letter-spacing:.18em;color:${K}">${(s.sfKick || 'PEMENANG')}</span>
+          <span class="anton" style="font-size:30px;line-height:1;color:${K};text-align:center">${(s.sf || ['SF 1', 'SF 2'])[i]}</span></div>`;
+    };
+    return bg(76) + logo()
+      + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 230 : 120}px">${kick(s.kick)}${H1(s.title, tall ? 72 : 64)}${s.info ? `<p style="font:600 22px/1.4 Archivo;color:${T.tint};margin-top:14px">${s.info}</p>` : ''}</div>`
+      + s.ties.map((t, i) => card(t, tops[i])).join('') + conn(0) + conn(1)
+      + src(s.src, bottom(tall)) + swipe(bottom(tall));
+  },
+
   // Klasemen. rows: [pos, kode, main, menang, seri, kalah, selisih, poin]; zones: {1:'ucl', 18:'deg'} -> warna strip kiri
   table: (s, tall) => {
     const n = s.rows.length, rh = Math.min(tall ? 96 : 84, Math.floor(((tall ? 1920 - 330 - 560 : 1350 - 40 - 420) - 60) / (n + 1)));
