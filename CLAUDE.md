@@ -66,7 +66,7 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 - Reels: hindari cuplikan siaran TV (rawan klaim hak cipta). Pakai konferensi pers, video akun resmi klub/pemain (dengan kredit), latihan, atau perkenalan pemain.
 - Konten football disimpan di folder Drive terpisah: **"KnowByHours Football – Konten Harian"** (sejajar dengan folder akun utama). Strukturnya sama: folder per hari, lalu subfolder per konten (mis. `01 Carousel – Toulouse 0-2 PSG`).
 - Catatan: `read_file_content` Drive kadang salah menampilkan emoji (jadi "ð") dan memotong akhir teks. Cek isi Google Doc pakai `download_file_content` (export `text/plain`), jangan upload ulang.
-- **Logo klub wajib logo resmi**, jangan lingkaran kode. Ambil dari CDN ESPN: `https://a.espncdn.com/i/teamlogos/soccer/500/<id>.png` (PNG transparan 500px; id klub ada di URL logo pada halaman laga ESPN). Simpan di `bahan/football/crest/`, pakai lewat `teams: {KODE: {name, crest}}`.
+- **Logo klub wajib logo resmi**, jangan lingkaran kode. Ambil dari CDN ESPN: `https://a.espncdn.com/i/teamlogos/soccer/500/<id>.png` (PNG transparan 500px; id klub ada di URL logo pada halaman laga ESPN). Simpan di `bahan/football/crest/`, pakai lewat `teams: {KODE: {name, crest}}`. **Klub Indonesia:** logo ESPN banyak versi lama (Borneo, PSM, Arema, Persib) → pakai logo terbaru dari grafik resmi liga/klub, simpan di `bahan/football/crest/id/`.
 - **Caption football tanpa hashtag.**
 - **Posting ke Instagram @knowbyhours.football** lewat konektor Windsor.ai (connector `instagram`, akun `17841413804917319`, aksi `create_carousel_post` / `create_image_post` / `create_video_post`). Posting hanya kalau user bilang "post"/"posting" untuk konten itu. Alurnya:
   1. Preview dulu di chat.
