@@ -12,7 +12,8 @@
    "bubble": "Upah seharian = **5 gelas?**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 120
   },
   {
    "id": "K03",
@@ -29,7 +30,8 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 120
   },
   {
    "id": "K04",
@@ -60,14 +62,16 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 90
   },
   {
    "id": "K07",
    "bubble": "±**Rp11.000** per jam",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 120
   },
   {
    "id": "K08",
@@ -84,14 +88,16 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 140
   },
   {
    "id": "K09",
    "bubble": "Seharga **1 gelas**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 180
   },
   {
    "id": "K10",
@@ -102,7 +108,7 @@
   },
   {
    "id": "K11",
-   "bubble": "Standar hidup **paling minimal**",
+   "bubble": "",
    "labels": [
     {
      "anchor": "PV",
@@ -139,7 +145,8 @@
     }
    ],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 170
   },
   {
    "id": "K14",
@@ -153,42 +160,48 @@
    "bubble": "**Pelajaran** bisnisnya",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 120
   },
   {
    "id": "K16",
    "bubble": "BPJS, lembur, pesangon = **utang**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 60
   },
   {
    "id": "K17",
    "bubble": "Ditagih di **kolom komentar**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 110
   },
   {
    "id": "K18",
    "bubble": "**Catat semua biaya**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 110
   },
   {
    "id": "K19",
    "bubble": "Untung beneran / **kelihatan untung?**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 100
   },
   {
    "id": "K20",
    "bubble": "Template • **link di bio**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 100
   },
   {
    "id": "K21",

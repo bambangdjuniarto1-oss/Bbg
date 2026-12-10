@@ -199,7 +199,8 @@ def do_scene(job):
             al = lay.getchannel("A").point(lambda v: int(v * (1 - u * u * (3 - 2 * u))))
             lay.putalpha(al)
             img.alpha_composite(lay)
-        CF.draw_bubble_center(img, sc["bubble"], t - .05)
+        if sc["bubble"]:  # bubble kosong = tanpa bubble (plate 3D sudah memuat teksnya)
+            CF.draw_bubble_center(img, sc["bubble"], t - .05)
         if cfg.get("bisubs"):
             for s0, s1, en, idt, *opt in cfg["bisubs"]:
                 if s0 <= tg < s1:

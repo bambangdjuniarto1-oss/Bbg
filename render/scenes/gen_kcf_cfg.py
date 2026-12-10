@@ -99,7 +99,7 @@ S = [
     ("K08", "Lembur 5 jam = **Rp20.000**"),
     ("K09", "Seharga **1 gelas**"),
     ("K10", "**Rp100.000** sehari"),
-    ("K11", "Standar hidup **paling minimal**"),
+    ("K11", ""),  # plate 3D PEMPROV/STANDAR HIDUP/PALING MINIMAL tinggi; bubble akan menutupinya
     ("K12", "Calf **sudah menjawab**"),
     ("K13", "Mereka **minta maaf**"),
     ("K14", "Status kerja + gaji **dibenahi**"),
@@ -155,7 +155,9 @@ LABELS = {"K03": [lb("PH", "UNGGAHAN THREADS", 8.6, "cyan", "akun barista & mant
           "K11": [lb("PV", "WAGUB JABAR, 1/12/2026", 34.3, "cyan", "standar hidup minimal: Rp100 ribu per hari", 40,
                      until=34.9)],
           "K13": [lb("PH", "PERNYATAAN RESMI", 38.0, "cyan", "diringkas, bukan kutipan utuh", 40, until=39.1)]}
-SHIFT = {}
+# geser frame 3D ke bawah (px @1920) agar plate judul di atas tidak tertutup bubble
+SHIFT = {"K02": 120, "K03": 120, "K06": 90, "K07": 120, "K08": 140, "K09": 180, "K13": 170, "K15": 120,
+         "K16": 60, "K17": 110, "K18": 110, "K19": 100, "K20": 100}
 
 scenes = []
 for sid, bub in S:
