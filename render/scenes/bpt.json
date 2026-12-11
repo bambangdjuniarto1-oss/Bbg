@@ -31,7 +31,7 @@
   },
   {
    "id": "B05",
-   "bubble": "5 tahun ≈ **Rp350 juta**",
+   "bubble": "5 tahun ± **Rp350 juta**",
    "labels": [],
    "tilt": 0,
    "theme": "neon"
@@ -191,7 +191,8 @@
    "sub": "Rp5,88 jt x 60 bulan",
    "style": "gold",
    "size": 112,
-   "y": 1610
+   "y": 1610,
+   "stroke": true
   },
   {
    "t0": 21.45,
@@ -200,7 +201,8 @@
    "sub": "Rp30 M ÷ Rp70,56 jt per tahun",
    "style": "red",
    "size": 120,
-   "y": 1610
+   "y": 1610,
+   "stroke": true
   },
   {
    "t0": 63.45,
@@ -209,7 +211,8 @@
    "sub": "uang, waktu, juga utang budi",
    "style": "gold",
    "size": 96,
-   "y": 1610
+   "y": 1610,
+   "stroke": true
   }
  ],
  "cards": [

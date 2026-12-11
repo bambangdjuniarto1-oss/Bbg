@@ -89,7 +89,7 @@ for k, (nw, txt) in enumerate(CUES):
 
 
 def hero(t0, t1, text, sub="", count=None, style="gold", size=104, y=1480):
-    d = dict(t0=t0, t1=t1, text=text, sub=sub, style=style, size=size, y=y)
+    d = dict(t0=t0, t1=t1, text=text, sub=sub, style=style, size=size, y=y, stroke=True)
     if count:
         d["count"] = count
     return d
@@ -100,7 +100,7 @@ S = [
     ("B02", "Gaji + tunjangan **Rp5,8 jt/bulan**"),
     ("B03", "Ongkos jadi bupati **Rp30 M**"),
     ("B04", "Sisanya **siapa yang bayar?**"),
-    ("B05", "5 tahun ≈ **Rp350 juta**"),
+    ("B05", "5 tahun ± **Rp350 juta**"),
     ("B06", "**Balik modal** dari gaji?"),
     ("B07", "Butuh **400+ tahun**"),
     ("B08", "Bukan dari **kantong sendiri**"),

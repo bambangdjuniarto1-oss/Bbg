@@ -194,6 +194,7 @@ def draw_hero(img, h, tg, city=False):
         tw = C.rich_width(parts, f)
     fs = C.font(C.F700, 40)
     sub = h.get("sub", "")
+    city = h.get("stroke", city)
     lh = int(f.size * 1.25)
     lw = int(max(tw, fs.getlength(sub)) + 160)
     layer = Image.new("RGBA", (lw, lh + 90), (0, 0, 0, 0))
