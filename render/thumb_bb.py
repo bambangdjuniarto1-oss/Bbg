@@ -117,8 +117,18 @@ SPEC = {
                    tile_glob=["kcf/out/K0[14589]/frames/00[4-6]0.png", "kcf/out/K1[12]/frames/00[4-6]0.png",
                               "kcf/out/K2[1]/frames/0[01][0-9]0.png"],
                    title="Es Kopi Rp20.000 vs Gaji Baristanya", foot="Bedah Bisnis", accent="#D9822B", bg="#1E120B"),
+    "tpg": dict(label="ONE MILL'S SHARE OF INDONESIA'S FLOUR, 1994", hero="90%", hero_size=250,
+                card_imgs=["tpg/out/T08/frames/0100.png", "tpg/out/T01/frames/0060.png"],
+                tile_glob=["tpg/out/T0[1569]/frames/00[4-6]0.png", "tpg/out/T1[0256]/frames/00[4-6]0.png",
+                           "tpg/out/T2[01]/frames/00[4-6]0.png"],
+                title="Your Fritters & a Business Close to Power", accent="#E3A93C", bg="#1E140C"),
+    "tpg_id": dict(label="PANGSA TEPUNG SATU PABRIK, 1994", hero="90%", hero_size=250,
+                   card_imgs=["tpg/out/T08/frames/0100.png", "tpg/out/T01/frames/0060.png"],
+                   tile_glob=["tpg/out/T0[1569]/frames/00[4-6]0.png", "tpg/out/T1[0256]/frames/00[4-6]0.png",
+                              "tpg/out/T2[01]/frames/00[4-6]0.png"],
+                   title="Gorenganmu & Bisnis Dekat Kekuasaan", foot="Bedah Bisnis", accent="#E3A93C", bg="#1E140C"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id"]
+ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id"]
 
 
 def hexrgb(h):
