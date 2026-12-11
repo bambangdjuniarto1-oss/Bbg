@@ -671,6 +671,81 @@ GEN_X.update({"ice": lambda a: ice(a or .7), "steam": lambda a: steam(a or 1.2),
               "tock": lambda a: tock(a or 1.0)})
 
 
+# ---------------------------------------------------------------- gorengan, pelabuhan, pabrik (TPG)
+def sizzle(d=1.6):
+    """minyak panas menggoreng: desis lebar + letupan-letupan kecil acak (crackle)."""
+    t = tt(d)
+    hiss = _f(RNG.standard_normal(len(t)), 2200, 11000) * (.55 + .2 * np.sin(2 * np.pi * 3.1 * t))
+    pops = np.zeros_like(t)
+    for _ in range(int(d * 38)):
+        i = int(RNG.uniform(0, d - .02) * SR)
+        n_ = int(.012 * SR)
+        pops[i:i + n_] += _f(RNG.standard_normal(n_), 1500, 8000) * np.exp(-np.arange(n_) / SR * 380) * RNG.uniform(.4, 1.3)
+    env = np.minimum(1, t / .08) * np.minimum(1, (d - t) / .3)
+    return _norm((hiss * .6 + pops) * env, .6)
+
+
+def ship_horn(d=1.8):
+    """klakson kapal besar: nada rendah tebal (D2 + oktaf + kuint) dengan getar napas."""
+    t = tt(d)
+    f = 73.4
+    x = sum(a_ * np.sign(np.sin(2 * np.pi * f * m * t)) for m, a_ in ((1, 1), (2, .5), (3, .3), (1.5, .35)))
+    x = _f(x, 50, 900)
+    env = np.minimum(1, t / .12) * np.minimum(1, (d - t) / .35) * (1 + .04 * np.sin(2 * np.pi * 5 * t))
+    return _norm(x * env, .7)
+
+
+def spatula(d=.5):
+    """serok besi mengetuk wajan: dua dentang logam pendek."""
+    t = tt(d)
+    out = np.zeros_like(t)
+    for t0, f in ((0, 2400.0), (.18, 2150.0)):
+        i = int(t0 * SR)
+        u = t[: len(t) - i]
+        out[i:] += sum(np.sin(2 * np.pi * f * m * u) * a_ for m, a_ in ((1, 1), (2.76, .5), (5.4, .25))) * np.exp(-u * 26)
+    return _norm(out, .6)
+
+
+def lighter(d=.6):
+    """korek api: gesekan roda batu + nyala api (desis lembut)."""
+    t = tt(d)
+    scr = _f(RNG.standard_normal(len(t)), 2500, 9000) * np.exp(-t * 30)
+    fl = _f(RNG.standard_normal(len(t)), 300, 2500) * np.minimum(1, np.maximum(0, t - .06) / .05) * np.exp(-t * 2.5) * .5
+    return _norm(scr + fl, .55)
+
+
+def mill(d=2.0):
+    """pabrik penggilingan: dengung mesin rendah + gemuruh rol + ketukan mekanis."""
+    t = tt(d)
+    hum = np.sin(2 * np.pi * 55 * t) + .5 * np.sin(2 * np.pi * 110 * t) + .3 * np.sin(2 * np.pi * 165 * t)
+    rum = _f(RNG.standard_normal(len(t)), 80, 500) * (1 + .5 * np.sin(2 * np.pi * 7 * t))
+    knock = np.zeros_like(t)
+    for k in range(int(d * 4)):
+        i = int(k / 4 * SR)
+        u = t[: len(t) - i]
+        knock[i:] += _f(RNG.standard_normal(len(u)), 200, 1500) * np.exp(-u * 60) * .6
+    env = np.minimum(1, t / .3) * np.minimum(1, (d - t) / .4)
+    return _norm((hum * .35 + rum * .5 + knock) * env, .6)
+
+
+def heartbeat(d=1.2):
+    """detak jantung (lub-dub) pelan, untuk kabar sakit."""
+    t = tt(d)
+    out = np.zeros_like(t)
+    for t0, g in ((0, 1.0), (.22, .7), (.85, 1.0), (1.07, .7)):
+        i = int(t0 * SR)
+        if i >= len(t):
+            continue
+        u = t[: len(t) - i]
+        out[i:] += np.sin(2 * np.pi * 52 * u) * np.exp(-u * 18) * g
+    return _norm(_f(out, 30, 400), .8)
+
+
+GEN_X.update({"sizzle": lambda a: sizzle(a or 1.6), "ship_horn": lambda a: ship_horn(a or 1.8),
+              "spatula": lambda a: spatula(), "lighter": lambda a: lighter(), "mill": lambda a: mill(a or 2.0),
+              "heartbeat": lambda a: heartbeat(a or 1.2)})
+
+
 GEN = {"whoosh": lambda a: whoosh(a or .55), "whoosh_rev": lambda a: whoosh(a or .55, False),
        "whoosh_low": lambda a: whoosh_low(a or .7), "swoosh": lambda a: whoosh(a or .3) * .7,
        "impact": lambda a: impact(), "boom": lambda a: boom(), "riser": lambda a: riser(a or 1.6),

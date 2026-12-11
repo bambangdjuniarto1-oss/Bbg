@@ -19,7 +19,7 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compose as C  # noqa: E402
@@ -122,6 +122,64 @@ def grade(img, sc, st, tg=0.0):
     return pale(arr, st["pale"])
 
 
+def _wrap(d, text, fnt, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=fnt) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def draw_card(img, c, tg):
+    """kartu artikel/sumber 2D yang TERBACA (digambar setelah grading/bloom): kertas krem terang, teks gelap kontras
+    sedang, garis aksen, kicker, judul tebal, isi, baris sumber. Masuk: geser naik + pudar; keluar: pudar."""
+    t_in, t_out = tg - c["t0"], c["t1"] - tg
+    if t_in < 0 or t_out < -.25:
+        return
+    a_in = min(1.0, t_in / .22)
+    a = a_in * min(1.0, max(0.0, (t_out + .25) / .25))
+    ease = 1 - (1 - a_in) ** 3
+    w = c.get("w", 900)
+    pad = 40
+    acc = tuple(int(c.get("accent", "#C0392B")[i:i + 2], 16) for i in (1, 3, 5))
+    fk, ftl, fb, fs = C.font(C.F800, 28), C.font(C.F800, c.get("title_size", 46)), C.font(C.F700, 34), \
+        C.font(C.F700, 25)
+    probe = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    tl = _wrap(probe, c["title"], ftl, w - 2 * pad - 14)
+    bl = _wrap(probe, c.get("body", ""), fb, w - 2 * pad - 14) if c.get("body") else []
+    h = pad + 40 + len(tl) * int(ftl.size * 1.18) + (12 + len(bl) * 44 if bl else 0) + 18 + 34 + pad - 10
+    lay = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([12, 18, w + 12, h + 18], 30, fill=(0, 0, 0, 110))
+    d.rounded_rectangle([0, 0, w, h], 30, fill=(251, 247, 238, 255))
+    d.rounded_rectangle([0, 0, 14, h], 7, fill=acc + (255,))
+    x, y = pad + 14, pad - 6
+    d.text((x, y), c.get("kicker", "").upper(), font=fk, fill=acc + (255,))
+    y += 46
+    for ln in tl:
+        d.text((x, y), ln, font=ftl, fill=(24, 22, 26, 255))
+        y += int(ftl.size * 1.18)
+    if bl:
+        y += 12
+        for ln in bl:
+            d.text((x, y), ln, font=fb, fill=(58, 54, 60, 255))
+            y += 44
+    y += 18
+    d.line([(x, y - 6), (w - pad, y - 6)], fill=(214, 206, 190, 255), width=2)
+    d.text((x, y + 4), c.get("src", ""), font=fs, fill=(118, 110, 100, 255))
+    if a < 1:
+        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
+    cx = (W_ - w) // 2
+    cy = int(c.get("y", 1300) + 60 * (1 - ease))
+    img.alpha_composite(lay, (cx, cy))
+
+
 def do_scene(job):
     sc, prev, a = job
     cfg = json.load(open(a.config))
@@ -199,6 +257,8 @@ def do_scene(job):
             al = lay.getchannel("A").point(lambda v: int(v * (1 - u * u * (3 - 2 * u))))
             lay.putalpha(al)
             img.alpha_composite(lay)
+        for cd in cfg.get("cards", []):
+            draw_card(img, cd, tg)
         if sc["bubble"]:  # bubble kosong = tanpa bubble (plate 3D sudah memuat teksnya)
             CF.draw_bubble_center(img, sc["bubble"], t - .05)
         if cfg.get("bisubs"):

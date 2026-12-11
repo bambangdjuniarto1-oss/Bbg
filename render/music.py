@@ -182,7 +182,7 @@ CHORDS_F = [
 MOTIF_F = [(0, 74), (.5, 77), (1, 81), (2, 79), (2.5, 77), (3, 76),
            (4, 74), (4.5, 72), (5, 74), (6, 77), (6.5, 76), (7, 72)]
 # variasi G (video bisnis media): gaya beda total, groove hip-hop/business ~94 BPM, lihat render_biz()
-VARIANTS = {"O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
+VARIANTS = {"P": "kuasa", "O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
             "E": (CHORDS_E, MOTIF_E), "F": (CHORDS_F, MOTIF_F)}
 
 
@@ -1575,6 +1575,182 @@ def render_cafe(dur, bpm=90.0, marks=(7.10, 15.82, 28.40, 34.95, 45.15, 64.02, 7
     return buf
 
 
+# ================================================================== P: kuasa (sejarah bisnis & kekuasaan, nuansa gamelan)
+KU_MIN = [(38, [50, 53, 57, 62]), (34, [50, 53, 58, 62]), (36, [48, 52, 55, 60]), (33, [49, 52, 57, 61])]   # Dm Bb C A
+KU_DARK = [(38, [50, 53, 57, 62]), (39, [51, 55, 58, 63]), (38, [50, 53, 57, 62]), (37, [49, 53, 56, 61])]  # Dm Eb Dm Db
+KU_WARM = [(41, [53, 57, 60, 64]), (36, [52, 55, 60, 64]), (38, [53, 57, 62, 65]), (34, [53, 58, 62, 65])]  # F C Dm Bb
+KU_BONANG = [74, 77, 79, 81, 79, 77, 74, 72, 74, 77, 81, 84, 81, 79, 77, 74]       # pentatonik minor D (rasa gamelan)
+
+
+def saron(note, dur=.9):
+    """bilah logam gamelan: parsial tak harmonis (1, 2.76, 5.4), serangan keras, peluruhan sedang."""
+    f = midi(note)
+    t = np.arange(int(dur * SR)) / SR
+    x = (np.sin(2 * np.pi * f * t) * np.exp(-t * 3.2) + .45 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 9)
+         + .2 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 18))
+    x += bp(RNG.standard_normal(len(t)), 2000, 7000) * np.exp(-t * 90) * .3
+    return x * .55
+
+
+def bonang(note, dur=1.1):
+    """pencon kecil berpencu: nada bulat + dengung (dua sinus berdekatan), sedikit getar."""
+    f = midi(note)
+    t = np.arange(int(dur * SR)) / SR
+    x = (np.sin(2 * np.pi * f * t) + .6 * np.sin(2 * np.pi * f * 1.004 * t)) * np.exp(-t * 2.6)
+    x += .25 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t * 7)
+    x += bp(RNG.standard_normal(len(t)), 900, 4000) * np.exp(-t * 60) * .25
+    return x * .4
+
+
+def gong(dur=4.0, f=62.0):
+    t = np.arange(int(dur * SR)) / SR
+    x = (np.sin(2 * np.pi * f * t) + .7 * np.sin(2 * np.pi * f * 1.012 * t) + .35 * np.sin(2 * np.pi * f * 2.02 * t)
+         * np.exp(-t * .9) + .2 * np.sin(2 * np.pi * f * 2.97 * t) * np.exp(-t * 1.6))
+    x *= np.exp(-t * .55) * np.minimum(1, t / .012)
+    return np.tanh(x * .9) * .8
+
+
+def kendang(kind="dhe"):
+    """kendang: 'dhe' (rendah, berat), 'tak' (tinggi kering), 'tung' (sedang)."""
+    t = np.arange(int(.45 * SR)) / SR
+    f0, f1, dec = {"dhe": (95, 160, 9), "tak": (420, 520, 40), "tung": (210, 300, 14)}[kind]
+    f = f0 + (f1 - f0) * np.exp(-t * 30)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * dec)
+    x += bp(RNG.standard_normal(len(t)), 600 if kind == "dhe" else 1500, 5000) * np.exp(-t * 70) * (.6 if kind == "tak" else .25)
+    return x * .8
+
+
+def heartbeat():
+    t = np.arange(int(.5 * SR)) / SR
+    one = np.sin(2 * np.pi * (45 + 40 * np.exp(-t * 30)) * t) * np.exp(-t * 16)
+    out = np.zeros(int(.7 * SR))
+    out[:len(one)] += one
+    out[int(.2 * SR):int(.2 * SR) + len(one)] += .7 * one[: len(out) - int(.2 * SR)]
+    return out * .9
+
+
+def render_kuasa(dur, bpm=100.0, marks=(11.15, 23.80, 36.05, 42.45, 50.20, 58.15, 71.70, 77.60), kinds=None):
+    """sejarah bisnis & kekuasaan: intro pagi (bonang lembut, kendang) -> denyut tepung (ostinato saron + kick) ->
+    cengkeh (taiko + gong, strings) -> riset (detak jantung, drone gelap) -> 1998 (hantaman, genderang perang) ->
+    tetap jalan (bangkit) -> pelajaran (hangat mayor) -> CTA (naik) -> penutup (gong)."""
+    beat = 60.0 / bpm
+    L = int((dur + 5) * SR)
+    dry = np.zeros((2, L))
+    syn = np.zeros((2, L))
+    kinds = list(kinds or ["intro", "tepung", "cengkeh", "riset", "crash", "tetap", "lesson", "cta", "outro"])
+    assert len(kinds) == len(marks) + 1
+    bounds = [0.0] + list(marks) + [dur]
+    secs = [(bounds[i], bounds[i + 1], kinds[i]) for i in range(len(kinds))]
+    K, SN, H = kick(), snare(), hat()
+    for s0, s1, kind in secs:
+        prog = (KU_WARM if kind in ("lesson", "cta", "tetap", "outro") else KU_DARK if kind in ("riset", "crash")
+                else KU_MIN)
+        nb = int(np.ceil((s1 - s0) / beat))
+        for bt in range(nb):
+            t0 = s0 + bt * beat
+            if t0 >= s1 - .02:
+                break
+            root, notes = prog[(bt // 4) % 4]
+            bb = bt % 4
+            if bb == 0:
+                bl = min(4 * beat, s1 - t0) + .4
+                lvl = {"intro": .28, "riset": .34, "crash": .5, "lesson": .36, "outro": .3}.get(kind, .42)
+                add(syn, t0, sum(string_ens(n_, bl, 900 if kind in ("intro", "riset") else 1500) for n_ in notes), lvl)
+                add(dry, t0, bass_note(root, bl * .9), .5 if kind not in ("intro",) else .32)
+            if kind == "intro":
+                add(syn, t0, bonang(KU_BONANG[bt % 16], 1.0), .5, -.3 + .6 * (bt % 2))
+                add(syn, t0 + beat / 2, bonang(KU_BONANG[(bt + 5) % 16] - 12, .8), .28, .3)
+                if bb in (0, 3):
+                    add(dry, t0, kendang("dhe"), .55)
+                add(dry, t0 + beat * .75, kendang("tak"), .3, .25)
+                if bt >= nb - 4 and bb == 0:
+                    add(dry, t0, taiko(.7), .6)
+                continue
+            if kind in ("tepung", "tetap"):
+                for k in range(2):                                   # ostinato saron 8-an
+                    add(syn, t0 + k * beat / 2, saron(KU_BONANG[(bt * 2 + k) % 16] - 12, .7), .42, -.35 + .7 * k)
+                if bb in (0, 2):
+                    add(dry, t0, K, .75)
+                if bb in (1, 3):
+                    add(dry, t0, kendang("tak"), .5, .2)
+                add(dry, t0 + beat / 2, H, .12, .35)
+                if bb == 2:
+                    add(dry, t0 + beat * .75, kendang("tung"), .4, -.2)
+                if kind == "tetap" and bt % 2 == 0:
+                    add(syn, t0, bell(notes[(bt // 2) % 4] + 24, 1.3), .18, .2)
+                continue
+            if kind == "cengkeh":
+                if bb in (0, 2):
+                    add(dry, t0, taiko(1.0), .75, -.15)
+                if bb == 3:
+                    add(dry, t0 + beat / 2, taiko(.8), .55, .15)
+                add(dry, t0, kendang("dhe" if bb % 2 == 0 else "tung"), .45, .1)
+                add(syn, t0, bonang(KU_BONANG[(bt * 3) % 16], .9), .42, -.3)
+                add(syn, t0 + beat / 2, saron(KU_BONANG[(bt * 3 + 2) % 16], .6), .3, .35)
+                if bt % 8 == 0:
+                    add(dry, t0, gong(3.6), .55)
+                continue
+            if kind == "riset":
+                if bb == 0:
+                    add(dry, t0, heartbeat(), .85)
+                add(dry, t0, tick_clock(), .35, .35)
+                add(dry, t0 + beat / 2, tick_clock(), .2, -.35)
+                if bt % 2 == 0:
+                    add(syn, t0, saron(notes[bt % 4] + 12, 1.0), .22, .2)
+                continue
+            if kind == "crash":
+                if bt == 0:
+                    add(dry, t0, impact(2.8), 1.0)
+                    add(dry, t0, gong(4.5, 55.0), .8)
+                    add(dry, t0, sub808(root - 12, 2.4), .8)
+                    continue
+                if bt < 4:
+                    continue
+                if bb in (0, 2):
+                    add(dry, t0, taiko(1.0), .85, -.15)
+                if bb == 3 or bb == 1:
+                    add(dry, t0 + beat / 2, taiko(.8), .55, .15)
+                add(dry, t0, K, .6)
+                if bb in (1, 3):
+                    add(dry, t0, SN, .45)
+                for k in range(4):
+                    add(dry, t0 + k * beat / 4, H, .08, .3)
+                if bb == 0:
+                    add(syn, t0, brass_stab([n_ for n_ in notes], .5), .45)
+                add(syn, t0, saron(KU_BONANG[(bt * 2) % 16] - 12, .5), .3, -.3)
+                continue
+            if kind in ("lesson", "cta", "outro"):
+                if bb in (0, 2) and kind != "outro":
+                    add(dry, t0, K, .6 if kind == "lesson" else .75)
+                if bb in (1, 3) and kind != "outro":
+                    add(dry, t0, rim() if kind == "lesson" else SN, .45)
+                if kind == "cta":
+                    add(dry, t0 + beat / 2, H, .12, .3)
+                if bt % 2 == 0:
+                    add(syn, t0, piano(DOC_MOTIF[(bt // 2) % 8], 1.8, .85), .45, .1)
+                add(syn, t0, bonang(KU_BONANG[(bt * 2) % 16], .9), .25 if kind != "outro" else .35, -.2)
+                if kind == "outro" and bt == 0:
+                    add(dry, t0, gong(4.0), .7)
+                continue
+        if kind in ("tepung", "cengkeh", "tetap", "lesson", "cta"):
+            add(dry, s0, impact(2.4), .7)
+        if kind in ("intro", "riset", "cta"):
+            rl = min(1.8, s1 - s0 - .2)
+            add(dry, s1 - rl, swell(rl), .9)
+    for s0, s1, kind in secs:
+        if kind in ("riset",):
+            i0, i1 = int(s0 * SR), int(s1 * SR)
+            for ch in range(2):
+                syn[ch, i0:i1] = lp(syn[ch, i0:i1], 1800)
+    buf = dry + reverb(syn, 2.4, .34)
+    buf = buf[:, : int(dur * SR)]
+    fade = int(1.6 * SR)
+    buf[:, -fade:] *= np.linspace(1, 0, fade)
+    buf = np.tanh(buf * 1.1) / np.tanh(1.1)
+    buf /= np.abs(buf).max() / .89
+    return buf
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -1589,6 +1765,11 @@ def main():
         mk = tuple(float(x) for x in os.environ.get("DOC_MARKS", "7.05,20.31,24.65,46.53,60.52,68.31").split(","))
         kd = os.environ.get("DOC_KINDS")
         sf.write(a.out, render_doc(a.dur, a.bpm, mk, kd.split(",") if kd else None).T, SR, subtype="PCM_16")
+        print("wrote", a.out)
+        return
+    if VARIANTS[a.variant] == "kuasa":
+        mk = tuple(float(x) for x in os.environ.get("KU_MARKS", "11.15,23.80,36.05,42.45,50.20,58.15,71.70,77.60").split(","))
+        sf.write(a.out, render_kuasa(a.dur, a.bpm, mk).T, SR, subtype="PCM_16")
         print("wrote", a.out)
         return
     if VARIANTS[a.variant] == "cafe":

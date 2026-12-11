@@ -80,6 +80,7 @@ def main():
     ap.add_argument("outdir")
     ap.add_argument("--tempo", type=float, default=1.18)
     ap.add_argument("--sections", default="")
+    ap.add_argument("--gap", type=float, default=1.0, help="skala lama jeda target (<1 = lebih padat)")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     x, sr = load(a.vo)
@@ -99,6 +100,8 @@ def main():
     saved = 0.0
     for s0, s1 in sil:
         tgt = classify((s0, s1), words, sect)
+        if tgt is not None:
+            tgt *= a.gap
         L = s1 - s0
         if tgt is None or L <= tgt + .03:
             continue

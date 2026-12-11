@@ -1,0 +1,985 @@
+{
+ "scenes": [
+  {
+   "id": "T01",
+   "bubble": "Gorengan **tiap pagi**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T02",
+   "bubble": "Tepungnya dari **1 pabrik**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T03",
+   "bubble": "Pabrik ber-**hak istimewa**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T04",
+   "bubble": "Harus **dekat kekuasaan?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 110
+  },
+  {
+   "id": "T05",
+   "bubble": "1972: impor gandum **lewat Bulog**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T06",
+   "bubble": "Digiling **Bogasari**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T07",
+   "bubble": "Tahun **1994**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T08",
+   "bubble": "**90%** tepung dari 1 perusahaan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 110
+  },
+  {
+   "id": "T09",
+   "bubble": "**Cengkeh** & kretek juga",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T10",
+   "bubble": "Tata niaga **BPPC**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T11",
+   "bubble": "**Rp8.000** vs **Rp5.000**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 90
+  },
+  {
+   "id": "T12",
+   "bubble": "Riset: kabar **Pak Harto sakit**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T13",
+   "bubble": "Saham dekat beliau **jatuh lebih dalam**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 100
+  },
+  {
+   "id": "T14",
+   "bubble": "1998: **kekuasaan berganti**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T15",
+   "bubble": "Lepas **100+ bisnis**, utang **Rp53 T**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T16",
+   "bubble": "Pabriknya **tetap jalan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T17",
+   "bubble": "**Pabrik lain** boleh masuk",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T18",
+   "bubble": "Pangsa turun ke **57%**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 110
+  },
+  {
+   "id": "T19",
+   "bubble": "Koneksi = **cepat besar**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 100
+  },
+  {
+   "id": "T20",
+   "bubble": "Bertahan = **pelanggan + angka sehat**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T21",
+   "bubble": "Nggak perlu **orang dalam**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T22",
+   "bubble": "Catat **tiap rupiah**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 110
+  },
+  {
+   "id": "T23",
+   "bubble": "Template • **link di bio**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 100
+  },
+  {
+   "id": "T24",
+   "bubble": "Pernah **kalah** sama orang dalam?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "T25",
+   "bubble": "**Cerita** di komen",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 100
+  },
+  {
+   "id": "T26",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 32.47,
+   "t1": 33.8,
+   "text": "Rp**8.000**/kg",
+   "sub": "harga dasar cengkeh (Inpres 4/1996)",
+   "style": "gold",
+   "size": 120,
+   "y": 1610
+  },
+  {
+   "t0": 35.24,
+   "t1": 36.0,
+   "text": "Rp**5.000**",
+   "sub": "bagian petani per kilo",
+   "style": "red",
+   "size": 130,
+   "y": 1610
+  },
+  {
+   "t0": 61.92,
+   "t1": 62.8,
+   "text": "**ANGKA SEHAT**",
+   "sub": "catat pemasukan & pengeluaran",
+   "style": "gold",
+   "size": 96,
+   "y": 1610
+  }
+ ],
+ "cards": [
+  {
+   "t0": 11.75,
+   "t1": 13.6,
+   "kicker": "Sejarah · 1972",
+   "title": "Bulog jadi pengimpor tunggal gandum",
+   "body": "Gandum impor digiling Bogasari, bagian grup usaha Salim.",
+   "src": "Sumber: jurnal sejarah UPI; arsip berita",
+   "accent": "#2E5A86",
+   "y": 1440,
+   "title_size": 46
+  },
+  {
+   "t0": 21.3,
+   "t1": 23.7,
+   "kicker": "Data · 1994",
+   "title": "Bogasari kuasai 90,08% pasar tepung terigu",
+   "body": "",
+   "src": "Sumber: ANTARA, “Dominasi terigu Bogasari turun”",
+   "accent": "#B7791F",
+   "y": 1500,
+   "title_size": 46
+  },
+  {
+   "t0": 29.0,
+   "t1": 31.55,
+   "kicker": "Tata niaga cengkeh",
+   "title": "BPPC dipimpin Hutomo Mandala Putra",
+   "body": "Putra bungsu Presiden Soeharto (Tommy Soeharto).",
+   "src": "Sumber: Tirto.id",
+   "accent": "#7A1F28",
+   "y": 1440,
+   "title_size": 46
+  },
+  {
+   "t0": 39.3,
+   "t1": 42.35,
+   "kicker": "Riset · 2001",
+   "title": "Kabar kesehatan Soeharto: saham grup yang dekat jatuh lebih dalam",
+   "body": "",
+   "src": "Fisman (2001), American Economic Review",
+   "accent": "#2E5A86",
+   "y": 1500,
+   "title_size": 42
+  },
+  {
+   "t0": 46.6,
+   "t1": 50.05,
+   "kicker": "Krisis · 1998",
+   "title": "Salim serahkan ±108 perusahaan ke BPPN",
+   "body": "Nilainya Rp52,7 triliun, termasuk BCA.",
+   "src": "Sumber: perjanjian MSAA/JKPS, September 1998",
+   "accent": "#B8322A",
+   "y": 1440,
+   "title_size": 46
+  },
+  {
+   "t0": 57.15,
+   "t1": 58.1,
+   "kicker": "Data · 2008",
+   "title": "Pangsa Bogasari turun ke 57%",
+   "body": "Dari 90,08% pada 1994.",
+   "src": "Sumber: ANTARA",
+   "accent": "#2E8A4E",
+   "y": 1500,
+   "title_size": 46
+  }
+ ],
+ "comments": [
+  {
+   "t": 76.2,
+   "text": "Pernah, tender kalah sama yang kenal orang",
+   "y": 1420
+  },
+  {
+   "t": 76.5,
+   "text": "Pelanggan setia nggak bisa dibeli koneksi",
+   "y": 1570
+  },
+  {
+   "t": 76.8,
+   "text": "Gorengan depan rumah 20 tahun masih jalan",
+   "y": 1720
+  }
+ ],
+ "comment_scene": "T25",
+ "bisubs": [
+  [
+   0,
+   1.847,
+   "**Gorengan** yang kamu beli tiap pagi,",
+   ""
+  ],
+  [
+   1.847,
+   3.625,
+   "tepungnya dulu **hampir semua** digiling",
+   ""
+  ],
+  [
+   3.625,
+   6.578,
+   "**satu pabrik** yang dapat **hak istimewa** dari negara.",
+   ""
+  ],
+  [
+   6.578,
+   9.406,
+   "Jadi, apa bisnis memang harus **dekat kekuasaan**",
+   ""
+  ],
+  [
+   9.406,
+   11.186,
+   "biar bisa jadi **raksasa?**",
+   ""
+  ],
+  [
+   11.186,
+   12.204,
+   "Sejak tahun **72,**",
+   ""
+  ],
+  [
+   12.204,
+   13.723,
+   "gandum cuma boleh diimpor lewat **Bulog,**",
+   ""
+  ],
+  [
+   13.723,
+   14.982,
+   "lalu digiling oleh **Bogasari**",
+   ""
+  ],
+  [
+   14.982,
+   16.723,
+   "milik **Liem Sioe Liong,**",
+   ""
+  ],
+  [
+   16.723,
+   17.88,
+   "**sahabat lama** Pak Harto.",
+   ""
+  ],
+  [
+   17.88,
+   20.269,
+   "Makanya, di tahun **94,**",
+   ""
+  ],
+  [
+   20.269,
+   22.324,
+   "**90%** tepung di negeri ini",
+   ""
+  ],
+  [
+   22.324,
+   23.791,
+   "datang dari **satu perusahaan** itu.",
+   ""
+  ],
+  [
+   23.791,
+   25.111,
+   "**Cengkeh** di rokok **kretek**",
+   ""
+  ],
+  [
+   25.111,
+   26.74,
+   "yang diisap bapak-bapak di **pos ronda**",
+   ""
+  ],
+  [
+   26.74,
+   27.444,
+   "juga begitu,",
+   ""
+  ],
+  [
+   27.444,
+   29.518,
+   "karena tataniaganya dipegang **BPPC**",
+   ""
+  ],
+  [
+   29.518,
+   31.684,
+   "yang dipimpin **putra bungsu presiden.**",
+   ""
+  ],
+  [
+   31.684,
+   33.795,
+   "Harga dasarnya **8.000** sekilo,",
+   ""
+  ],
+  [
+   33.795,
+   36.081,
+   "tapi petani cuma kebagian **5.000.**",
+   ""
+  ],
+  [
+   36.081,
+   37.359,
+   "**Riset** ekonomi bahkan menemukan,",
+   ""
+  ],
+  [
+   37.359,
+   39.23,
+   "setiap ada kabar Pak Harto **sakit,**",
+   ""
+  ],
+  [
+   39.23,
+   40.656,
+   "saham perusahaan yang **dekat** dengan beliau",
+   ""
+  ],
+  [
+   40.656,
+   42.474,
+   "**jatuh lebih dalam** dibanding yang lain.",
+   ""
+  ],
+  [
+   42.474,
+   43.511,
+   "Tapi di tahun **98**",
+   ""
+  ],
+  [
+   43.511,
+   44.808,
+   "**kekuasaan berganti,**",
+   ""
+  ],
+  [
+   44.808,
+   46.011,
+   "dan **Salim** harus melepas",
+   ""
+  ],
+  [
+   46.011,
+   47.289,
+   "lebih dari **100 bisnis**",
+   ""
+  ],
+  [
+   47.289,
+   49.193,
+   "untuk menutup utang **53 triliun,**",
+   ""
+  ],
+  [
+   49.193,
+   50.244,
+   "termasuk **BCA.**",
+   ""
+  ],
+  [
+   50.244,
+   51.207,
+   "Pabrik tepungnya **tetap jalan,**",
+   ""
+  ],
+  [
+   51.207,
+   52.984,
+   "karena tukang gorengan **tetap butuh tepung,**",
+   ""
+  ],
+  [
+   52.984,
+   54.187,
+   "siapa pun presidennya.",
+   ""
+  ],
+  [
+   54.187,
+   56.177,
+   "Bedanya, setelah **pabrik lain** boleh masuk,",
+   ""
+  ],
+  [
+   56.177,
+   58.158,
+   "pangsanya turun jadi **57%.**",
+   ""
+  ],
+  [
+   58.158,
+   60.124,
+   "Artinya, **koneksi** memang bikin **cepat besar,**",
+   ""
+  ],
+  [
+   60.124,
+   61.236,
+   "tapi yang bikin **bertahan** itu",
+   ""
+  ],
+  [
+   61.236,
+   62.846,
+   "**pelanggan** dan **angka yang sehat.**",
+   ""
+  ],
+  [
+   62.846,
+   64.679,
+   "Kamu **nggak perlu** kenal orang istana,",
+   ""
+  ],
+  [
+   64.679,
+   65.753,
+   "cukup mulai dari **nyatet**",
+   ""
+  ],
+  [
+   65.753,
+   68.077,
+   "tiap rupiah yang **masuk** dan **keluar.**",
+   ""
+  ],
+  [
+   68.077,
+   69.401,
+   "Template **Finance Business Tracker-nya**",
+   ""
+  ],
+  [
+   69.401,
+   71.729,
+   "udah aku siapin di **link bio.**",
+   ""
+  ],
+  [
+   71.729,
+   72.965,
+   "Kamu yang punya usaha,",
+   ""
+  ],
+  [
+   72.965,
+   74.207,
+   "pernah nggak ngerasa **kalah**",
+   ""
+  ],
+  [
+   74.207,
+   75.774,
+   "sama yang punya **orang dalam?**",
+   ""
+  ],
+  [
+   75.774,
+   76.441,
+   "**Cerita** di komen,",
+   ""
+  ],
+  [
+   76.441,
+   77.634,
+   "aku baca **satu-satu.**",
+   ""
+  ],
+  [
+   77.634,
+   79.372,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.08,
+    1.3
+   ],
+   [
+    3.7,
+    1.3
+   ],
+   [
+    4.86,
+    1.3
+   ],
+   [
+    8.4,
+    0.9
+   ],
+   [
+    10.34,
+    1.3
+   ],
+   [
+    11.6,
+    1.3
+   ],
+   [
+    13.12,
+    0.9
+   ],
+   [
+    14.52,
+    1.3
+   ],
+   [
+    17.2,
+    0.9
+   ],
+   [
+    19.12,
+    1.3
+   ],
+   [
+    20.36,
+    1.3
+   ],
+   [
+    23.0,
+    0.9
+   ],
+   [
+    23.88,
+    1.3
+   ],
+   [
+    26.82,
+    0.9
+   ],
+   [
+    28.93,
+    1.3
+   ],
+   [
+    30.3,
+    0.9
+   ],
+   [
+    32.5,
+    1.3
+   ],
+   [
+    35.27,
+    1.3
+   ],
+   [
+    35.6,
+    0.9
+   ],
+   [
+    38.42,
+    1.3
+   ],
+   [
+    41.05,
+    1.3
+   ],
+   [
+    43.02,
+    1.3
+   ],
+   [
+    44.18,
+    0.9
+   ],
+   [
+    45.18,
+    0.9
+   ],
+   [
+    46.55,
+    1.3
+   ],
+   [
+    48.22,
+    1.3
+   ],
+   [
+    49.6,
+    1.3
+   ],
+   [
+    50.78,
+    0.9
+   ],
+   [
+    52.85,
+    0.9
+   ],
+   [
+    55.16,
+    1.3
+   ],
+   [
+    56.6,
+    0.9
+   ],
+   [
+    57.07,
+    1.3
+   ],
+   [
+    58.99,
+    0.9
+   ],
+   [
+    59.64,
+    1.3
+   ],
+   [
+    60.68,
+    1.3
+   ],
+   [
+    61.94,
+    0.9
+   ],
+   [
+    63.12,
+    0.9
+   ],
+   [
+    64.05,
+    1.3
+   ],
+   [
+    65.45,
+    0.9
+   ],
+   [
+    66.82,
+    0.9
+   ],
+   [
+    67.53,
+    0.9
+   ],
+   [
+    68.47,
+    0.9
+   ],
+   [
+    70.92,
+    1.3
+   ],
+   [
+    73.93,
+    1.3
+   ],
+   [
+    74.9,
+    0.9
+   ],
+   [
+    75.85,
+    0.9
+   ]
+  ],
+  "flash": [
+   [
+    0.08,
+    0.22,
+    "w"
+   ],
+   [
+    3.7,
+    0.22,
+    "w"
+   ],
+   [
+    4.86,
+    0.22,
+    "w"
+   ],
+   [
+    10.34,
+    0.22,
+    "w"
+   ],
+   [
+    11.6,
+    0.22,
+    "w"
+   ],
+   [
+    13.12,
+    0.15,
+    "r"
+   ],
+   [
+    14.52,
+    0.22,
+    "w"
+   ],
+   [
+    19.12,
+    0.22,
+    "w"
+   ],
+   [
+    20.36,
+    0.22,
+    "w"
+   ],
+   [
+    23.88,
+    0.22,
+    "w"
+   ],
+   [
+    28.93,
+    0.22,
+    "w"
+   ],
+   [
+    32.5,
+    0.22,
+    "w"
+   ],
+   [
+    35.27,
+    0.22,
+    "w"
+   ],
+   [
+    35.6,
+    0.15,
+    "r"
+   ],
+   [
+    38.42,
+    0.22,
+    "r"
+   ],
+   [
+    41.05,
+    0.22,
+    "r"
+   ],
+   [
+    43.02,
+    0.22,
+    "w"
+   ],
+   [
+    44.18,
+    0.15,
+    "r"
+   ],
+   [
+    46.55,
+    0.22,
+    "r"
+   ],
+   [
+    48.22,
+    0.22,
+    "w"
+   ],
+   [
+    49.6,
+    0.22,
+    "w"
+   ],
+   [
+    55.16,
+    0.22,
+    "w"
+   ],
+   [
+    56.6,
+    0.15,
+    "r"
+   ],
+   [
+    57.07,
+    0.22,
+    "w"
+   ],
+   [
+    59.64,
+    0.22,
+    "w"
+   ],
+   [
+    60.68,
+    0.22,
+    "w"
+   ],
+   [
+    63.12,
+    0.15,
+    "r"
+   ],
+   [
+    64.05,
+    0.22,
+    "r"
+   ],
+   [
+    70.92,
+    0.22,
+    "w"
+   ],
+   [
+    73.93,
+    0.22,
+    "r"
+   ]
+  ],
+  "chroma": [
+   [
+    38.42,
+    0.3
+   ],
+   [
+    41.05,
+    0.3
+   ],
+   [
+    44.18,
+    0.35
+   ],
+   [
+    46.55,
+    0.3
+   ],
+   [
+    64.05,
+    0.3
+   ],
+   [
+    73.93,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
