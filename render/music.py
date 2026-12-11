@@ -1769,7 +1769,8 @@ def main():
         return
     if VARIANTS[a.variant] == "kuasa":
         mk = tuple(float(x) for x in os.environ.get("KU_MARKS", "11.15,23.80,36.05,42.45,50.20,58.15,71.70,77.60").split(","))
-        sf.write(a.out, render_kuasa(a.dur, a.bpm, mk).T, SR, subtype="PCM_16")
+        kd = os.environ.get("KU_KINDS")                     # urutan bagian khusus (opsional), mis. untuk video lain
+        sf.write(a.out, render_kuasa(a.dur, a.bpm, mk, kd.split(",") if kd else None).T, SR, subtype="PCM_16")
         print("wrote", a.out)
         return
     if VARIANTS[a.variant] == "cafe":

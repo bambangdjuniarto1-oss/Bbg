@@ -1,0 +1,889 @@
+{
+ "scenes": [
+  {
+   "id": "B01",
+   "bubble": "Gaji **bupati** kamu",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B02",
+   "bubble": "Gaji + tunjangan **Rp5,8 jt/bulan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B03",
+   "bubble": "Ongkos jadi bupati **Rp30 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B04",
+   "bubble": "Sisanya **siapa yang bayar?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B05",
+   "bubble": "5 tahun ≈ **Rp350 juta**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B06",
+   "bubble": "**Balik modal** dari gaji?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B07",
+   "bubble": "Butuh **400+ tahun**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B08",
+   "bubble": "Bukan dari **kantong sendiri**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B09",
+   "bubble": "**82%** calon punya donatur",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B10",
+   "bubble": "Rata-rata **pengusaha setempat**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "shift_y": 130
+  },
+  {
+   "id": "B11",
+   "bubble": "Sponsor **nggak cuma-cuma**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B12",
+   "bubble": "Imbalannya **proyek & izin**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "shift_y": 60
+  },
+  {
+   "id": "B13",
+   "bubble": "Dibayar dari **APBD**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B14",
+   "bubble": "Isinya **pajak kamu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B15",
+   "bubble": "Senayan **lebih terang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "shift_y": 40
+  },
+  {
+   "id": "B16",
+   "bubble": "**354 dari 580** anggota DPR",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B17",
+   "bubble": "Pengusaha **jadi penguasa**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "shift_y": 90
+  },
+  {
+   "id": "B18",
+   "bubble": "Buat kamu yang **punya usaha**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B19",
+   "bubble": "Modal **nuntut balik**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B20",
+   "bubble": "Hitung **kapan balik modal**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B21",
+   "bubble": "Template • **link di bio**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B22",
+   "bubble": "**Berani nolak** sponsor?",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "B23",
+   "bubble": "**Cerita** di komen",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "B24",
+   "bubble": "Next: ongkos jadi **anggota DPR**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "shift_y": 40
+  },
+  {
+   "id": "B25",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 15.4,
+   "t1": 17.1,
+   "text": "Rp**352,8** JUTA",
+   "sub": "Rp5,88 jt x 60 bulan",
+   "style": "gold",
+   "size": 112,
+   "y": 1610
+  },
+  {
+   "t0": 21.45,
+   "t1": 23.15,
+   "text": "± **425** TAHUN",
+   "sub": "Rp30 M ÷ Rp70,56 jt per tahun",
+   "style": "red",
+   "size": 120,
+   "y": 1610
+  },
+  {
+   "t0": 63.45,
+   "t1": 64.9,
+   "text": "**MODAL BALIK?**",
+   "sub": "uang, waktu, juga utang budi",
+   "style": "gold",
+   "size": 96,
+   "y": 1610
+  }
+ ],
+ "cards": [
+  {
+   "t0": 2.0,
+   "t1": 5.85,
+   "kicker": "Aturan gaji kepala daerah",
+   "title": "Gaji pokok Rp2,1 jt + tunjangan jabatan Rp3,78 jt",
+   "body": "Total Rp5,88 juta per bulan, di luar biaya penunjang operasional.",
+   "src": "Sumber: PP 59/2000 & Keppres 68/2001",
+   "accent": "#2E5A86",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 6.5,
+   "t1": 9.55,
+   "kicker": "Kajian Litbang Kemendagri",
+   "title": "Ongkos jadi bupati/wali kota ± Rp20–30 miliar",
+   "body": "Dikutip KPK dalam materi pendidikan antikorupsi politik.",
+   "src": "Sumber: ACLC KPK",
+   "accent": "#B8322A",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 27.8,
+   "t1": 32.45,
+   "kicker": "Survei KPK · 2018",
+   "title": "82,3% calon kepala daerah mengaku punya donatur",
+   "body": "Donatur kebanyakan pengusaha.",
+   "src": "Sumber: KPK, dikutip Bisnis.com (2020)",
+   "accent": "#B7791F",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 38.0,
+   "t1": 40.6,
+   "kicker": "Survei KPK · 2018",
+   "title": "Donatur berharap: izin dipermudah 95,4%, ikut tender proyek 90,7%",
+   "body": "",
+   "src": "Sumber: KPK, dikutip iNews & Bisnis.com (2020)",
+   "accent": "#7A1F28",
+   "y": 1480,
+   "title_size": 40
+  },
+  {
+   "t0": 50.75,
+   "t1": 53.55,
+   "kicker": "ICW · Oktober 2024",
+   "title": "354 dari 580 anggota DPR 2024–2029 terafiliasi bisnis",
+   "body": "Sekitar 61% kursi.",
+   "src": "Sumber: ICW, dikutip Kontan & Bisnis.com",
+   "accent": "#2E8A4E",
+   "y": 1460,
+   "title_size": 42
+  }
+ ],
+ "comments": [
+  {
+   "t": 79.72,
+   "text": "Jujur, susah nolak",
+   "y": 1420,
+   "cps": 40
+  },
+  {
+   "t": 79.92,
+   "text": "Modal sendiri aja deh",
+   "y": 1570,
+   "cps": 40
+  },
+  {
+   "t": 80.12,
+   "text": "Ditunggu video DPR!",
+   "y": 1720,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "B23",
+ "bisubs": [
+  [
+   0,
+   1.6,
+   "**Gaji bupati** di daerah kamu,",
+   ""
+  ],
+  [
+   1.6,
+   3.28,
+   "kalau dijumlah sama **tunjangan jabatannya,**",
+   ""
+  ],
+  [
+   3.28,
+   5.9,
+   "cuma **5,8 juta** sebulan.",
+   ""
+  ],
+  [
+   5.9,
+   7.68,
+   "Padahal, **ongkos** buat jadi bupati",
+   ""
+  ],
+  [
+   7.68,
+   9.6,
+   "bisa sampai **30 miliar.**",
+   ""
+  ],
+  [
+   9.6,
+   12.2,
+   "Terus, **sisanya** siapa yang **bayar?**",
+   ""
+  ],
+  [
+   12.2,
+   13.12,
+   "**5 tahun** menjabat,",
+   ""
+  ],
+  [
+   13.12,
+   14.48,
+   "gaji plus tunjangan jabatannya",
+   ""
+  ],
+  [
+   14.48,
+   17.14,
+   "terkumpul sekitar **350 juta.**",
+   ""
+  ],
+  [
+   17.14,
+   18.16,
+   "Kalau mau **balik modal,**",
+   ""
+  ],
+  [
+   18.16,
+   19.88,
+   "**30 miliar** cuma dari gaji",
+   ""
+  ],
+  [
+   19.88,
+   22.95,
+   "butuh lebih dari **400 tahun.**",
+   ""
+  ],
+  [
+   23.2,
+   25.4,
+   "**Uang sebanyak itu,**",
+   ""
+  ],
+  [
+   25.4,
+   27.3,
+   "jelas nggak semua dari **kantong sendiri.**",
+   ""
+  ],
+  [
+   27.3,
+   30.36,
+   "**Survei KPK** menemukan **82%**",
+   ""
+  ],
+  [
+   30.36,
+   32.52,
+   "calon kepala daerah mengaku **punya donatur**",
+   ""
+  ],
+  [
+   32.52,
+   35.04,
+   "dan rata-rata **pengusaha setempat.**",
+   ""
+  ],
+  [
+   35.04,
+   37.6,
+   "**Sponsor** itu nggak nyumbang **cuma-cuma.**",
+   ""
+  ],
+  [
+   37.6,
+   38.76,
+   "Kata pimpinan **KPK,**",
+   ""
+  ],
+  [
+   38.76,
+   40.6,
+   "imbalannya biasanya **proyek** dan **izin,**",
+   ""
+  ],
+  [
+   40.6,
+   42.4,
+   "padahal proyek itu dibayar dari **APBD**",
+   ""
+  ],
+  [
+   42.4,
+   44.4,
+   "yang isinya juga **pajak kamu.**",
+   ""
+  ],
+  [
+   44.4,
+   47.56,
+   "Di **Senayan,** hubungannya malah **lebih terang.**",
+   ""
+  ],
+  [
+   47.56,
+   48.26,
+   "**ICW** mencatat",
+   ""
+  ],
+  [
+   48.26,
+   52.46,
+   "**354** dari **580** anggota DPR",
+   ""
+  ],
+  [
+   52.46,
+   53.56,
+   "**terafiliasi bisnis.**",
+   ""
+  ],
+  [
+   53.56,
+   54.98,
+   "Jadi banyak **pengusaha**",
+   ""
+  ],
+  [
+   54.98,
+   56.76,
+   "yang nggak cuma **membiayai penguasa,**",
+   ""
+  ],
+  [
+   56.76,
+   59.18,
+   "tapi **sekalian jadi penguasa.**",
+   ""
+  ],
+  [
+   59.18,
+   60.4,
+   "Buat kamu yang **punya usaha,**",
+   ""
+  ],
+  [
+   60.4,
+   61.86,
+   "**pelajarannya** sederhana.",
+   ""
+  ],
+  [
+   61.86,
+   62.9,
+   "Setiap **modal** yang keluar",
+   ""
+  ],
+  [
+   62.9,
+   64.1,
+   "pasti **nuntut balik,**",
+   ""
+  ],
+  [
+   64.1,
+   65.94,
+   "termasuk **modal politik.**",
+   ""
+  ],
+  [
+   65.94,
+   67.32,
+   "Jadi biasakan **ngitung kapan**",
+   ""
+  ],
+  [
+   67.32,
+   69.84,
+   "tiap rupiah di bisnismu **balik modal.**",
+   ""
+  ],
+  [
+   69.84,
+   71.78,
+   "Template **Finance Business Tracker-nya**",
+   ""
+  ],
+  [
+   71.78,
+   74.27,
+   "udah aku siapin di **link bio.**",
+   ""
+  ],
+  [
+   74.66,
+   75.58,
+   "Jujur aja,",
+   ""
+  ],
+  [
+   75.58,
+   77.58,
+   "kalau kamu yang **dibiayai 30 miliar,**",
+   ""
+  ],
+  [
+   77.58,
+   79.58,
+   "kamu **berani nolak** permintaan sponsor?",
+   ""
+  ],
+  [
+   79.58,
+   80.26,
+   "**Cerita** di komen,",
+   ""
+  ],
+  [
+   80.26,
+   81.18,
+   "aku baca **satu-satu.**",
+   ""
+  ],
+  [
+   81.18,
+   83.22,
+   "**Video berikutnya** aku hitung",
+   ""
+  ],
+  [
+   83.22,
+   86.56,
+   "**ongkos jadi anggota DPR.**",
+   ""
+  ],
+  [
+   86.56,
+   88.96,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.5,
+    0.9
+   ],
+   [
+    3.66,
+    1.3
+   ],
+   [
+    4.86,
+    0.9
+   ],
+   [
+    8.17,
+    1.3
+   ],
+   [
+    10.85,
+    1.3
+   ],
+   [
+    10.86,
+    1.3
+   ],
+   [
+    12.3,
+    0.9
+   ],
+   [
+    15.36,
+    1.3
+   ],
+   [
+    18.22,
+    1.3
+   ],
+   [
+    18.98,
+    0.9
+   ],
+   [
+    19.45,
+    0.9
+   ],
+   [
+    21.0,
+    0.9
+   ],
+   [
+    21.42,
+    1.3
+   ],
+   [
+    25.48,
+    1.3
+   ],
+   [
+    26.6,
+    0.9
+   ],
+   [
+    29.1,
+    1.3
+   ],
+   [
+    32.12,
+    0.9
+   ],
+   [
+    33.4,
+    0.9
+   ],
+   [
+    36.45,
+    1.3
+   ],
+   [
+    39.66,
+    1.3
+   ],
+   [
+    40.16,
+    0.9
+   ],
+   [
+    42.02,
+    1.3
+   ],
+   [
+    43.2,
+    1.3
+   ],
+   [
+    46.64,
+    1.3
+   ],
+   [
+    48.34,
+    1.3
+   ],
+   [
+    50.66,
+    1.3
+   ],
+   [
+    52.54,
+    0.9
+   ],
+   [
+    56.94,
+    1.3
+   ],
+   [
+    60.48,
+    0.9
+   ],
+   [
+    63.42,
+    1.3
+   ],
+   [
+    64.64,
+    0.9
+   ],
+   [
+    66.2,
+    0.9
+   ],
+   [
+    68.6,
+    1.3
+   ],
+   [
+    70.3,
+    0.9
+   ],
+   [
+    73.3,
+    1.3
+   ],
+   [
+    76.6,
+    1.3
+   ],
+   [
+    78.1,
+    1.3
+   ],
+   [
+    79.68,
+    0.9
+   ],
+   [
+    83.3,
+    0.9
+   ],
+   [
+    84.4,
+    1.3
+   ]
+  ],
+  "flash": [
+   [
+    3.66,
+    0.22,
+    "w"
+   ],
+   [
+    8.17,
+    0.22,
+    "r"
+   ],
+   [
+    10.85,
+    0.22,
+    "r"
+   ],
+   [
+    10.86,
+    0.22,
+    "r"
+   ],
+   [
+    15.36,
+    0.22,
+    "w"
+   ],
+   [
+    18.22,
+    0.22,
+    "w"
+   ],
+   [
+    21.42,
+    0.22,
+    "w"
+   ],
+   [
+    25.48,
+    0.22,
+    "r"
+   ],
+   [
+    29.1,
+    0.22,
+    "w"
+   ],
+   [
+    36.45,
+    0.22,
+    "r"
+   ],
+   [
+    39.66,
+    0.22,
+    "w"
+   ],
+   [
+    42.02,
+    0.22,
+    "r"
+   ],
+   [
+    43.2,
+    0.22,
+    "r"
+   ],
+   [
+    46.64,
+    0.22,
+    "w"
+   ],
+   [
+    48.34,
+    0.22,
+    "w"
+   ],
+   [
+    50.66,
+    0.22,
+    "w"
+   ],
+   [
+    56.94,
+    0.22,
+    "r"
+   ],
+   [
+    63.42,
+    0.22,
+    "w"
+   ],
+   [
+    68.6,
+    0.22,
+    "w"
+   ],
+   [
+    73.3,
+    0.22,
+    "w"
+   ],
+   [
+    76.6,
+    0.22,
+    "w"
+   ],
+   [
+    78.1,
+    0.22,
+    "r"
+   ],
+   [
+    84.4,
+    0.22,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    10.85,
+    0.3
+   ],
+   [
+    21.42,
+    0.3
+   ],
+   [
+    36.45,
+    0.3
+   ],
+   [
+    43.2,
+    0.35
+   ],
+   [
+    56.94,
+    0.35
+   ],
+   [
+    78.1,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
