@@ -163,7 +163,7 @@ CHROMA = [(10.85, .3), (21.42, .3), (36.45, .3), (43.2, .35), (56.94, .35), (78.
 PALE = [0, 0, "NONE"]
 
 # geser frame 3D ke bawah (px @1920) agar pelat/pin di atas tidak tertutup bubble
-SHIFT = {"B10": 130, "B12": 60, "B17": 90, "B15": 40, "B24": 40}
+SHIFT = {"B04": 110, "B10": 130, "B12": 60, "B17": 90, "B15": 40, "B24": 40}
 
 scenes = []
 for sid, bub in S:

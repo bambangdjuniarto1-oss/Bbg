@@ -26,7 +26,8 @@
    "bubble": "Sisanya **siapa yang bayar?**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 110
   },
   {
    "id": "B05",
