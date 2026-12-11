@@ -248,15 +248,16 @@ def draw_comment(img, c, tg):
     d.text((136, 26), "kamu", font=fn, fill=(20, 18, 28))
     d.text((136 + fn.getlength("kamu ") + 4, 29), "· baru saja", font=fm, fill=(140, 136, 150))
     n = len(c["text"])
-    k = min(n, int(max(0, t_in - .1) / .05))
+    ch = 1 / c.get("cps", 20)  # detik per huruf (default 20 huruf/detik)
+    k = min(n, int(max(0, t_in - .1) / ch))
     txt = c["text"][:k]
     d.text((136, 66), txt, font=ft, fill=(20, 18, 28))
     if k < n and int(t_in * 6) % 2 == 0:
         x = 136 + ft.getlength(txt) + 4
         d.rectangle([x, 74, x + 4, 120], fill=(255, 63, 164))
     hx, hy = w - 76, 52
-    liked = t_in > .1 + n * .05 + .25
-    hs = 1.0 + (.35 * math.exp(-(t_in - (.1 + n * .05 + .25)) * 8) if liked else 0)
+    liked = t_in > .1 + n * ch + .25
+    hs = 1.0 + (.35 * math.exp(-(t_in - (.1 + n * ch + .25)) * 8) if liked else 0)
     r = 16 * hs
     pts = []
     for i in range(40):

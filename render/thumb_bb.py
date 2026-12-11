@@ -117,7 +117,7 @@ SPEC = {
                    tile_glob=["kcf/out/K0[14589]/frames/00[4-6]0.png", "kcf/out/K1[12]/frames/00[4-6]0.png",
                               "kcf/out/K2[1]/frames/0[01][0-9]0.png"],
                    title="Es Kopi Rp20.000 vs Gaji Baristanya", foot="Bedah Bisnis", accent="#D9822B", bg="#1E120B"),
-    "tpg": dict(label="ONE MILL'S SHARE OF INDONESIA'S FLOUR, 1994", hero="90%", hero_size=250,
+    "tpg": dict(label="ONE MILL'S FLOUR SHARE, 1994", hero="90%", hero_size=250,
                 card_imgs=["tpg/out/T08/frames/0100.png", "tpg/out/T01/frames/0060.png"],
                 tile_glob=["tpg/out/T0[1569]/frames/00[4-6]0.png", "tpg/out/T1[0256]/frames/00[4-6]0.png",
                            "tpg/out/T2[01]/frames/00[4-6]0.png"],

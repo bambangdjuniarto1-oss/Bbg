@@ -155,9 +155,9 @@ CARDS = [
          "Sumber: ANTARA", "#2E8A4E", 1500),
 ]
 
-COMMENTS = [dict(t=76.2, text="Pernah, tender kalah sama yang kenal orang", y=1420),
-            dict(t=76.5, text="Pelanggan setia nggak bisa dibeli koneksi", y=1570),
-            dict(t=76.8, text="Gorengan depan rumah 20 tahun masih jalan", y=1720)]
+COMMENTS = [dict(t=75.8, text="Kalah tender sama ordal", y=1420, cps=32),
+            dict(t=76.05, text="Pelanggan > koneksi", y=1570, cps=32),
+            dict(t=76.3, text="Langganan bikin awet", y=1720, cps=32)]
 
 KEYS = sorted({float(x) for x in re.findall(r"stamp_in\([^\n]*?fr\(sid, ([\d.]+)\)", src)})
 BIG = {0.08, 3.7, 4.86, 10.34, 11.6, 14.52, 19.12, 20.36, 23.88, 28.93, 32.5, 35.27, 38.42, 41.05, 43.02, 46.55,
@@ -169,8 +169,9 @@ CHROMA = [(38.42, .3), (41.05, .3), (44.18, .35), (46.55, .3), (64.05, .3), (73.
 PALE = [0, 0, "NONE"]
 
 # geser frame 3D ke bawah (px @1920) agar pelat judul di atas tidak tertutup bubble
-SHIFT = {"T04": 110, "T08": 110, "T11": 90, "T13": 100, "T18": 110, "T19": 100, "T22": 110, "T23": 100,
-         "T25": 100}
+SHIFT = {"T01": 110, "T02": 120, "T03": 60, "T04": 130, "T05": 140, "T06": 120, "T07": 90, "T08": 110,
+         "T09": 140, "T11": 90, "T12": 230, "T13": 100, "T14": 145, "T15": 80, "T16": 190, "T17": 40,
+         "T18": 110, "T19": 100, "T20": 200, "T21": 100, "T22": 110, "T23": 100, "T24": 240, "T25": 110}
 
 scenes = []
 for sid, bub in S:

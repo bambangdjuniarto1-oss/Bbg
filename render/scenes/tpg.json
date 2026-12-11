@@ -5,21 +5,24 @@
    "bubble": "Gorengan **tiap pagi**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 110
   },
   {
    "id": "T02",
    "bubble": "Tepungnya dari **1 pabrik**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 120
   },
   {
    "id": "T03",
    "bubble": "Pabrik ber-**hak istimewa**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 60
   },
   {
    "id": "T04",
@@ -27,28 +30,31 @@
    "labels": [],
    "tilt": 0,
    "theme": "neon",
-   "shift_y": 110
+   "shift_y": 130
   },
   {
    "id": "T05",
    "bubble": "1972: impor gandum **lewat Bulog**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 140
   },
   {
    "id": "T06",
    "bubble": "Digiling **Bogasari**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 120
   },
   {
    "id": "T07",
    "bubble": "Tahun **1994**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 90
   },
   {
    "id": "T08",
@@ -63,7 +69,8 @@
    "bubble": "**Cengkeh** & kretek juga",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 140
   },
   {
    "id": "T10",
@@ -85,7 +92,8 @@
    "bubble": "Riset: kabar **Pak Harto sakit**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 230
   },
   {
    "id": "T13",
@@ -100,28 +108,32 @@
    "bubble": "1998: **kekuasaan berganti**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 145
   },
   {
    "id": "T15",
    "bubble": "Lepas **100+ bisnis**, utang **Rp53 T**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 80
   },
   {
    "id": "T16",
    "bubble": "Pabriknya **tetap jalan**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 190
   },
   {
    "id": "T17",
    "bubble": "**Pabrik lain** boleh masuk",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 40
   },
   {
    "id": "T18",
@@ -144,14 +156,16 @@
    "bubble": "Bertahan = **pelanggan + angka sehat**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 200
   },
   {
    "id": "T21",
    "bubble": "Nggak perlu **orang dalam**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 100
   },
   {
    "id": "T22",
@@ -174,7 +188,8 @@
    "bubble": "Pernah **kalah** sama orang dalam?",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 240
   },
   {
    "id": "T25",
@@ -182,7 +197,7 @@
    "labels": [],
    "tilt": 0,
    "theme": "neon",
-   "shift_y": 100
+   "shift_y": 110
   },
   {
    "id": "T26",
@@ -292,19 +307,22 @@
  ],
  "comments": [
   {
-   "t": 76.2,
-   "text": "Pernah, tender kalah sama yang kenal orang",
-   "y": 1420
+   "t": 75.8,
+   "text": "Kalah tender sama ordal",
+   "y": 1420,
+   "cps": 32
   },
   {
-   "t": 76.5,
-   "text": "Pelanggan setia nggak bisa dibeli koneksi",
-   "y": 1570
+   "t": 76.05,
+   "text": "Pelanggan > koneksi",
+   "y": 1570,
+   "cps": 32
   },
   {
-   "t": 76.8,
-   "text": "Gorengan depan rumah 20 tahun masih jalan",
-   "y": 1720
+   "t": 76.3,
+   "text": "Langganan bikin awet",
+   "y": 1720,
+   "cps": 32
   }
  ],
  "comment_scene": "T25",
