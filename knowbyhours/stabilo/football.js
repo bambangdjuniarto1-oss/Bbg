@@ -232,6 +232,30 @@ const L = {
             ${it[3] ? `<div style="flex:none;font:700 18px/1.2 Archivo;letter-spacing:.08em;color:${T.tint};text-align:right;max-width:170px;text-transform:uppercase">${it[3]}</div>` : ''}</div>`).join('')}</div>`
     + src(s.src, bottom(tall)) + swipe(bottom(tall)),
 
+  // Daftar nilai pasar. rows: [{name, crest:'KODE' (opsional), sub (opsional), chg:'+€20M'|'-€5M'|'-', val:'€200M'}]
+  // cols: ['PLAYER','CHANGE','NEW VALUE']; hi: index baris yang di-highlight. Naik = hijau, turun = merah.
+  values: (s, tall) => {
+    const n = s.rows.length, RH = Math.min(tall ? 108 : 88, Math.floor((tall ? 1040 : 760) / n)), up = '#3DDC97', dn = '#FF5A6E';
+    const cols = s.cols || ['PLAYER', 'CHANGE', 'NEW VALUE'];
+    const row = (r, i) => {
+      const hi = (s.hi || []).includes(i), c = String(r.chg || '-'), col = c.startsWith('+') ? up : c.startsWith('-') && c !== '-' ? dn : T.tint;
+      const arrow = c.startsWith('+') ? '▲ ' : c.startsWith('-') && c !== '-' ? '▼ ' : '';
+      return `<div style="display:flex;align-items:center;height:${RH - 10}px;margin-bottom:10px;padding:0 22px;background:${hi ? Y : 'rgba(0,0,0,.30)'};border-left:6px solid ${hi ? K : col}">
+        ${s.rank ? `<span class="anton" style="width:46px;font-size:${Math.round(RH * .36)}px;color:${hi ? K : T.tint}">${i + 1}</span>` : ''}
+        ${r.crest ? `<div style="margin-right:16px">${badge(r.crest, Math.round(RH * .56))}</div>` : ''}
+        <div style="flex:1;min-width:0"><div class="anton" style="font-size:${Math.round(RH * .40)}px;line-height:1.05;color:${hi ? K : W};white-space:nowrap">${r.name || team(r.crest).name}</div>
+          ${r.sub ? `<div style="font:700 ${Math.round(RH * .17)}px/1.2 Archivo;letter-spacing:.1em;color:${hi ? K : T.tint};opacity:.85;text-transform:uppercase">${r.sub}</div>` : ''}</div>
+        <div style="width:190px;text-align:right;font:800 ${Math.round(RH * .28)}px/1 Archivo;color:${hi ? K : col}">${arrow}${c.replace(/^[+-]/, '')}</div>
+        <div class="anton" style="width:190px;text-align:right;font-size:${Math.round(RH * .42)}px;color:${hi ? K : Y}">${r.val}</div></div>`;
+    };
+    return bg(76) + logo()
+      + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 230 : 120}px">${kick(s.kick)}${H1(s.title, tall ? 72 : 62)}</div>`
+      + `<div style="position:absolute;left:56px;right:56px;top:${tall ? 520 : 330}px">
+          <div style="display:flex;padding:0 22px 12px 28px;font:800 16px/1 Archivo;letter-spacing:.18em;color:${T.tint};opacity:.8">${s.rank ? '<span style="width:46px">#</span>' : ''}<span style="flex:1">${cols[0]}</span><span style="width:190px;text-align:right">${cols[1]}</span><span style="width:190px;text-align:right">${cols[2]}</span></div>
+          ${s.rows.map(row).join('')}</div>`
+      + src(s.src, bottom(tall)) + swipe(bottom(tall));
+  },
+
   // Bagan gugur. ties: [{label, a:['KODE'] | ['KODE1','KODE2'] (belum pasti -> "A / B"), b:[...]}, ...] (4 laga);
   // sf: ['SEMIFINAL 1', 'SEMIFINAL 2'] -> laga 1+2 ke SF1, 3+4 ke SF2. info opsional di bawah judul.
   bracket: (s, tall) => {
