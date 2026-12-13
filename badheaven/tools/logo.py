@@ -31,7 +31,10 @@ def mono_pair(wdth=112):
     d, w = W.line(FONT, 'BH', wdth, 900, CAP, TRACK)
     return [f'<path d="{d}"/>'], w, CAP
 
+import re
 def save(name, svg):
+    # bulatkan koordinat ke 1 desimal (cukup presisi, file jauh lebih kecil)
+    svg = re.sub(r'-?\d+\.\d+', lambda m: ('%.1f' % float(m.group())).rstrip('0').rstrip('.'), svg)
     open(f'logo/{name}.svg', 'w').write(svg)
 
 def boxed(paths, w, h, fg, bg, padk):
