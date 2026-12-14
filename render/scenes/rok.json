@@ -1,0 +1,851 @@
+{
+ "scenes": [
+  {
+   "id": "R01",
+   "bubble": "Nggak punya uang **buat beras?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R02",
+   "bubble": "Tapi rokoknya **nggak putus**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R03",
+   "bubble": "Ustaz Solmed **masuk bisnis rokok**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R04",
+   "bubble": "Minta beras, **bawa rokok**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R05",
+   "bubble": "Coba **kita hitung**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R06",
+   "bubble": "Sebungkus = **2,5 kg beras**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R07",
+   "bubble": "Sebulan **Rp1,05 juta**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R08",
+   "bubble": "Garis kemiskinan **Rp669 ribu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R09",
+   "bubble": "Bukan **1–2 orang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R10",
+   "bubble": "**Data BPS** Maret 2026",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R11",
+   "bubble": "Rokok **> beras**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R12",
+   "bubble": "Rokok **urutan kedua**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R13",
+   "bubble": "**Produk kebiasaan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R14",
+   "bubble": "Tetap dibeli **walau sempit**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R15",
+   "bubble": "Bisnis rokok **susah mati**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R16",
+   "bubble": "Pengeluaran kecil **bikin bocor**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R17",
+   "bubble": "**Catat sebulan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R18",
+   "bubble": "Template • **link di bio**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R19",
+   "bubble": "Uang rokok **di rumahmu?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "R20",
+   "bubble": "**Cerita** di komen",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "R21",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 20.0,
+   "t1": 22.85,
+   "text": "Rp**1.050.000**",
+   "sub": "30 hari x Rp35.000",
+   "style": "red",
+   "size": 116,
+   "y": 1610,
+   "stroke": true,
+   "count": {
+    "t0": 20.05,
+    "t1": 21.7,
+    "frm": 35000,
+    "to": 1050000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 59.3,
+   "t1": 60.3,
+   "text": "= **75 KG** BERAS",
+   "sub": "Rp1.050.000 ÷ Rp14.000/kg",
+   "style": "gold",
+   "size": 112,
+   "y": 1610,
+   "stroke": true
+  }
+ ],
+ "cards": [
+  {
+   "t0": 6.7,
+   "t1": 9.35,
+   "kicker": "Kisah Ustaz Solmed",
+   "title": "Mulai bisnis rokok herbal (2020) setelah tetangga minta beras sambil bawa rokok",
+   "body": "",
+   "src": "Sumber: CNN Indonesia (2024)",
+   "accent": "#2E5A86",
+   "y": 1460,
+   "title_size": 40
+  },
+  {
+   "t0": 24.6,
+   "t1": 27.1,
+   "kicker": "BPS · Maret 2026",
+   "title": "Garis kemiskinan Rp669.235 per orang per bulan",
+   "body": "Naik 9,86% dari Rp609.160 (Maret 2025).",
+   "src": "Sumber: BPS",
+   "accent": "#B7791F",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 34.3,
+   "t1": 36.8,
+   "kicker": "BPS · Susenas Maret 2026",
+   "title": "Rokok & tembakau Rp94.180 vs padi-padian Rp92.141",
+   "body": "Rata-rata pengeluaran per kapita per bulan.",
+   "src": "Sumber: BPS, dikutip Databoks & RRI",
+   "accent": "#B8322A",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 39.4,
+   "t1": 42.65,
+   "kicker": "BPS · Garis kemiskinan Maret 2026",
+   "title": "Perkotaan: beras 20,52%, rokok kretek filter 10,83%",
+   "body": "Perdesaan: beras 24,60%, rokok kretek filter 10,18%.",
+   "src": "Sumber: BPS",
+   "accent": "#7A1F28",
+   "y": 1460,
+   "title_size": 40
+  }
+ ],
+ "comments": [
+  {
+   "t": 68.2,
+   "text": "Bapakku sehari 2 bungkus",
+   "y": 1420,
+   "cps": 40
+  },
+  {
+   "t": 68.42,
+   "text": "Baru sadar habis segini",
+   "y": 1570,
+   "cps": 40
+  },
+  {
+   "t": 68.64,
+   "text": "Mulai catat dari sekarang",
+   "y": 1720,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "R20",
+ "bisubs": [
+  [
+   0,
+   1.36,
+   "Kamu pasti pernah lihat orang",
+   ""
+  ],
+  [
+   1.36,
+   2.98,
+   "yang bilang **nggak punya uang**",
+   ""
+  ],
+  [
+   2.98,
+   3.96,
+   "buat **beli beras,**",
+   ""
+  ],
+  [
+   3.96,
+   6.28,
+   "tapi **rokoknya** nggak pernah **putus.**",
+   ""
+  ],
+  [
+   6.28,
+   8.16,
+   "**Ustaz Solmed** bahkan pernah cerita,",
+   ""
+  ],
+  [
+   8.16,
+   9.36,
+   "dia masuk **bisnis rokok**",
+   ""
+  ],
+  [
+   9.36,
+   10.48,
+   "setelah ada orang datang",
+   ""
+  ],
+  [
+   10.48,
+   12.68,
+   "**minta beras** sambil bawa **rokok.**",
+   ""
+  ],
+  [
+   12.68,
+   14.09,
+   "Coba kita **hitung.**",
+   ""
+  ],
+  [
+   14.09,
+   16.35,
+   "**Sebungkus** rokok **35 ribu**",
+   ""
+  ],
+  [
+   16.35,
+   19.47,
+   "itu setara **2,5 kilo beras.**",
+   ""
+  ],
+  [
+   19.47,
+   20.77,
+   "Kalau **sehari sebungkus,**",
+   ""
+  ],
+  [
+   20.77,
+   22.81,
+   "sebulan habis **1 juta 50 ribu,**",
+   ""
+  ],
+  [
+   22.81,
+   24.11,
+   "padahal **garis kemiskinan** per orang",
+   ""
+  ],
+  [
+   24.11,
+   27.11,
+   "cuma **669 ribu** sebulan.",
+   ""
+  ],
+  [
+   27.11,
+   29.93,
+   "Dan ini **bukan** cerita **1-2 orang.**",
+   ""
+  ],
+  [
+   29.93,
+   31.49,
+   "**Data BPS** Maret tahun ini",
+   ""
+  ],
+  [
+   31.49,
+   32.97,
+   "menunjukkan orang Indonesia",
+   ""
+  ],
+  [
+   32.97,
+   35.19,
+   "ternyata **lebih banyak** belanja **rokok**",
+   ""
+  ],
+  [
+   35.19,
+   36.79,
+   "daripada **beras.**",
+   ""
+  ],
+  [
+   36.79,
+   38.45,
+   "Di hitungan **garis kemiskinan** pun,",
+   ""
+  ],
+  [
+   38.45,
+   39.17,
+   "**rokok kretek filter**",
+   ""
+  ],
+  [
+   39.17,
+   40.55,
+   "ada di **urutan kedua,**",
+   ""
+  ],
+  [
+   40.55,
+   42.65,
+   "persis setelah **beras.**",
+   ""
+  ],
+  [
+   42.65,
+   44.23,
+   "Buat kamu yang **punya usaha,**",
+   ""
+  ],
+  [
+   44.23,
+   47.45,
+   "ini pelajaran soal **produk kebiasaan.**",
+   ""
+  ],
+  [
+   47.45,
+   48.81,
+   "Barang yang sudah jadi **kebiasaan**",
+   ""
+  ],
+  [
+   48.81,
+   50.87,
+   "**tetap dibeli** walaupun **uang lagi sempit,**",
+   ""
+  ],
+  [
+   50.87,
+   53.07,
+   "makanya **bisnis rokok susah mati.**",
+   ""
+  ],
+  [
+   53.07,
+   54.25,
+   "Tapi buat **dompet** kita,",
+   ""
+  ],
+  [
+   54.25,
+   55.27,
+   "**pengeluaran kecil** yang **rutin**",
+   ""
+  ],
+  [
+   55.27,
+   57.49,
+   "justru paling **bikin bocor** tanpa terasa.",
+   ""
+  ],
+  [
+   57.49,
+   58.95,
+   "Coba **catat sebulan** aja,",
+   ""
+  ],
+  [
+   58.95,
+   60.25,
+   "kamu **pasti kaget.**",
+   ""
+  ],
+  [
+   60.25,
+   61.75,
+   "Template **Finance Business Tracker-nya**",
+   ""
+  ],
+  [
+   61.75,
+   63.91,
+   "udah aku siapin di **link bio.**",
+   ""
+  ],
+  [
+   63.91,
+   64.87,
+   "Jujur aja,",
+   ""
+  ],
+  [
+   64.87,
+   66.11,
+   "**uang rokok** di rumahmu",
+   ""
+  ],
+  [
+   66.11,
+   68.03,
+   "sebulan habis **berapa?**",
+   ""
+  ],
+  [
+   68.03,
+   68.61,
+   "**Cerita** di komen,",
+   ""
+  ],
+  [
+   68.61,
+   70.29,
+   "aku baca **satu-satu.**",
+   ""
+  ],
+  [
+   70.29,
+   71.97,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    2.06,
+    0.9
+   ],
+   [
+    3.3,
+    1.3
+   ],
+   [
+    4.26,
+    0.9
+   ],
+   [
+    4.86,
+    1.3
+   ],
+   [
+    6.4,
+    0.9
+   ],
+   [
+    8.45,
+    1.3
+   ],
+   [
+    10.56,
+    0.9
+   ],
+   [
+    11.42,
+    1.3
+   ],
+   [
+    12.76,
+    0.9
+   ],
+   [
+    13.06,
+    1.3
+   ],
+   [
+    14.2,
+    0.9
+   ],
+   [
+    14.6,
+    0.9
+   ],
+   [
+    15.2,
+    1.3
+   ],
+   [
+    17.2,
+    1.3
+   ],
+   [
+    17.3,
+    1.3
+   ],
+   [
+    19.74,
+    0.9
+   ],
+   [
+    20.84,
+    0.9
+   ],
+   [
+    23.0,
+    0.9
+   ],
+   [
+    24.5,
+    1.3
+   ],
+   [
+    28.31,
+    1.3
+   ],
+   [
+    30.1,
+    1.3
+   ],
+   [
+    30.6,
+    0.9
+   ],
+   [
+    33.8,
+    1.3
+   ],
+   [
+    34.6,
+    0.9
+   ],
+   [
+    34.88,
+    0.9
+   ],
+   [
+    35.6,
+    0.9
+   ],
+   [
+    35.82,
+    0.9
+   ],
+   [
+    37.3,
+    0.9
+   ],
+   [
+    38.55,
+    0.9
+   ],
+   [
+    38.9,
+    0.9
+   ],
+   [
+    39.82,
+    1.3
+   ],
+   [
+    41.45,
+    0.9
+   ],
+   [
+    45.8,
+    1.3
+   ],
+   [
+    48.9,
+    1.3
+   ],
+   [
+    49.84,
+    0.9
+   ],
+   [
+    51.3,
+    0.9
+   ],
+   [
+    51.9,
+    1.3
+   ],
+   [
+    54.32,
+    0.9
+   ],
+   [
+    55.04,
+    0.9
+   ],
+   [
+    56.08,
+    1.3
+   ],
+   [
+    58.04,
+    0.9
+   ],
+   [
+    59.36,
+    1.3
+   ],
+   [
+    60.66,
+    0.9
+   ],
+   [
+    62.72,
+    1.3
+   ],
+   [
+    64.94,
+    0.9
+   ],
+   [
+    65.13,
+    0.9
+   ],
+   [
+    66.6,
+    1.3
+   ],
+   [
+    67.05,
+    1.3
+   ],
+   [
+    68.12,
+    0.9
+   ]
+  ],
+  "flash": [
+   [
+    3.3,
+    0.22,
+    "w"
+   ],
+   [
+    4.86,
+    0.22,
+    "r"
+   ],
+   [
+    8.45,
+    0.22,
+    "w"
+   ],
+   [
+    11.42,
+    0.22,
+    "r"
+   ],
+   [
+    13.06,
+    0.22,
+    "w"
+   ],
+   [
+    15.2,
+    0.22,
+    "r"
+   ],
+   [
+    17.2,
+    0.22,
+    "w"
+   ],
+   [
+    17.3,
+    0.22,
+    "w"
+   ],
+   [
+    24.5,
+    0.22,
+    "w"
+   ],
+   [
+    28.31,
+    0.22,
+    "r"
+   ],
+   [
+    30.1,
+    0.22,
+    "w"
+   ],
+   [
+    33.8,
+    0.22,
+    "r"
+   ],
+   [
+    39.82,
+    0.22,
+    "r"
+   ],
+   [
+    45.8,
+    0.22,
+    "w"
+   ],
+   [
+    48.9,
+    0.22,
+    "w"
+   ],
+   [
+    51.9,
+    0.22,
+    "r"
+   ],
+   [
+    56.08,
+    0.22,
+    "r"
+   ],
+   [
+    59.36,
+    0.22,
+    "r"
+   ],
+   [
+    62.72,
+    0.22,
+    "w"
+   ],
+   [
+    66.6,
+    0.22,
+    "r"
+   ],
+   [
+    67.05,
+    0.22,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    4.86,
+    0.3
+   ],
+   [
+    15.2,
+    0.3
+   ],
+   [
+    28.31,
+    0.35
+   ],
+   [
+    33.8,
+    0.3
+   ],
+   [
+    39.82,
+    0.3
+   ],
+   [
+    56.08,
+    0.35
+   ],
+   [
+    66.6,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
