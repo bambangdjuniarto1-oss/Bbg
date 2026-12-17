@@ -33,7 +33,8 @@
    "bubble": "Keluarga **bakar-bakaran** di rumah",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 120
   },
   {
    "id": "J06",
@@ -58,17 +59,19 @@
   },
   {
    "id": "J09",
-   "bubble": "1 paket **4–5 orang**",
+   "bubble": "1 paket **4-5 orang**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J10",
    "bubble": "Isi **paket BBQ**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J11",
@@ -79,94 +82,107 @@
   },
   {
    "id": "J12",
-   "bubble": "Jual 165 rb → **untung 45 rb**",
+   "bubble": "Jual 165 rb, **untung 45 rb**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J13",
    "bubble": "10 paket = **Rp450 ribu**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J14",
    "bubble": "Jagung naik **hampir 2x**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J15",
    "bubble": "Ikut-ikutan **jual 140 rb**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 130
   },
   {
    "id": "J16",
    "bubble": "Omzet cuma **Rp1,12 juta**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J17",
    "bubble": "Lebih kecil **dari modal**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J18",
    "bubble": "Belum termasuk **bensin**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "shift_y": 60
   },
   {
    "id": "J19",
    "bubble": "Kuncinya **ada 2**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J20",
    "bubble": "1. Buka **pre-order**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J21",
    "bubble": "2. Harga **dari HPP**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J22",
    "bubble": "Template • **link di bio**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J23",
    "bubble": "Ketik **1 / 2 / 3** di komen",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "J24",
    "bubble": "Pilihan terbanyak **aku hitung**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 100
   },
   {
    "id": "J25",
@@ -426,25 +442,29 @@
    32.453,
    33.713,
    "Pakai harga **jelang tahun baru**",
-   ""
+   "",
+   1375
   ],
   [
    33.713,
    36.246,
    "**HPP-nya** sekitar **120 ribu.**",
-   ""
+   "",
+   1375
   ],
   [
    36.246,
    38.604,
    "Kalau **dijual 165 ribu,**",
-   ""
+   "",
+   1460
   ],
   [
    38.604,
    41.218,
    "untungnya **45 ribu** per paket,",
-   ""
+   "",
+   1460
   ],
   [
    41.218,
@@ -504,7 +524,8 @@
    56.648,
    58.401,
    "Itu **lebih kecil** dari **modalnya,**",
-   ""
+   "",
+   930
   ],
   [
    58.401,
@@ -540,13 +561,15 @@
    64.804,
    66.518,
    "dan **tentukan harga** dari **HPP**",
-   ""
+   "",
+   1460
   ],
   [
    66.518,
    68.004,
    "bukan dari **harga tetangga.**",
-   ""
+   "",
+   1460
   ],
   [
    68.004,

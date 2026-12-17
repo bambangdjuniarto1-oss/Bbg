@@ -77,6 +77,7 @@ def norm(x):
 
 
 assert sum(c[0] for c in CUES) == len(WORDS), (sum(c[0] for c in CUES), len(WORDS))
+SUBY = [(32.4, 36.3, 1375), (36.25, 41.2, 1460), (56.6, 58.45, 930), (64.8, 68.0, 1460)]   # posisi subtitle khusus (struk J11, label batang J17)
 SUBS = []
 i = 0
 for k, (nw, txt) in enumerate(CUES):
@@ -89,7 +90,11 @@ for k, (nw, txt) in enumerate(CUES):
     if k + 1 < len(CUES):
         nxt = WORDS[i][0] - .06
         end = nxt if nxt - ws[-1][1] < .7 else ws[-1][1] + .45
-    SUBS.append([round(max(0, t0), 3), round(end, 3), txt, ""])
+    row = [round(max(0, t0), 3), round(end, 3), txt, ""]
+    for a, b, y in SUBY:
+        if a <= ws[0][0] < b:
+            row.append(y)
+    SUBS.append(row)
 
 
 def hero(t0, t1, text, sub="", count=None, style="gold", size=104, y=1480):
@@ -108,10 +113,10 @@ S = [
     ("J06", "Daripada **kejebak macet**"),
     ("J07", "Jagung Tasik **1 ton sehari**"),
     ("J08", "Paling dicari: **sosis, bakso**"),
-    ("J09", "1 paket **4–5 orang**"),
+    ("J09", "1 paket **4-5 orang**"),
     ("J10", "Isi **paket BBQ**"),
     ("J11", "HPP **Rp120 ribu**"),
-    ("J12", "Jual 165 rb → **untung 45 rb**"),
+    ("J12", "Jual 165 rb, **untung 45 rb**"),
     ("J13", "10 paket = **Rp450 ribu**"),
     ("J14", "Jagung naik **hampir 2x**"),
     ("J15", "Ikut-ikutan **jual 140 rb**"),
@@ -171,7 +176,8 @@ FLASH = [(t, .22 if t in BIG else .15, "r" if t in RED else "w") for t in KEYS i
 CHROMA = [(7.41, .35), (13.3, .3), (49.41, .3), (53.45, .3), (57.81, .35)]
 PALE = [0, 0, "NONE"]
 
-SHIFT = {}
+SHIFT = {"J05": 120, "J15": 130, "J18": 60, "J09": 150, "J10": 150, "J12": 150, "J13": 150, "J14": 150, "J16": 150,
+         "J17": 150, "J19": 150, "J20": 150, "J21": 150, "J22": 150, "J23": 150, "J24": 100}
 
 scenes = []
 for sid, bub in S:
