@@ -1,0 +1,1036 @@
+{
+ "scenes": [
+  {
+   "id": "J01",
+   "bubble": "Modal **Rp1,2 juta**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J02",
+   "bubble": "Untung **Rp450 ribu** semalam",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J03",
+   "bubble": "Salah harga = **boncos**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J04",
+   "bubble": "Cari **cuan tambahan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J05",
+   "bubble": "Keluarga **bakar-bakaran** di rumah",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J06",
+   "bubble": "Daripada **kejebak macet**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J07",
+   "bubble": "Jagung Tasik **1 ton sehari**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J08",
+   "bubble": "Paling dicari: **sosis, bakso**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J09",
+   "bubble": "1 paket **4–5 orang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J10",
+   "bubble": "Isi **paket BBQ**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J11",
+   "bubble": "HPP **Rp120 ribu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J12",
+   "bubble": "Jual 165 rb → **untung 45 rb**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J13",
+   "bubble": "10 paket = **Rp450 ribu**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J14",
+   "bubble": "Jagung naik **hampir 2x**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J15",
+   "bubble": "Ikut-ikutan **jual 140 rb**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J16",
+   "bubble": "Omzet cuma **Rp1,12 juta**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J17",
+   "bubble": "Lebih kecil **dari modal**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J18",
+   "bubble": "Belum termasuk **bensin**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "J19",
+   "bubble": "Kuncinya **ada 2**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J20",
+   "bubble": "1. Buka **pre-order**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J21",
+   "bubble": "2. Harga **dari HPP**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J22",
+   "bubble": "Template • **link di bio**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J23",
+   "bubble": "Ketik **1 / 2 / 3** di komen",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J24",
+   "bubble": "Pilihan terbanyak **aku hitung**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "J25",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 34.55,
+   "t1": 36.3,
+   "text": "HPP Rp**120.000**",
+   "sub": "6 komponen · harga jelang tahun baru",
+   "style": "red",
+   "size": 110,
+   "y": 1610,
+   "stroke": true,
+   "count": {
+    "t0": 34.55,
+    "t1": 35.4,
+    "frm": 30000,
+    "to": 120000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 43.15,
+   "t1": 45.6,
+   "text": "Rp**450.000**",
+   "sub": "10 paket x Rp45.000",
+   "style": "gold",
+   "size": 116,
+   "y": 1610,
+   "stroke": true,
+   "count": {
+    "t0": 43.15,
+    "t1": 44.4,
+    "frm": 45000,
+    "to": 450000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 55.05,
+   "t1": 56.7,
+   "text": "Rp**1.120.000**",
+   "sub": "8 paket x Rp140.000",
+   "style": "gold",
+   "size": 110,
+   "y": 1610,
+   "stroke": true,
+   "count": {
+    "t0": 55.05,
+    "t1": 55.9,
+    "frm": 140000,
+    "to": 1120000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 57.75,
+   "t1": 58.45,
+   "text": "RUGI **Rp80.000**",
+   "sub": "modal Rp1.200.000 − omzet Rp1.120.000",
+   "style": "red",
+   "size": 104,
+   "y": 1610,
+   "stroke": true
+  }
+ ],
+ "cards": [
+  {
+   "t0": 15.4,
+   "t1": 19.45,
+   "kicker": "Tasikmalaya · jelang tahun baru",
+   "title": "Pedagang jagung manis: 1 ton habis dalam sehari",
+   "body": "Dijual Rp10 ribu/kg di Indihiang, Kota Tasikmalaya.",
+   "src": "Sumber: detikJabar (31 Des 2024)",
+   "accent": "#2E7D4F",
+   "y": 1460,
+   "title_size": 42
+  },
+  {
+   "t0": 26.9,
+   "t1": 32.45,
+   "kicker": "Isi 1 paket · 4-5 orang",
+   "title": "6 jagung, sosis, bakso, arang 2 kg, bumbu olesan, tusuk & kemasan",
+   "body": "Contoh paket untuk bakar-bakaran di rumah.",
+   "src": "Ilustrasi hitungan",
+   "accent": "#C9563A",
+   "y": 1460,
+   "title_size": 40
+  },
+  {
+   "t0": 32.6,
+   "t1": 34.5,
+   "kicker": "Rincian HPP · harga jelang tahun baru",
+   "title": "Jagung 30 rb + sosis 32 rb + bakso 28 rb",
+   "body": "Arang 14 rb + bumbu 9 rb + tusuk & kemasan 7 rb = Rp120.000",
+   "src": "Contoh hitungan, harga dibulatkan",
+   "accent": "#B7791F",
+   "y": 1460,
+   "title_size": 40
+  },
+  {
+   "t0": 46.8,
+   "t1": 50.35,
+   "kicker": "Harga jagung manis jelang tahun baru",
+   "title": "Rp2.500-3.000 jadi ±Rp5.000 per bonggol",
+   "body": "Di Cirebon & Indramayu harga jagung disebut naik hingga 100%.",
+   "src": "Sumber: Kompas (2023), Suara Cirebon (2023)",
+   "accent": "#B8322A",
+   "y": 1460,
+   "title_size": 42
+  }
+ ],
+ "comments": [
+  {
+   "t": 78.0,
+   "text": "2! paket BBQ, tetangga udah nanya",
+   "y": 1420,
+   "cps": 40
+  },
+  {
+   "t": 78.22,
+   "text": "1 jagung bakar, di Tasik laris",
+   "y": 1570,
+   "cps": 40
+  },
+  {
+   "t": 78.44,
+   "text": "3 wedang jahe, modal kecil",
+   "y": 1720,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "J24",
+ "bisubs": [
+  [
+   0,
+   2.48,
+   "**Modal 1,2 juta,**",
+   ""
+  ],
+  [
+   2.48,
+   5.311,
+   "malam tahun baru bisa **untung 450 ribu.**",
+   ""
+  ],
+  [
+   5.311,
+   6.986,
+   "Tapi **salah pasang harga** sedikit aja,",
+   ""
+  ],
+  [
+   6.986,
+   8.087,
+   "kamu malah **boncos.**",
+   ""
+  ],
+  [
+   8.087,
+   9.827,
+   "Buat kamu yang pengin cari **cuan tambahan,**",
+   ""
+  ],
+  [
+   9.827,
+   10.765,
+   "**simak hitungannya.**",
+   ""
+  ],
+  [
+   10.765,
+   11.845,
+   "Sekarang banyak **keluarga** milih",
+   ""
+  ],
+  [
+   11.845,
+   12.725,
+   "**bakar-bakaran** di rumah",
+   ""
+  ],
+  [
+   12.725,
+   14.061,
+   "daripada **kejebak macet.**",
+   ""
+  ],
+  [
+   14.061,
+   16.741,
+   "Ada **pedagang jagung** di **Tasik**",
+   ""
+  ],
+  [
+   16.741,
+   19.481,
+   "yang laku **1 ton** dalam **sehari**",
+   ""
+  ],
+  [
+   19.481,
+   20.941,
+   "dan selain jagung,",
+   ""
+  ],
+  [
+   20.941,
+   21.901,
+   "yang **paling dicari** itu",
+   ""
+  ],
+  [
+   21.901,
+   24.319,
+   "**sosis, bakso,** sama **frozen food.**",
+   ""
+  ],
+  [
+   24.319,
+   26.477,
+   "**1 paket** buat **4-5 orang**",
+   ""
+  ],
+  [
+   26.477,
+   28.177,
+   "isinya **6 jagung, sosis,**",
+   ""
+  ],
+  [
+   28.177,
+   29.737,
+   "**bakso, 2 kg arang,**",
+   ""
+  ],
+  [
+   29.737,
+   30.577,
+   "**bumbu olesan,**",
+   ""
+  ],
+  [
+   30.577,
+   32.453,
+   "plus **tusuk** dan **kemasan.**",
+   ""
+  ],
+  [
+   32.453,
+   33.713,
+   "Pakai harga **jelang tahun baru**",
+   ""
+  ],
+  [
+   33.713,
+   36.246,
+   "**HPP-nya** sekitar **120 ribu.**",
+   ""
+  ],
+  [
+   36.246,
+   38.604,
+   "Kalau **dijual 165 ribu,**",
+   ""
+  ],
+  [
+   38.604,
+   41.218,
+   "untungnya **45 ribu** per paket,",
+   ""
+  ],
+  [
+   41.218,
+   42.578,
+   "jadi **10 paket**",
+   ""
+  ],
+  [
+   42.578,
+   45.586,
+   "**untung 450 ribu** semalam.",
+   ""
+  ],
+  [
+   45.586,
+   46.866,
+   "Tapi banyak yang **lupa,**",
+   ""
+  ],
+  [
+   46.866,
+   48.406,
+   "harga jagung **jelang tahun baru**",
+   ""
+  ],
+  [
+   48.406,
+   50.358,
+   "bisa **naik hampir 2 kali lipat.**",
+   ""
+  ],
+  [
+   50.358,
+   51.31,
+   "Kalau kamu **ikut-ikutan**",
+   ""
+  ],
+  [
+   51.31,
+   53.05,
+   "**jual 140 ribu,**",
+   ""
+  ],
+  [
+   53.05,
+   54.31,
+   "lalu **2 paket nggak laku,**",
+   ""
+  ],
+  [
+   54.31,
+   56.648,
+   "omzetmu cuma **1,12 juta.**",
+   ""
+  ],
+  [
+   56.648,
+   58.401,
+   "Itu **lebih kecil** dari **modalnya,**",
+   ""
+  ],
+  [
+   58.401,
+   59.136,
+   "dan **belum termasuk**",
+   ""
+  ],
+  [
+   59.136,
+   60.844,
+   "**bensin** buat antar.",
+   ""
+  ],
+  [
+   60.844,
+   61.989,
+   "Jadi **kuncinya ada 2,**",
+   ""
+  ],
+  [
+   61.989,
+   63.324,
+   "buka **pre-order** dari sekarang",
+   ""
+  ],
+  [
+   63.324,
+   64.804,
+   "biar nggak ada **stok sisa**",
+   ""
+  ],
+  [
+   64.804,
+   66.518,
+   "dan **tentukan harga** dari **HPP**",
+   ""
+  ],
+  [
+   66.518,
+   68.004,
+   "bukan dari **harga tetangga.**",
+   ""
+  ],
+  [
+   68.004,
+   69.184,
+   "**Template** hitung **HPP-nya**",
+   ""
+  ],
+  [
+   69.184,
+   70.972,
+   "udah aku siapin di **link bio.**",
+   ""
+  ],
+  [
+   70.972,
+   71.81,
+   "**Malam tahun baru** ini",
+   ""
+  ],
+  [
+   71.81,
+   73.17,
+   "kamu mau coba **jualan apa?**",
+   ""
+  ],
+  [
+   73.17,
+   74.984,
+   "Ketik **1** buat **jagung bakar,**",
+   ""
+  ],
+  [
+   74.984,
+   76.364,
+   "**2** buat **paket BBQ,**",
+   ""
+  ],
+  [
+   76.364,
+   77.766,
+   "**3** buat **minuman hangat.**",
+   ""
+  ],
+  [
+   77.766,
+   78.479,
+   "**Pilihan terbanyak**",
+   ""
+  ],
+  [
+   78.479,
+   79.619,
+   "aku hitungin **modalnya**",
+   ""
+  ],
+  [
+   79.619,
+   80.865,
+   "di **video berikutnya.**",
+   ""
+  ],
+  [
+   80.865,
+   82.605,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1190,
+ "sub_style": {
+  "en_size": 60,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.1,
+    0.9
+   ],
+   [
+    0.85,
+    1.3
+   ],
+   [
+    2.6,
+    0.9
+   ],
+   [
+    3.5,
+    1.3
+   ],
+   [
+    5.6,
+    0.9
+   ],
+   [
+    6.0,
+    0.9
+   ],
+   [
+    7.41,
+    1.3
+   ],
+   [
+    9.09,
+    0.9
+   ],
+   [
+    10.03,
+    1.3
+   ],
+   [
+    11.35,
+    0.9
+   ],
+   [
+    11.9,
+    1.3
+   ],
+   [
+    13.3,
+    1.3
+   ],
+   [
+    15.36,
+    0.9
+   ],
+   [
+    17.52,
+    1.3
+   ],
+   [
+    18.8,
+    0.9
+   ],
+   [
+    21.02,
+    1.3
+   ],
+   [
+    21.96,
+    0.9
+   ],
+   [
+    22.68,
+    0.9
+   ],
+   [
+    23.54,
+    0.9
+   ],
+   [
+    24.4,
+    0.9
+   ],
+   [
+    25.4,
+    0.9
+   ],
+   [
+    32.67,
+    0.9
+   ],
+   [
+    34.59,
+    1.3
+   ],
+   [
+    37.0,
+    1.3
+   ],
+   [
+    38.66,
+    0.9
+   ],
+   [
+    39.34,
+    1.3
+   ],
+   [
+    41.5,
+    0.9
+   ],
+   [
+    43.2,
+    1.3
+   ],
+   [
+    44.9,
+    1.3
+   ],
+   [
+    45.87,
+    0.9
+   ],
+   [
+    47.1,
+    0.9
+   ],
+   [
+    47.2,
+    0.9
+   ],
+   [
+    48.9,
+    0.9
+   ],
+   [
+    48.95,
+    0.9
+   ],
+   [
+    49.41,
+    1.3
+   ],
+   [
+    50.81,
+    0.9
+   ],
+   [
+    51.91,
+    1.3
+   ],
+   [
+    53.45,
+    0.9
+   ],
+   [
+    55.11,
+    1.3
+   ],
+   [
+    56.99,
+    0.9
+   ],
+   [
+    57.0,
+    0.9
+   ],
+   [
+    57.2,
+    0.9
+   ],
+   [
+    57.81,
+    1.3
+   ],
+   [
+    58.64,
+    0.9
+   ],
+   [
+    59.2,
+    1.3
+   ],
+   [
+    61.04,
+    1.3
+   ],
+   [
+    62.1,
+    1.3
+   ],
+   [
+    63.72,
+    0.9
+   ],
+   [
+    64.22,
+    0.9
+   ],
+   [
+    65.14,
+    1.3
+   ],
+   [
+    65.98,
+    0.9
+   ],
+   [
+    66.18,
+    0.9
+   ],
+   [
+    66.58,
+    1.3
+   ],
+   [
+    66.9,
+    0.9
+   ],
+   [
+    67.18,
+    0.9
+   ],
+   [
+    68.38,
+    0.9
+   ],
+   [
+    70.14,
+    1.3
+   ],
+   [
+    71.87,
+    1.3
+   ],
+   [
+    73.73,
+    0.9
+   ],
+   [
+    75.04,
+    0.9
+   ],
+   [
+    76.42,
+    0.9
+   ],
+   [
+    77.9,
+    1.3
+   ]
+  ],
+  "flash": [
+   [
+    0.85,
+    0.22,
+    "w"
+   ],
+   [
+    3.5,
+    0.22,
+    "w"
+   ],
+   [
+    7.41,
+    0.22,
+    "r"
+   ],
+   [
+    10.03,
+    0.22,
+    "w"
+   ],
+   [
+    11.9,
+    0.22,
+    "w"
+   ],
+   [
+    13.3,
+    0.22,
+    "r"
+   ],
+   [
+    17.52,
+    0.22,
+    "w"
+   ],
+   [
+    21.02,
+    0.22,
+    "w"
+   ],
+   [
+    34.59,
+    0.22,
+    "w"
+   ],
+   [
+    37.0,
+    0.22,
+    "w"
+   ],
+   [
+    39.34,
+    0.22,
+    "w"
+   ],
+   [
+    43.2,
+    0.22,
+    "w"
+   ],
+   [
+    44.9,
+    0.22,
+    "w"
+   ],
+   [
+    49.41,
+    0.22,
+    "r"
+   ],
+   [
+    51.91,
+    0.22,
+    "r"
+   ],
+   [
+    53.45,
+    0.15,
+    "r"
+   ],
+   [
+    55.11,
+    0.22,
+    "w"
+   ],
+   [
+    57.81,
+    0.22,
+    "r"
+   ],
+   [
+    59.2,
+    0.22,
+    "r"
+   ],
+   [
+    61.04,
+    0.22,
+    "w"
+   ],
+   [
+    62.1,
+    0.22,
+    "w"
+   ],
+   [
+    65.14,
+    0.22,
+    "w"
+   ],
+   [
+    66.58,
+    0.22,
+    "r"
+   ],
+   [
+    70.14,
+    0.22,
+    "w"
+   ],
+   [
+    71.87,
+    0.22,
+    "w"
+   ],
+   [
+    77.9,
+    0.22,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    7.41,
+    0.35
+   ],
+   [
+    13.3,
+    0.3
+   ],
+   [
+    49.41,
+    0.3
+   ],
+   [
+    53.45,
+    0.3
+   ],
+   [
+    57.81,
+    0.35
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
