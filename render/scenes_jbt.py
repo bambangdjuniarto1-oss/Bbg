@@ -50,7 +50,37 @@ pulse, vanish, spin, face, slam = SG.pulse, SG.vanish, SG.spin, SG.face, SG.slam
 ped, card, grow = SI.ped, SI.card, SI.grow
 stamp_in, bob, drop, pin = KC.stamp_in, KC.bob, KC.drop, KC.pin
 CLAMP = KC.CLAMP
-cp, cam_pt, anchor = ST.cp, ST.cam_pt, ST.anchor
+cam_pt, anchor = ST.cam_pt, ST.anchor
+LOCKED = []                                       # pelat kota yang dikunci ke kamera (tetap di layar saat kamera bergerak)
+
+
+def cp(fn, name, body, cam, u, v, sr=.05, fwd=.3):
+    ob = ST.cp(fn, name, body, cam, u, v, sr, fwd)
+    LOCKED.append((ob, cam))
+    return ob
+
+
+def _cam_matrix(cam):
+    from mathutils import Matrix, Vector
+    from scenes import orbit
+    tgt, az, el, dist = cam
+    c = Vector(orbit(tgt, az, el, dist))
+    f = (Vector(tgt) - c).normalized()
+    r = f.cross(Vector((0, 0, 1))).normalized()
+    up = r.cross(f)
+    m = Matrix.Identity(4)
+    for i in range(3):
+        m[i][0], m[i][1], m[i][2], m[i][3] = r[i], up[i], -f[i], c[i]
+    return m
+
+
+def _lock_plates(sid):
+    cam = bpy.context.scene.camera
+    if sid in CITY and cam is not None:
+        for ob, camf in LOCKED:
+            ob.parent = cam
+            ob.matrix_parent_inverse = _cam_matrix(camf).inverted()
+    LOCKED.clear()
 sb, gold, red, green, navy, crm, wheat = KC.sb, KC.gold, KC.red, KC.green, KC.navy, ST.crm, ST.wheat
 
 lp.PAL.update({"jb_hpp": "#C9563A", "jb_untung": "#2E9B57", "jb_grey": "#8A8F98", "jb_fuel": "#D8342A",
@@ -399,7 +429,8 @@ def j07(n, A_):
     az = -96
     tgt = (hx + .5, hy - 2.4, 2.6)
     camf = (tgt, az, 14, 19.0)
-    camera(sid, [(14.12, (hx - 30, hy - 10, 18), -110, 34, 90), (15.6, tgt, az, 18, 26), (19.54, tgt, az, 14, 19.0)],
+    camera(sid, [(14.12, (hx - 30, hy - 10, 18), -110, 34, 90), (14.95, tgt, az, 14.2, 19.5), (15.3, tgt, az, 14.2, 19.4),
+                 (19.54, tgt, az, 14, 19.0)],
            lens=24)
     rnd = random.Random(4)
     for k in range(26):                                  # hujan jagung saat '1 ton'
@@ -869,7 +900,15 @@ def j25(n, A_):
     A_["S"] = (anchor("s_a", (sx, sy, G0 + 3)), (0, 0, 0))
 
 
-SCENES = {f"J{i:02d}": globals()[f"j{i:02d}"] for i in range(1, 26)}
+def _wrap(sid, fn):
+    def run(n, A):
+        r = fn(n, A)
+        _lock_plates(sid)
+        return r
+    return run
+
+
+SCENES = {f"J{i:02d}": _wrap(f"J{i:02d}", globals()[f"j{i:02d}"]) for i in range(1, 26)}
 K.SCENES = SCENES
 
 if __name__ == "__main__":
