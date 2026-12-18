@@ -4,102 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Priden Blue Football</title>
-<meta name="claude:search" content="Situs fans Persib Bandung dari Priden Blue Football: laga berikutnya dengan hitung mundur, hasil terbaru, jadwal, klasemen Super League, bedah laga, skuad, dan info tiket untuk bobotoh. Tampilan biru tua dengan huruf tebal ala papan skor stadion. Mirip portal klub atau matchday hub.">
+<meta name="claude:search" content="Portal fans Persib Bandung dari Priden Blue Football untuk bobotoh: hitung mundur laga berikutnya, jadwal dan hasil semusim dengan filter kompetisi, pengingat ke Google Calendar, klasemen Super League, hitung-hitungan juara, jalur ACL Two, bedah laga, tiket, dan skuad. Tampilan biru tua dengan huruf tebal ala papan skor stadion. Mirip matchday hub atau kalender jadwal klub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--deep:#08204F;--blue:#123C8C;--b2:#1D55B8;--ink:#fff;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.18)}
+:root{color-scheme:dark;--deep:#08204F;--blue:#123C8C;--b2:#1D55B8;--night:#05153a;--mute:rgba(255,255,255,.74);--line:rgba(255,255,255,.18)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--deep);color:#fff;font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
-h1,h2,h3,.d{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
 h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:26px;margin-bottom:12px}
 .band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.grid{background:linear-gradient(rgba(3,14,40,.45) 2px,transparent 2px) 0 0/64px 64px,linear-gradient(90deg,rgba(3,14,40,.45) 2px,transparent 2px) 0 0/64px 64px}
+.grid{background-image:linear-gradient(rgba(3,14,40,.45) 2px,transparent 2px),linear-gradient(90deg,rgba(3,14,40,.45) 2px,transparent 2px);background-size:64px 64px}
+.bl{background-color:var(--blue)}
 .hl{background:#fff;color:var(--blue);padding:0 .12em}
-.lead{color:var(--mute);max-width:62ch;margin:.6em 0 0}
+.lead{color:var(--mute);max-width:64ch;margin:.6em 0 0}
+.note{color:var(--mute);font-size:14px;margin-top:12px}
 .scroll{overflow-x:auto}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(8,32,79,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,32,79,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .logo b{font:400 22px/.9 Anton,sans-serif;display:block}
 .logo b span{letter-spacing:.14em}
-nav ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
-nav li a{display:block;padding:12px 12px;font-weight:800;font-size:14px;text-decoration:none;border-radius:4px;white-space:nowrap}
-nav li a:hover,nav li a:focus-visible{background:var(--b2)}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav li a{display:block;padding:12px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+nav li a:hover{background:var(--b2)}
 /* hero */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px);background:var(--blue)}
-.hero .txt{padding:clamp(32px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:22px;position:relative;z-index:2}
-.kick{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px)}
+.hero .txt{padding:clamp(28px,5vw,64px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.kick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-weight:800;font-size:15px}
 .kick span{background:#fff;color:var(--blue);padding:6px 10px}
-.vs{display:flex;align-items:center;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
-.vs img{width:clamp(64px,9vw,104px);height:clamp(64px,9vw,104px);object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
-.vs h1{font-size:clamp(40px,6.4vw,76px)}
-.vs .v{font:400 clamp(22px,3vw,34px) Anton,sans-serif;opacity:.7}
-.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:600;color:var(--mute)}
+.vs{display:flex;align-items:center;gap:clamp(10px,2vw,20px)}
+.vs img,.vs .badge{width:clamp(56px,8vw,96px);height:clamp(56px,8vw,96px);flex:none}
+.vs img{object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.vs h1{font-size:clamp(30px,4.1vw,60px);white-space:nowrap}
+.vs .v{font:400 clamp(18px,2.6vw,30px) Anton,sans-serif;opacity:.7}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;color:var(--mute)}
 .meta b{color:#fff}
-.cd{display:flex;gap:10px}
-.cd div{background:var(--deep);border:2px solid var(--line);padding:12px 14px;min-width:84px;text-align:center}
-.cd b{display:block;font:400 clamp(34px,4.6vw,52px)/1 Anton,sans-serif}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px}
+.cd div{background:var(--deep);border:2px solid var(--line);padding:10px 6px;text-align:center}
+.cd b{display:block;font:400 clamp(30px,4.4vw,48px)/1 Anton,sans-serif}
 .cd small{font-weight:800;font-size:13px;color:var(--mute)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:800;text-decoration:none;background:#fff;color:var(--blue);border:2px solid #fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;font-weight:800;text-decoration:none;background:#fff;color:var(--blue);border:2px solid #fff;cursor:pointer;font-size:15px;font-family:inherit}
 .btn.o{background:transparent;color:#fff}
-.btn:hover{transform:translateY(-1px)}
-.ph{position:relative;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+.btn.b{background:var(--blue);color:#fff;border-color:var(--blue)}
+.trend{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--mute)}
+.res{display:inline-grid;place-items:center;width:30px;height:30px;font-weight:800;font-size:14px;flex:none}
+.W{background:#fff;color:var(--blue)}.D{background:rgba(255,255,255,.3);color:#fff}.L{background:#0a1530;border:1px solid var(--line);color:#fff}
+.ph{position:relative;overflow:hidden;min-height:300px}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue) 0%,rgba(18,60,140,.15) 30%,transparent 60%),linear-gradient(0deg,rgba(8,32,79,.85),transparent 45%)}
-.last{position:absolute;right:max(3vw,16px);bottom:max(3vw,16px);z-index:2;background:#fff;color:var(--blue);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 0;box-shadow:0 18px 40px rgba(0,0,0,.4);text-decoration:none}
-.last .tag{background:var(--blue);color:#fff;font-weight:800;font-size:13px;padding:20px 10px;align-self:stretch;display:flex;align-items:center}
-.last img{width:44px;height:44px;object-fit:contain}
-.last b{font:400 40px/1 Anton,sans-serif}
+.last{position:absolute;right:max(3vw,16px);bottom:max(3vw,16px);z-index:2;background:#fff;color:var(--blue);display:flex;align-items:center;gap:10px;padding:0 16px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.4);text-decoration:none}
+.last .tag{background:var(--blue);color:#fff;font-weight:800;font-size:13px;padding:22px 10px;align-self:stretch;display:flex;align-items:center}
+.last img,.last .badge{width:42px;height:42px;object-fit:contain}
+.last b{font:400 38px/1 Anton,sans-serif}
 .last small{display:block;font-weight:800;font-size:13px;line-height:1.2}
-/* status strip */
-.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}
+/* status */
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.stat div{padding:20px max(2vw,16px);border-right:1px solid var(--line)}
 .stat div:last-child{border:0}
 .stat small{font-weight:800;color:var(--mute);font-size:14px}
-.stat b{display:block;font:400 clamp(30px,4vw,46px)/1.05 Anton,sans-serif;margin:4px 0}
+.stat b{display:block;font:400 clamp(28px,3.6vw,42px)/1.05 Anton,sans-serif;margin:4px 0}
 .stat span{color:var(--mute);font-size:15px}
-/* matches */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
-h3{font-size:26px;margin-bottom:12px}
-.m{display:grid;grid-template-columns:92px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+/* fixtures */
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-top:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:800 15px Archivo,sans-serif;min-height:44px;padding:0 16px;background:transparent;color:#fff;border:2px solid var(--line);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button i{font-style:normal;font-size:13px;opacity:.75}
+.chips button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.fx{margin-top:18px;display:grid;gap:10px}
+.m{display:grid;grid-template-columns:118px minmax(0,1fr) auto minmax(0,1fr) 128px;align-items:center;gap:12px;padding:14px 16px;background:rgba(255,255,255,.05);border-left:5px solid var(--b2)}
+.m.done{border-left-color:rgba(255,255,255,.25)}
+.m.next{background:#fff;color:var(--deep);border-left-color:var(--blue)}
 .m .dt{font-weight:800;font-size:14px;line-height:1.25}
-.m .dt small{display:block;color:var(--mute);font-weight:600}
-.tm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;line-height:1.15}
+.m .dt small{display:block;font-weight:600;color:var(--mute)}
+.m.next .dt small,.m.next .sub{color:#3a4a6e}
+.tm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.15}
 .tm.r{flex-direction:row-reverse;text-align:right}
 .tm img,.badge{width:34px;height:34px;object-fit:contain;flex:none}
-.badge{border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px;font-weight:800}
-.sc{font:400 26px/1 Anton,sans-serif;text-align:center;min-width:72px;padding:8px 6px;background:rgba(255,255,255,.08)}
-.sc.k{font-size:16px;font-family:Archivo;font-weight:800}
-.res{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font-weight:800;font-size:13px;margin-left:6px;vertical-align:middle}
-.W{background:#fff;color:var(--blue)}.D{background:rgba(255,255,255,.3)}.L{background:#0a1530;border:1px solid var(--line)}
-.cmp{grid-column:2/-1;color:var(--mute);font-size:13px;font-weight:600;margin-top:-6px}
-.form{display:flex;gap:6px;margin-top:6px}
-.form .res{margin:0;width:34px;height:34px;line-height:34px;font-size:15px}
-.acl{margin-top:22px;background:var(--b2);padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.acl img{width:56px;height:56px;object-fit:contain}
-.acl b{font:400 24px/1.1 Anton,sans-serif;display:block}
-/* table */
-.tbl{width:100%;border-collapse:collapse;background:#fff;color:var(--deep);margin-top:24px}
-.tbl th{font-size:13px;font-weight:800;text-align:center;padding:12px 8px;background:var(--blue);color:#fff}
+.badge{border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.m.next .badge{background:#e7ecf6;color:var(--blue)}
+.sc{font:400 26px/1 Anton,sans-serif;text-align:center;min-width:76px;padding:8px 6px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:6px}
+.sc.k{font:800 16px Archivo,sans-serif}
+.m.next .sc{background:var(--blue);color:#fff}
+.sub{grid-column:2/5;color:var(--mute);font-size:13px;font-weight:600;margin-top:-6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.sub b{font-weight:800}
+.act{grid-row:1/3;grid-column:5;justify-self:end;text-align:right}
+.cal{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:800;font-size:13px;text-decoration:none;border:2px solid currentColor;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line)}
+/* table + race */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:24px;align-items:start}
+.tbl{width:100%;border-collapse:collapse;background:#fff;color:var(--deep)}
+.tbl th{font-size:13px;font-weight:800;text-align:center;padding:12px 6px;background:var(--deep);color:#fff}
 .tbl th:nth-child(2){text-align:left}
-.tbl td{padding:9px 8px;text-align:center;border-bottom:1px solid #dfe5f1;font-weight:600}
+.tbl td{padding:8px 6px;text-align:center;border-bottom:1px solid #dfe5f1;font-weight:600}
 .tbl td:nth-child(2){text-align:left}
 .tbl .t{display:flex;align-items:center;gap:10px;font-weight:800}
-.tbl .t img,.tbl .t .badge{width:28px;height:28px}
-.tbl .t .badge{background:#e7ecf6;color:var(--blue)}
+.tbl .t img,.tbl .t .badge{width:26px;height:26px}
+.tbl .t .badge{background:#e7ecf6;color:var(--blue);font-size:10px}
 .tbl td:last-child{font:400 20px Anton,sans-serif}
 .tbl tr.me td{background:var(--blue);color:#fff}
 .tbl tr.me .badge{background:rgba(255,255,255,.2);color:#fff}
-.note{color:var(--mute);font-size:14px;margin-top:10px}
+.tbl tr.z1 td:first-child{box-shadow:inset 5px 0 var(--blue)}
+.tbl tr.z3 td:first-child{box-shadow:inset 5px 0 #8a1c2b}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--deep);border:1px solid var(--line);padding:clamp(18px,2.4vw,26px)}
+.card+.card{margin-top:16px}
+.card p{margin:.5em 0 0;color:var(--mute)}
+.card p b{color:#fff}
+.big{font:400 clamp(44px,6vw,64px)/1 Anton,sans-serif}
+.race{display:grid;gap:8px;margin-top:16px}
+.race div{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:10px;align-items:center;font-weight:800;font-size:14px}
+.race .tr{height:18px;background:rgba(255,255,255,.08);display:flex}
+.race .f{background:rgba(255,255,255,.55)}
+.race .me .f{background:#fff}
+.race .g{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px)}
+.race span:last-child{text-align:right;font:400 18px Anton,sans-serif}
+.mini{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.mini td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.mini td:last-child{text-align:right;font:400 20px Anton,sans-serif}
+.mini tr.me td{color:#fff;font-weight:800}
+/* bracket */
+.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:center}
+.rd h3{font-size:20px;color:var(--mute)}
+.tie{background:var(--deep);border:1px solid var(--line);margin-bottom:12px}
+.tie div{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800}
+.tie div+div{border-top:1px solid var(--line)}
+.tie img,.tie .badge{width:30px;height:30px;object-fit:contain}
+.tie small{display:block;padding:8px 14px;background:rgba(255,255,255,.06);color:var(--mute);font-weight:600;font-size:13px}
+.tie.me{background:#fff;color:var(--deep);border-color:#fff}
+.tie.me small{background:#e7ecf6;color:#3a4a6e}
+.tie.me .badge{background:#e7ecf6;color:var(--blue)}
+.tbd{opacity:.65}
 /* bedah */
 .bedah{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#fff;color:var(--deep);margin-top:28px}
 .bedah .ph2{position:relative;min-height:340px;background:url(img/tolic.jpg) 62% 20%/cover}
@@ -107,135 +152,162 @@ h3{font-size:26px;margin-bottom:12px}
 .bedah blockquote{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;margin:0;color:#fff;font-weight:600;font-size:18px;line-height:1.4}
 .bedah blockquote small{display:block;font-weight:800;font-size:13px;margin-top:8px;opacity:.85}
 .bedah .bx{padding:clamp(20px,3vw,36px)}
-.bedah h3{font-size:clamp(28px,3.4vw,40px);color:var(--blue)}
+.bedah h3{font-size:clamp(28px,3.4vw,40px);color:var(--blue);margin-top:14px}
 .pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
 .pts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
 .pts i{font:400 26px/44px Anton,sans-serif;font-style:normal;background:var(--blue);color:#fff;text-align:center}
 .pts b{display:block;font-size:17px}
 .pts span{color:#3a4a6e;font-size:15px}
-/* squad */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.chips button{font:800 15px Archivo,sans-serif;min-height:44px;padding:0 18px;background:transparent;color:#fff;border:2px solid var(--line);cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
-.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
-.pl{position:relative;background:#0b1a3d;aspect-ratio:2/3;overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
-.pl img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,32,79,.95))}
-.pl .no{position:absolute;right:10px;top:22px;font:400 30px/1 Anton,sans-serif;z-index:2;text-shadow:0 3px 10px rgba(0,0,0,.5)}
-.pl .nm{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}
-.pl .nm b{display:block;font:400 19px/1.05 Anton,sans-serif;text-transform:uppercase}
-.pl .nm small{font-weight:800;font-size:12px;color:var(--mute)}
-.pl.nofoto{background:var(--blue) linear-gradient(rgba(3,14,40,.35) 2px,transparent 2px) 0 0/28px 28px}
-.pl.nofoto .big{position:absolute;inset:0;display:grid;place-items:center;font:400 76px/1 Anton,sans-serif;opacity:.35}
 /* tiket */
 .tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
 .price{display:grid;gap:10px}
-.price div{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--deep);padding:16px 18px;font-weight:800}
-.price b{font:400 26px Anton,sans-serif;color:var(--blue)}
+.price div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;color:var(--deep);padding:16px 18px;font-weight:800}
+.price b{font:400 26px Anton,sans-serif;color:var(--blue);white-space:nowrap}
 .warn{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .warn li{border-left:6px solid #fff;padding:6px 0 6px 16px}
 .warn b{display:block}
 .warn span{color:var(--mute);font-size:15px}
-footer{background:#05153a;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
-footer p{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:60ch}
-@media(max-width:860px){
+/* skuad */
+.find{min-height:44px;font:16px Archivo,sans-serif;padding:0 14px;background:transparent;color:#fff;border:2px solid var(--line);width:min(100%,280px)}
+.find::placeholder{color:var(--mute)}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
+.pl{position:relative;background:#0b1a3d;aspect-ratio:2/3;overflow:hidden;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.pl img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,32,79,.96))}
+.pl .no{position:absolute;right:10px;top:22px;font:400 30px/1 Anton,sans-serif;z-index:2;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.pl .nm{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}
+.pl .nm b{display:block;font:400 19px/1.05 Anton,sans-serif;text-transform:uppercase}
+.pl .nm small{display:block;font-weight:800;font-size:12px;color:var(--mute);line-height:1.35}
+.pl.nofoto{background:var(--blue) linear-gradient(rgba(3,14,40,.35) 2px,transparent 2px) 0 0/28px 28px}
+.pl.nofoto .bg{position:absolute;inset:0;display:grid;place-items:center;font:400 76px/1 Anton,sans-serif;opacity:.35}
+footer{background:var(--night);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:28px;align-items:start}
+footer p,footer li{color:var(--mute);font-size:14px;margin:6px 0 0}
+footer ul{padding-left:18px;margin:6px 0 0}
+footer h3{font-size:18px;margin:0}
+@media(max-width:900px){
  .hero{grid-template-columns:1fr;min-height:0}
- .hero .ph{order:-1;height:min(62vw,420px)}
+ .hero .ph{order:-1;height:min(60vw,420px)}
  .ph::after{background:linear-gradient(0deg,var(--blue) 0%,transparent 55%)}
  .two,.tk,.bedah{grid-template-columns:1fr}
- .stat{grid-template-columns:1fr}.stat div{border-right:0;border-bottom:1px solid var(--line)}
- .last{right:16px;bottom:auto;top:calc(min(62vw,420px) - 84px)}
+ .stat{grid-template-columns:repeat(2,minmax(0,1fr))}.stat div:nth-child(2){border-right:0}.stat div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .brk{grid-template-columns:1fr}
+ footer .wrap{grid-template-columns:1fr}
+ .m{grid-template-columns:96px minmax(0,1fr) auto minmax(0,1fr)}
+ .act{grid-row:auto;grid-column:1/-1;justify-self:start;text-align:left}
+ .sub{grid-column:1/-1;margin-top:0}
 }
 @media(max-width:600px){
- .m{grid-template-columns:70px minmax(0,1fr) auto minmax(0,1fr)}
- .tm{font-size:13px}.tm img,.badge{width:28px;height:28px}
- .sc{min-width:58px;font-size:22px}
+ nav ul li:nth-child(3),nav ul li:nth-child(n+5){display:none}
+ .vs{gap:8px}.vs h1{font-size:30px}.vs img,.vs .badge{width:42px;height:42px}.vs .v{font-size:16px}
+ .m{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:12px}
+ .m .dt{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+ .m .dt small{display:inline}
+ .tm{font-size:13px;gap:6px}.tm img,.badge{width:26px;height:26px}
+ .sc{min-width:56px;font-size:22px}
  .tbl{font-size:13px}.tbl .hide{display:none}
- .cd div{min-width:0;flex:1;padding:10px 6px}
- nav ul li:nth-child(n+5){display:none}
- .vs{gap:10px;flex-wrap:nowrap}.vs h1{font-size:34px}.vs img{width:44px;height:44px}.vs .v{font-size:18px}
- .sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pl .nm b{font-size:14px}.pl .no{font-size:22px}.pl.nofoto .big{font-size:52px}
+ .sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pl .nm b{font-size:14px}.pl .no{font-size:22px}.pl.nofoto .bg{font-size:52px}.pl .nm small{font-size:11px}
+ .race div{grid-template-columns:78px minmax(0,1fr) 30px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Priden Blue Football, ke atas"><svg width="26" height="42" viewBox="0 0 62 100" aria-hidden="true"><path d="M4 98 C 6 60, 14 30, 26 2 L 18 4 C 8 32, 1 62, 4 98 Z M24 98 C 26 60, 34 30, 46 2 L 38 4 C 28 32, 21 62, 24 98 Z M44 98 C 46 60, 54 30, 66 2 L 58 4 C 48 32, 41 62, 44 98 Z" fill="#fff"/></svg><b>PRIDEN<br><span>BLUE.</span></b></a>
   <ul>
-    <li><a href="#laga">Laga</a></li>
+    <li><a href="#jadwal">Jadwal</a></li>
     <li><a href="#klasemen">Klasemen</a></li>
-    <li><a href="#bedah">Bedah</a></li>
+    <li><a href="#acl">ACL Two</a></li>
     <li><a href="#tiket">Tiket</a></li>
+    <li><a href="#bedah">Bedah</a></li>
     <li><a href="#skuad">Skuad</a></li>
   </ul>
 </div></nav>
 
-<header class="hero" id="top">
+<header class="hero bl" id="top">
   <div class="txt grid">
-    <div class="kick"><span>Laga berikutnya</span>Super League 2026/27</div>
-    <div class="vs">
-      <img src="img/c/are.png" alt="Logo Arema FC"><h1>Arema</h1><span class="v">vs</span><h1>Persib</h1><img src="img/c/persib.png" alt="Logo Persib">
+    <div class="kick"><span>Laga berikutnya</span><em id="hComp" style="font-style:normal">Super League 2026/27</em></div>
+    <div class="vs" id="hVs"></div>
+    <div class="meta" id="hMeta"></div>
+    <div class="cd" id="cd" aria-label="Hitung mundur kick-off">
+      <div><b id="cdD">-</b><small>Hari</small></div><div><b id="cdH">-</b><small>Jam</small></div><div><b id="cdM">-</b><small>Menit</small></div><div><b id="cdS">-</b><small>Detik</small></div>
     </div>
-    <div class="meta"><span><b id="nextDate">Minggu, 20 Desember 2026</b></span><span><b>19.00 WIB</b></span><span>Stadion Kanjuruhan, Malang</span></div>
-    <div class="cd" id="cd" aria-live="polite">
-      <div><b id="cdD">-</b><small>Hari</small></div><div><b id="cdH">-</b><small>Jam</small></div><div><b id="cdM">-</b><small>Menit</small></div>
-    </div>
-    <div class="btns"><a class="btn" href="#laga">Jadwal lengkap</a><a class="btn o" href="#klasemen">Klasemen</a></div>
+    <div class="btns"><a class="btn" id="hCal" href="#jadwal">Ingatkan di Google Calendar</a><a class="btn o" href="#jadwal">Jadwal semusim</a></div>
+    <div class="trend" id="trend"></div>
   </div>
   <div class="ph">
     <img src="img/hero.jpg" alt="Beckham Putra dikawal pemain JDT di GBLA saat hujan, 17 Desember 2026">
-    <a class="last" href="#bedah"><span class="tag">FT</span><img src="img/c/persib-afc.png" alt="Persib"><b>0-0</b><img src="img/c/jdt.svg" alt="JDT"><small>Shopee Cup<br>vs JDT · GBLA</small></a>
+    <a class="last" id="last" href="#bedah"></a>
   </div>
 </header>
 
 <section class="stat" aria-label="Posisi Persib saat ini">
-  <div><small>Super League 2026/27</small><b>Peringkat 4</b><span>25 poin dari 13 laga, 8 menang, 1 imbang, 4 kalah</span></div>
-  <div><small>ACL Two 2026/27</small><b>16 Besar</b><span>Juara Grup E dengan 18 poin, lawan BG Pathum United</span></div>
-  <div><small>Shopee Cup · Grup B</small><b>Peringkat 2</b><span>7 poin dari 4 laga, tertinggal 3 poin dari JDT</span></div>
+  <div><small>Super League</small><b>Peringkat 4</b><span>25 poin · 13 laga · 8M 1S 4K</span></div>
+  <div><small>ACL Two</small><b>16 Besar</b><span>Juara Grup E, 18 poin sempurna</span></div>
+  <div><small>Shopee Cup · Grup B</small><b>Peringkat 2</b><span>7 poin · 4 laga · 2M 1S 1K</span></div>
+  <div><small>Pelatih</small><b>Igor Tolic</b><span>Kandang: GBLA, Bandung</span></div>
 </section>
 
-<section class="band" id="laga"><div class="wrap">
-  <h2>Hasil &amp; <span class="hl">jadwal</span></h2>
-  <p class="lead">Semua jam dalam WIB. Jadwal bisa berubah, cek lagi menjelang laga.</p>
+<section class="band" id="jadwal"><div class="wrap">
+  <h2>Jadwal &amp; <span class="hl">hasil</span></h2>
+  <p class="lead">Semua laga Persib musim 2026/27. Jam dalam WIB dan bisa berubah, cek lagi menjelang laga. Tekan Kalender buat pasang pengingat di HP lo.</p>
+  <div class="bar">
+    <div class="chips" role="group" aria-label="Pilih kompetisi" id="fComp"></div>
+    <div class="chips" role="group" aria-label="Pilih status laga" id="fStat"></div>
+  </div>
+  <div class="fx" id="fx"></div>
+  <p class="note">Sumber: ligaindonesiabaru.com (jadwal resmi Super League), persib.co.id. Hasil ACL Two dan Shopee Cup baru memuat laga Desember.</p>
+</div></section>
+
+<section class="band grid bl" id="klasemen"><div class="wrap">
+  <h2>Klasemen <span class="hl">Super League</span></h2>
+  <p class="lead">Per 18 Desember 2026, setelah pekan 14.</p>
   <div class="two">
-    <div><h3>Hasil terakhir</h3><div class="form" id="form" aria-label="Lima hasil terakhir"></div><div id="res"></div></div>
-    <div><h3>Jadwal</h3><div id="up"></div>
-      <div class="acl"><img src="img/c/bgpathum.png" alt="Logo BG Pathum United"><div><small style="font-weight:800;color:rgba(255,255,255,.8)">ACL Two · 16 Besar</small><b>BG Pathum vs Persib</b><span>Leg 1 tandang 9–11 Feb 2027 · Leg 2 di kandang 16–18 Feb 2027. Pemenangnya ketemu Phnom Penh Crown atau Machida Zelvia di perempat final.</span></div></div>
+    <div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Tim</th><th>Main</th><th class="hide">M</th><th class="hide">S</th><th class="hide">K</th><th>Gol</th><th>SG</th><th>Poin</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="key"><span><i style="background:var(--blue);outline:2px solid #fff"></i>Persaingan juara</span><span><i style="background:#8a1c2b"></i>Zona degradasi</span><span>M menang · S seri · K kalah · SG selisih gol</span></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Hitung-hitungan juara</h3>
+        <div class="big" id="gap">-8</div>
+        <p id="gapTxt"></p>
+        <div class="race" id="race" aria-label="Poin lima besar, bagian bergaris adalah potensi dari laga tunda Persib"></div>
+        <p style="font-size:13px">Bagian bergaris: tambahan 6 poin kalau Persib menang di dua laga yang belum dimainkan.</p>
+      </div>
+      <div class="card">
+        <h3>Shopee Cup · Grup B</h3>
+        <table class="mini"><tbody>
+          <tr><td>1. JDT</td><td>4 laga</td><td>10</td></tr>
+          <tr class="me"><td>2. Persib</td><td>4 laga</td><td>7</td></tr>
+        </tbody></table>
+        <p>Persib tertinggal 3 poin dari JDT setelah imbang 0-0 di GBLA.</p>
+      </div>
     </div>
   </div>
+  <p class="note">Sumber: ligaindonesiabaru.com, persib.co.id, CNN Indonesia.</p>
 </div></section>
 
-<section class="band grid" id="klasemen" style="background-color:var(--blue)"><div class="wrap">
-  <h2>Klasemen <span class="hl">Super League</span></h2>
-  <p class="lead">Persib baru main 13 laga, dua lebih sedikit dari Dewa United dan Persija. Diperbarui 18 Desember 2026.</p>
-  <div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Tim</th><th>Main</th><th class="hide">M</th><th class="hide">S</th><th class="hide">K</th><th>Gol</th><th>SG</th><th>Poin</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <p class="note">Sumber: persib.co.id. Keterangan: M menang, S seri, K kalah, SG selisih gol.</p>
-</div></section>
-
-<section class="band" id="bedah"><div class="wrap">
-  <h2>Bedah <span class="hl">laga</span></h2>
-  <p class="lead">Analisa singkat laga terakhir dari tim Priden Blue. Versi videonya tayang di Instagram.</p>
-  <article class="bedah">
-    <div class="ph2" role="img" aria-label="Pelatih Persib Igor Tolic di konferensi pers"><blockquote>“Satu hal yang masih kurang adalah penyelesaian akhir.”<small>Igor Tolic, usai laga vs JDT</small></blockquote></div>
-    <div class="bx">
-      <div class="kick" style="color:#123C8C"><span style="background:#123C8C;color:#fff">FT 0-0</span>Persib vs JDT · Shopee Cup · 17 Des 2026</div>
-      <h3 style="margin-top:14px">Bukan soal sial, soal cara menyerang</h3>
-      <ul class="pts">
-        <li><i>1</i><div><b>Serangan terlalu lebar</b><span>Dengan 3-4-3, bola sering berakhir jadi umpan silang ke kotak yang dijaga rapat JDT.</span></div></li>
-        <li><i>2</i><div><b>Tengah tanpa kreator</b><span>Dedi dan Guaycochea bertugas menjaga keseimbangan. Haye dan Peralta mulai dari bangku cadangan.</span></div></li>
-        <li><i>3</i><div><b>Koreksi di menit 64</b><span>Peralta, Klok, dan Berguinho masuk sekaligus. Tekanan naik, Berguinho sempat membentur tiang, tapi skor tetap 0-0.</span></div></li>
-      </ul>
-      <p class="note" style="color:#3a4a6e">Sumber: persib.co.id, CNN Indonesia.</p>
-      <a class="btn" style="background:#123C8C;color:#fff;border-color:#123C8C;margin-top:8px" href="https://www.instagram.com/pridenblue.football/">Tonton di Instagram</a>
+<section class="band" id="acl"><div class="wrap">
+  <h2>Jalur <span class="hl">ACL Two</span></h2>
+  <p class="lead">Persib lolos ke 16 besar sebagai juara Grup E dengan nilai sempurna 18 poin, di atas runner-up FC Seoul. Undian di Kuala Lumpur, 17 Desember 2026, mempertemukan Persib dengan BG Pathum United.</p>
+  <div class="brk">
+    <div class="rd"><h3>16 Besar · Feb 2027</h3>
+      <div class="tie me"><div><img src="img/c/bgpathum.png" alt="">BG Pathum United</div><div><img src="img/c/persib-afc.png" alt="">Persib</div><small>Leg 1 tandang 9–11 Feb · Leg 2 GBLA 16–18 Feb</small></div>
+      <div class="tie"><div><span class="badge">PPC</span>Phnom Penh Crown</div><div><span class="badge">MZ</span>FC Machida Zelvia</div><small>16 besar, dua leg</small></div>
     </div>
-  </article>
+    <div class="rd"><h3>Perempat final</h3>
+      <div class="tie"><div><img src="img/c/persib-afc.png" alt="">Pemenang Persib / BG Pathum</div><div class="tbd"><span class="badge">?</span>Pemenang Phnom Penh / Machida</div><small>Jadwal menyusul dari AFC</small></div>
+    </div>
+    <div class="card"><h3>Catatan</h3><p>Musim lalu Persib terhenti di 16 besar oleh <b>Ratchaburi</b>, kalah agregat 1-3. Kali ini Persib main di kandang pada leg kedua.</p></div>
+  </div>
+  <p class="note">Sumber: persib.co.id.</p>
 </div></section>
 
-<section class="band grid" id="tiket" style="background-color:var(--blue)"><div class="wrap">
+<section class="band grid bl" id="tiket"><div class="wrap">
   <h2>Tiket <span class="hl">GBLA</span></h2>
-  <p class="lead">Persib vs Bhayangkara Presisi Lampung FC, pekan ke-16 Super League. Rabu, 23 Desember 2026, 19.00 WIB, Stadion GBLA.</p>
+  <p class="lead">Persib vs Bhayangkara Presisi Lampung FC, pekan 16 Super League. Rabu, 23 Desember 2026, 19.00 WIB, Stadion GBLA.</p>
   <div class="tk">
     <div class="price" id="price"></div>
     <ul class="warn">
@@ -247,70 +319,155 @@ footer p{color:var(--mute);font-size:14px;margin:6px 0 0;max-width:60ch}
   <p class="note">Sumber: persib.co.id.</p>
 </div></section>
 
-<section class="band" id="skuad"><div class="wrap">
+<section class="band" id="bedah"><div class="wrap">
+  <h2>Bedah <span class="hl">laga</span></h2>
+  <p class="lead">Analisa singkat laga terakhir dari tim Priden Blue. Versi videonya tayang di Instagram.</p>
+  <article class="bedah">
+    <div class="ph2" role="img" aria-label="Igor Tolic di konferensi pers"><blockquote>“Satu hal yang masih kurang adalah penyelesaian akhir.”<small>Igor Tolic, usai laga vs JDT</small></blockquote></div>
+    <div class="bx">
+      <div class="kick" style="color:#123C8C"><span style="background:#123C8C;color:#fff">FT 0-0</span>Persib vs JDT · Shopee Cup · 17 Des 2026</div>
+      <h3>Bukan soal sial, soal cara menyerang</h3>
+      <ul class="pts">
+        <li><i>1</i><div><b>Serangan terlalu lebar</b><span>Dengan 3-4-3, bola sering berakhir jadi umpan silang ke kotak yang dijaga rapat JDT.</span></div></li>
+        <li><i>2</i><div><b>Tengah tanpa kreator</b><span>Dedi dan Guaycochea bertugas menjaga keseimbangan. Haye dan Peralta mulai dari bangku cadangan.</span></div></li>
+        <li><i>3</i><div><b>Koreksi di menit 64</b><span>Peralta, Klok, dan Berguinho masuk sekaligus. Tekanan naik, Berguinho sempat membentur tiang, tapi skor tetap 0-0.</span></div></li>
+      </ul>
+      <p class="note" style="color:#3a4a6e">Sumber: persib.co.id, CNN Indonesia.</p>
+      <a class="btn b" style="margin-top:6px" href="https://www.instagram.com/pridenblue.football/">Tonton di Instagram</a>
+    </div>
+  </article>
+</div></section>
+
+<section class="band grid bl" id="skuad"><div class="wrap">
   <h2>Skuad <span class="hl">Persib</span></h2>
-  <p class="lead">Skuad 2026/27 sesuai daftar pemain resmi klub.</p>
-  <div class="chips" role="group" aria-label="Saring posisi">
-    <button id="f-all" aria-pressed="true" data-p="">Semua</button><button id="f-gk" aria-pressed="false" data-p="Goal Keeper">Kiper</button><button id="f-df" aria-pressed="false" data-p="Defender">Belakang</button><button id="f-mf" aria-pressed="false" data-p="MidFielder">Tengah</button><button id="f-st" aria-pressed="false" data-p="Striker">Depan</button>
+  <p class="lead">Skuad 2026/27 lengkap dengan negara, usia, dan jumlah main di Super League.</p>
+  <div class="bar">
+    <div class="chips" role="group" aria-label="Saring posisi" id="fPos"></div>
+    <input class="find" id="sqQ" type="search" placeholder="Cari nama atau nomor" aria-label="Cari pemain">
   </div>
   <div class="sq" id="sq"></div>
-  <p class="note">Foto: persib.co.id. Pemain tanpa foto ditampilkan dengan nomor punggung.</p>
+  <p class="note">Sumber: persib.co.id, ligaindonesiabaru.com. Pemain tanpa foto ditampilkan dengan nomor punggung.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <div><a class="logo" href="#top"><svg width="26" height="42" viewBox="0 0 62 100" aria-hidden="true"><path d="M4 98 C 6 60, 14 30, 26 2 L 18 4 C 8 32, 1 62, 4 98 Z M24 98 C 26 60, 34 30, 46 2 L 38 4 C 28 32, 21 62, 24 98 Z M44 98 C 46 60, 54 30, 66 2 L 58 4 C 48 32, 41 62, 44 98 Z" fill="#fff"/></svg><b>PRIDEN<br><span>BLUE.</span></b></a>
-  <p>Media fans independen untuk bobotoh. Bukan kanal resmi PERSIB. Data dari persib.co.id dan media nasional, diperbarui 18 Desember 2026.</p></div>
+  <p>Media fans independen untuk bobotoh. Bukan kanal resmi PERSIB. Nama dan logo klub milik pemiliknya masing-masing. Diperbarui 18 Desember 2026.</p></div>
+  <div><h3>Sumber data</h3><ul><li>ligaindonesiabaru.com: jadwal, hasil, dan klasemen Super League</li><li>persib.co.id: berita, tiket, skuad, ACL Two</li><li>CNN Indonesia: laporan pertandingan</li></ul></div>
   <a class="btn" href="https://www.instagram.com/pridenblue.football/">Follow @pridenblue.football</a>
 </div></footer>
 
 <script>
 {
-const C={'AREMA FC':'are','BALI UNITED FC':'bal','BHAYANGKARA FC':'bhy','BORNEO FC SAMARINDA':'bor','DEWA UNITED':'dwu','GARUDAYAKSA FC':'gar','JAVA UNITED':'jav','MADURA UNITED FC':'mdu','PERSIJA JAKARTA':'psj','PERSIK KEDIRI':'psk','PSM MAKASSAR':'psm','PERSIB BANDUNG':'persib','LION CITY SAILORS':'lioncity','JOHOR DARUL TAKZIM':'jdt.svg'};
-const NM={'PERSIB BANDUNG':'Persib','AREMA FC':'Arema FC','BHAYANGKARA FC':'Bhayangkara FC','PSIM YOGYAKARTA':'PSIM','BORNEO FC SAMARINDA':'Borneo FC','DEWA UNITED':'Dewa United','JOHOR DARUL TAKZIM':'JDT','PSS SLEMAN':'PSS Sleman','LION CITY SAILORS':'Lion City','PERSEBAYA SURABAYA':'Persebaya','VIETTEL FC':'Viettel FC','PERSIJA JAKARTA':'Persija','PERSITA TANGERANG':'Persita','MADURA UNITED FC':'Madura United','BALI UNITED FC':'Bali United','JAVA UNITED':'Java United','PSM MAKASSAR':'PSM Makassar','PERSIK KEDIRI':'Persik','GARUDAYAKSA FC':'Garudayaksa','ISENMULANG KALTENG FC':'Isenmulang Kalteng','PERSIJAP JEPARA':'Persijap'};
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const title=s=>NM[s]||s;
-const afc=comp=>/shopee|acl/i.test(comp);
-const crest=(t,comp)=>{let k=C[t];if(k==='persib'&&afc(comp))k='persib-afc';if(!k)return `<span class="badge" aria-hidden="true">${esc(t.split(' ').map(w=>w[0]).join('').slice(0,3))}</span>`;return `<img src="img/c/${k.includes('.')?k:k+'.png'}" alt="" loading="lazy">`};
+const CR={'Arema FC':'are','Bali United':'bal','Bhayangkara':'bhy','Borneo FC':'bor','Dewa United':'dwu','Garudayaksa':'gar','Java United':'jav','Madura United':'mdu','Persija':'psj','Persik':'psk','PSM Makassar':'psm','Lion City Sailors':'lioncity','JDT':'jdt.svg','BG Pathum United':'bgpathum'};
+const COMP={L:'Super League',A:'ACL Two',S:'Shopee Cup'};
+const crest=(t,c)=>{let k=t==='Persib'?(c==='L'?'persib':'persib-afc'):CR[t];if(!k)return `<span class="badge" aria-hidden="true">${esc(t.replace(/^(FC|PS) /,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase())}</span>`;return `<img src="img/c/${k.includes('.')?k:k+'.png'}" alt="">`};
+const GB='Gelora Bandung Lautan Api';
+// [tanggal, jam WIB, tuan rumah, tamu, skor, stadion, kompetisi, catatan]
+const M=[
+['2026-09-06','','Persib','PSM Makassar','3-1',GB,'L'],
+['2026-09-12','','Persija','Persib','2-1','Gelora Bung Karno','L'],
+['2026-09-20','','Persijap','Persib','1-2','Gelora Bumi Kartini','L'],
+['2026-10-11','','Persib','Dewa United','2-2','Si Jalak Harupat','L'],
+['2026-10-18','','Persib','Persik','1-0','Si Jalak Harupat','L'],
+['2026-10-22','','Madura United','Persib','1-0','Gelora Madura Ratu Pamelingan','L'],
+['2026-10-25','','Garudayaksa','Persib','1-2','Pakansari','L'],
+['2026-11-01','','Persib','Isenmulang Kalteng','4-0','Si Jalak Harupat','L'],
+['2026-11-08','','Java United','Persib','2-1','Jatidiri','L'],
+['2026-11-22','','Persib','Bali United','2-1',GB,'L'],
+['2026-11-29','','Persita','Persib','2-1','Banten International Stadium','L'],
+['2026-12-02','17:00','Viettel','Persib','0-1','Hang Day','A'],
+['2026-12-06','15:30','Persebaya','Persib','1-3','Gelora Bung Tomo','L'],
+['2026-12-10','18:30','Lion City Sailors','Persib','3-0','Jalan Besar','S'],
+['2026-12-14','19:00','Persib','PSS Sleman','4-2',GB,'L'],
+['2026-12-17','19:30','Persib','JDT','0-0',GB,'S'],
+['2026-12-20','15:30','Arema FC','Persib','','Kanjuruhan','L','Pekan 15'],
+['2026-12-23','19:00','Persib','Bhayangkara','',GB,'L','Pekan 16 · tiket di PERSIB App'],
+['2026-12-27','19:00','Persib','PSIM','',GB,'L','Pekan 17'],
+['2027-01-14','15:30','Persib','Borneo FC','',GB,'L','Pekan 18'],
+['2027-01-18','15:30','Dewa United','Persib','','Banten International Stadium','L','Pekan 18 · duel lawan pemuncak'],
+['2027-01-23','15:30','Persib','Madura United','',GB,'L','Pekan 19'],
+['2027-01-30','15:30','Isenmulang Kalteng','Persib','','Tuah Pahoe','L','Pekan 20'],
+['2027-02-03','19:00','Persib','Persijap','',GB,'L','Pekan 21'],
+['2027-02-07','15:30','PSIM','Persib','','Sultan Agung','L','Pekan 21'],
+['2027-02-09','','BG Pathum United','Persib','','Kandang BG Pathum United','A','16 besar leg 1 · 9–11 Feb, tanggal pasti menyusul'],
+['2027-02-16','','Persib','BG Pathum United','',GB,'A','16 besar leg 2 · 16–18 Feb, tanggal pasti menyusul'],
+['2027-02-21','20:30','Persib','Java United','',GB,'L','Pekan 22'],
+['2027-02-28','20:30','PSS Sleman','Persib','','Maguwoharjo','L','Pekan 23'],
+['2027-03-21','19:00','Persib','Arema FC','',GB,'L','Pekan 25'],
+['2027-04-03','19:00','Bali United','Persib','','Kapten I Wayan Dipta','L','Pekan 26'],
+['2027-04-11','15:30','Persib','Persija','',GB,'L','Pekan 27'],
+['2027-04-18','19:00','Borneo FC','Persib','','Segiri','L','Pekan 28'],
+['2027-04-24','19:00','Persib','Garudayaksa','',GB,'L','Pekan 29'],
+['2027-05-03','19:00','PSM Makassar','Persib','','Gelora B. J. Habibie','L','Pekan 30'],
+['2027-05-08','15:30','Persib','Persebaya','',GB,'L','Pekan 31'],
+['2027-05-12','19:00','Persik','Persib','','Brawijaya','L','Pekan 32'],
+['2027-05-23','19:00','Bhayangkara','Persib','','PKOR Sumpah Pemuda','L','Pekan 33'],
+['','','Persib','Persita','','','L','Laga tunda pekan 24, jadwal belum dirilis operator liga']];
 const DAYS=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const d0=s=>{const [d,t]=s.split(' '),[y,m,dd]=d.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,dd)).getUTCDay();return {day:DAYS[w],txt:`${dd} ${MON[m-1]} ${y}`,time:t.replace(':','.')}};
-const CMP={'Liga 1 2026-2027':'Super League','Shopee Cup':'Shopee Cup','ACL TWO 2026/2027':'ACL Two'};
-const res=[
- ['2026-12-17 19:30','PERSIB BANDUNG','JOHOR DARUL TAKZIM','0-0','GBLA','Shopee Cup'],
- ['2026-12-14 19:00','PERSIB BANDUNG','PSS SLEMAN','4-2','GBLA','Liga 1 2026-2027'],
- ['2026-12-10 18:30','LION CITY SAILORS','PERSIB BANDUNG','3-0','Jalan Besar','Shopee Cup'],
- ['2026-12-06 15:30','PERSEBAYA SURABAYA','PERSIB BANDUNG','1-3','Gelora Bung Tomo','Liga 1 2026-2027'],
- ['2026-12-02 17:00','VIETTEL FC','PERSIB BANDUNG','0-1','Hang Day','ACL TWO 2026/2027']];
-const up=[
- ['2026-12-20 19:00','AREMA FC','PERSIB BANDUNG','Kanjuruhan'],
- ['2026-12-23 19:00','PERSIB BANDUNG','BHAYANGKARA FC','GBLA'],
- ['2026-12-27 19:00','PERSIB BANDUNG','PSIM YOGYAKARTA','GBLA'],
- ['2027-02-03 19:00','PERSIB BANDUNG','BORNEO FC SAMARINDA','GBLA'],
- ['2027-02-07 20:30','DEWA UNITED','PERSIB BANDUNG','Banten International Stadium']];
-const wdl=(h,a,s)=>{const [x,y]=s.split('-').map(Number),me=h==='PERSIB BANDUNG'?x-y:y-x;return me>0?'W':me<0?'L':'D'};
-const row=(dt,h,a,mid,venue,comp,r)=>{const d=d0(dt);return `<div class="m"><div class="dt">${d.day}, ${d.txt}<small>${d.time} WIB</small></div><div class="tm">${crest(h,comp)}<span>${esc(title(h))}</span></div><div class="sc${r?'':' k'}">${mid}</div><div class="tm r">${crest(a,comp)}<span>${esc(title(a))}</span></div><div class="cmp">${esc(CMP[comp]||comp)} · ${esc(venue)}${r?` <span class="res ${r}" title="${r==='W'?'Menang':r==='L'?'Kalah':'Imbang'}">${r==='W'?'M':r==='L'?'K':'S'}</span>`:''}</div></div>`};
-document.getElementById('res').innerHTML=res.map(([dt,h,a,s,v,c])=>row(dt,h,a,s,v,c,wdl(h,a,s))).join('');
-document.getElementById('form').innerHTML=res.slice().reverse().map(([dt,h,a,s])=>{const r=wdl(h,a,s);return `<span class="res ${r}">${r==='W'?'M':r==='L'?'K':'S'}</span>`}).join('');
-document.getElementById('up').innerHTML=up.map(([dt,h,a,v])=>row(dt,h,a,'vs',v,'Liga 1 2026-2027','')).join('');
-const tb=[['DEWA UNITED',15,10,3,2,31,15,33],['PERSIJA JAKARTA',15,10,2,3,29,11,32],['PERSITA TANGERANG',14,8,4,2,29,18,28],['PERSIB BANDUNG',13,8,1,4,26,16,25],['MADURA UNITED FC',15,7,3,5,21,16,24],['BALI UNITED FC',14,7,2,5,32,17,23],['JAVA UNITED',14,6,5,3,21,15,21],['BORNEO FC SAMARINDA',13,6,2,5,16,15,20],['BHAYANGKARA FC',14,4,8,2,16,16,20],['AREMA FC',14,5,3,6,25,27,18],['PSM MAKASSAR',15,4,6,5,17,23,18],['PERSIK KEDIRI',14,5,2,7,22,24,17],['GARUDAYAKSA FC',15,5,2,8,17,33,17],['ISENMULANG KALTENG FC',15,5,3,7,13,24,16],['PSIM YOGYAKARTA',14,4,3,7,14,19,15],['PERSEBAYA SURABAYA',14,3,5,6,12,17,14],['PSS SLEMAN',14,2,2,10,20,32,8],['PERSIJAP JEPARA',14,0,2,12,9,32,2]];
-document.getElementById('tb').innerHTML=tb.map(([t,p,w,d,l,gf,ga,pts],i)=>`<tr${t==='PERSIB BANDUNG'?' class="me"':''}><td>${i+1}</td><td><span class="t">${crest(t,'Liga')}${esc(title(t))}</span></td><td>${p}</td><td class="hide">${w}</td><td class="hide">${d}</td><td class="hide">${l}</td><td>${gf}:${ga}</td><td>${gf-ga>0?'+':''}${gf-ga}</td><td>${pts}</td></tr>`).join('');
-document.getElementById('price').innerHTML=[['VIP Utama','400.000'],['VBU Lounge','350.000'],['VIP Barat Utara & Selatan','200.000'],['Timur, Selatan & Utara','125.000']].map(([k,v])=>`<div><span>${k}</span><b>Rp${v}</b></div>`).join('');
-const POS={'Goal Keeper':'Kiper','Defender':'Belakang','MidFielder':'Tengah','Striker':'Depan'};
-const FOTO=new Set(['ikhwan-ali-tanamal','uilliam-barros','beckham-putra-nugraha-496','rosembergne-da-silva','dado','fitrah-maulana-mr-1','kakang-rudianto-1','marc-anthony-klok-1','luciano-guaycochea','gabriel-mutombo','patricio-matricardi','mariano-peralta','ragnar-oeratmangoen','thom-jan-marinus-haye']);
-const sq=[[81,'Fitrah Maulana','Goal Keeper','fitrah-maulana-mr-1'],[14,'Teja Paku Alam','Goal Keeper','teja-paku-alam-1'],[60,'M Rhaka Syafaka','Goal Keeper','mrsbilhuda'],[2,'Eliano Reijnders','Defender','eliano-reijnders'],[3,'Gabriel Mutombo','Defender','gabriel-mutombo'],[4,'Julio Cesar','Defender','julio-cesar'],[5,'Kakang Rudianto','Defender','kakang-rudianto-1'],[6,'Sandy Walsh','Defender','sandy-walsh'],[22,'Danijel Loncar','Defender','danijel-loncar'],[40,'Ikhwan Ali Tanamal','Defender','ikhwan-ali-tanamal'],[48,'Patricio Matricardi','Defender','patricio-matricardi'],[66,'Kevin M.I Pasha','Defender','kevin-mi-pasha'],[7,'Beckham Putra','MidFielder','beckham-putra-nugraha-496'],[8,'Luciano Guaycochea','MidFielder','luciano-guaycochea'],[11,'Dedi Kusnandar','MidFielder','dado'],[13,'Febri Hariyadi','MidFielder','febri-hariyadi'],[17,'Gakuto Notsuda','MidFielder','gakuto-notsuda'],[18,'Adam Alis','MidFielder','adam-alis-s-1'],[23,'Marc Klok','MidFielder','marc-anthony-klok-1'],[30,'Rafi Rasyiq','MidFielder','rafirasyiq'],[33,'Thom Haye','MidFielder','thom-jan-marinus-haye'],[36,'Athaya Zahran','MidFielder','athaya-zahran-1'],[97,'Berguinho','MidFielder','rosembergne-da-silva'],[9,'Luka Menalo','Striker','luka-menalo'],[10,'Mariano Peralta','Striker','mariano-peralta'],[77,'Ragnar Oeratmangoen','Striker','ragnar-oeratmangoen'],[94,'Uilliam Barros','Striker','uilliam-barros'],[99,'Balsa Sekulic','Striker','balsa-sekulic']];
-const sqEl=document.getElementById('sq');
-const draw=p=>{sqEl.innerHTML=sq.filter(x=>!p||x[2]===p).map(([n,nm,ps,sl])=>FOTO.has(sl)?`<div class="pl"><img src="img/p/${sl}.jpg" alt="${esc(nm)}"><span class="no">${n}</span><div class="nm"><b>${esc(nm)}</b><small>${POS[ps]}</small></div></div>`:`<div class="pl nofoto"><span class="big">${n}</span><span class="no">${n}</span><div class="nm"><b>${esc(nm)}</b><small>${POS[ps]}</small></div></div>`).join('')};
-let pos='';try{pos=localStorage.getItem('pb-pos')||''}catch(e){}
-const btns=[...document.querySelectorAll('.chips button')];
-const setPos=p=>{pos=p;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));draw(p);try{localStorage.setItem('pb-pos',p)}catch(e){}};
-btns.forEach(b=>b.addEventListener('click',()=>setPos(b.dataset.p)));setPos(pos);
-// hitung mundur ke laga berikutnya (WIB = UTC+7)
-const ko=Date.UTC(2026,11,20,12,0);
-const tick=()=>{let s=Math.max(0,Math.floor((ko-Date.now())/1000));const D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60);
- document.getElementById('cdD').textContent=D;document.getElementById('cdH').textContent=String(H).padStart(2,'0');document.getElementById('cdM').textContent=String(M).padStart(2,'0');
- if(s===0)document.getElementById('cd').innerHTML='<div style="flex:1"><b style="font-size:30px">Laga sedang/sudah berjalan</b><small>Cek hasil terbaru di Instagram Priden Blue</small></div>';};
-tick();const iv=setInterval(()=>{tick()},20000);
-addEventListener('claude:export',e=>e.detail.setRows('#sq',sq.map(([n,nm,ps])=>({Nomor:String(n),Nama:nm,Posisi:POS[ps]}))));
+const dinfo=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);return {day:DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()],txt:`${dd} ${MON[m-1]} ${y}`,y,m,dd}};
+const ko=x=>{if(!x[0]||!x[1])return null;const [y,m,d]=x[0].split('-').map(Number),[h,mi]=x[1].split(':').map(Number);return Date.UTC(y,m-1,d,h-7,mi)};
+const wdl=x=>{const [a,b]=x[4].split('-').map(Number),me=x[2]==='Persib'?a-b:b-a;return me>0?'W':me<0?'L':'D'};
+const RL={W:'M',D:'S',L:'K'},RT={W:'Menang',D:'Imbang',L:'Kalah'};
+const done=M.filter(x=>x[4]);const up=M.filter(x=>!x[4]);
+const now=Date.now();
+const nextM=up.find(x=>{const k=ko(x);return k&&k+2*3600e3>now})||up[0];
+const gcal=x=>{const k=ko(x);if(!k)return '';const f=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');const q=new URLSearchParams({action:'TEMPLATE',text:`${x[2]} vs ${x[3]} · ${COMP[x[6]]}`,dates:`${f(k)}/${f(k+2*3600e3)}`,details:'Pengingat laga dari Priden Blue Football. Cek jam terbaru menjelang laga.',location:x[5]});return 'https://calendar.google.com/calendar/render?'+q};
+// hero
+{const x=nextM,d=dinfo(x[0]);
+ $('hComp').textContent=COMP[x[6]]+(x[7]?' · '+x[7].split(' · ')[0]:'');
+ $('hVs').innerHTML=`${crest(x[2],x[6])}<h1>${esc(x[2].replace(' FC',''))}</h1><span class="v">vs</span><h1>${esc(x[3].replace(' FC',''))}</h1>${crest(x[3],x[6])}`;
+ $('hMeta').innerHTML=`<span><b>${d.day}, ${d.txt}</b></span><span><b>${x[1].replace(':','.')} WIB</b></span><span>Stadion ${esc(x[5])}</span>`;
+ const g=gcal(x);if(g)$('hCal').href=g;
+ const l=done[done.length-1];$('last').innerHTML=`<span class="tag">FT</span>${crest(l[2],l[6])}<b>${esc(l[4])}</b>${crest(l[3],l[6])}<small>${COMP[l[6]]}<br>${esc(l[2]==='Persib'?'vs '+l[3]:'di '+l[2])}</small>`;
+ $('trend').innerHTML='Tren 5 laga '+done.slice(-5).map(r=>{const w=wdl(r);return `<span class="res ${w}" title="${RT[w]} ${esc(r[2])} ${esc(r[4])} ${esc(r[3])}">${RL[w]}</span>`}).join('');
+ const k=ko(x);const tick=()=>{let s=Math.max(0,Math.floor((k-Date.now())/1000));
+  $('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');$('cdM').textContent=String(Math.floor(s%3600/60)).padStart(2,'0');$('cdS').textContent=String(s%60).padStart(2,'0');
+  if(s===0){$('cd').innerHTML='<div style="grid-column:1/-1"><b style="font-size:28px">Laga sedang berjalan</b><small>Pantau skornya di Instagram Priden Blue</small></div>';clearInterval(timer)}};
+ const timer=setInterval(tick,1000);tick();}
+// fixtures
+let fc='',fs='up';
+try{fc=localStorage.getItem('pb-fc')||'';fs=localStorage.getItem('pb-fs')||'up'}catch(e){}
+const row=x=>{const d=dinfo(x[0]),isNext=x===nextM,r=x[4]?wdl(x):'';const g=gcal(x);
+ return `<div class="m${x[4]?' done':''}${isNext?' next':''}"><div class="dt">${d?`${d.day}, ${d.txt}`:'Tanggal menyusul'}<small>${x[1]?x[1].replace(':','.')+' WIB':(x[4]?'Selesai':'Jam menyusul')}</small></div><div class="tm">${crest(x[2],x[6])}<span>${esc(x[2])}</span></div><div class="sc${x[4]?'':' k'}">${x[4]?esc(x[4]):'vs'}</div><div class="tm r">${crest(x[3],x[6])}<span>${esc(x[3])}</span></div><div class="act">${r?`<span class="res ${r}" title="${RT[r]}">${RL[r]}</span>`:(g?`<a class="cal" href="${g}" aria-label="Tambah ${esc(x[2])} vs ${esc(x[3])} ke Google Calendar">+ Kalender</a>`:'')}</div><div class="sub"><b>${COMP[x[6]]}</b>${x[5]?`<span>${esc(x[5])}</span>`:''}${x[7]?`<span>${esc(x[7])}</span>`:''}${isNext?'<b>Laga berikutnya</b>':''}</div></div>`};
+const drawFx=()=>{let L=M.filter(x=>!fc||x[6]===fc);
+ if(fs==='up')L=L.filter(x=>!x[4]);else if(fs==='done')L=L.filter(x=>x[4]).reverse();
+ $('fx').innerHTML=L.length?L.map(row).join(''):'<div class="empty">Belum ada laga di pilihan ini.</div>';
+ const cnt=c=>M.filter(x=>!c||x[6]===c);
+ $('fComp').innerHTML=[['','Semua'],['L','Super League'],['A','ACL Two'],['S','Shopee Cup']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${fc===k}">${t}<i>${cnt(k).length}</i></button>`).join('');
+ const base=cnt(fc);$('fStat').innerHTML=[['up','Akan datang',base.filter(x=>!x[4]).length],['done','Selesai',base.filter(x=>x[4]).length],['all','Semua',base.length]].map(([k,t,n])=>`<button type="button" data-k="${k}" aria-pressed="${fs===k}">${t}<i>${n}</i></button>`).join('');
+ try{localStorage.setItem('pb-fc',fc);localStorage.setItem('pb-fs',fs)}catch(e){}};
+$('fComp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fc=b.dataset.k;drawFx()}});
+$('fStat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fs=b.dataset.k;drawFx()}});
+drawFx();
+// klasemen
+const T=[['Dewa United',15,10,3,2,31,15,33],['Persija',15,10,2,3,29,11,32],['Persita',14,8,4,2,29,18,28],['Persib',13,8,1,4,26,16,25],['Madura United',15,7,3,5,21,16,24],['Bali United',14,7,2,5,32,17,23],['Java United',14,6,5,3,21,15,21],['Borneo FC',13,6,2,5,16,15,20],['Bhayangkara',14,4,8,2,16,16,20],['Arema FC',14,5,3,6,25,27,18],['PSM Makassar',15,4,6,5,17,23,18],['Persik',14,5,2,7,22,24,17],['Garudayaksa',15,5,2,8,17,33,17],['Isenmulang Kalteng',15,5,3,7,13,24,16],['PSIM',14,4,3,7,14,19,15],['Persebaya',14,3,5,6,12,17,14],['PSS Sleman',14,2,2,10,20,32,8],['Persijap',14,0,2,12,9,32,2]];
+$('tb').innerHTML=T.map(([t,p,w,d,l,gf,ga,pts],i)=>`<tr class="${t==='Persib'?'me ':''}${i<4?'z1':i>14?'z3':''}"><td>${i+1}</td><td><span class="t">${crest(t,'L')}${esc(t)}</span></td><td>${p}</td><td class="hide">${w}</td><td class="hide">${d}</td><td class="hide">${l}</td><td>${gf}:${ga}</td><td>${gf-ga>0?'+':''}${gf-ga}</td><td>${pts}</td></tr>`).join('');
+{const top=T[0],me=T.find(r=>r[0]==='Persib'),gap=top[7]-me[7],hand=top[1]-me[1],left=34-me[1];
+ $('gap').textContent='-'+gap;
+ $('gapTxt').innerHTML=`Persib tertinggal <b>${gap} poin</b> dari ${esc(top[0])}, tapi baru main ${me[1]} laga, <b>${hand} lebih sedikit</b>. Kalau dua laga itu dimenangi, jaraknya tinggal <b>${gap-hand*3} poin</b>. Duel langsung lawan ${esc(top[0])} digelar <b>18 Januari 2027</b> di Banten International Stadium. Sisa ${left} laga, poin maksimal Persib ${me[7]+left*3}.`;
+ const mx=Math.max(...T.slice(0,5).map(r=>r[7]+(r[0]==='Persib'?6:0)));
+ $('race').innerHTML=T.slice(0,5).map(r=>{const me=r[0]==='Persib';return `<div class="${me?'me':''}"><span>${esc(r[0])}</span><span class="tr"><span class="f" style="width:${r[7]/mx*100}%"></span>${me?`<span class="g" style="width:${6/mx*100}%"></span>`:''}</span><span>${r[7]}</span></div>`}).join('');}
+$('price').innerHTML=[['VIP Utama','400.000'],['VBU Lounge','350.000'],['VIP Barat Utara & Selatan','200.000'],['Timur, Selatan & Utara','125.000']].map(([k,v])=>`<div><span>${k}</span><b>Rp${v}</b></div>`).join('');
+// skuad: [no, nama, posisi, slug foto, negara, usia, main liga]
+const POS={G:'Kiper',D:'Belakang',M:'Tengah',F:'Depan'};
+const SQ=[[81,'Fitrah Maulana','G','fitrah-maulana-mr-1','Indonesia',20,5],[14,'Teja Paku Alam','G','','Indonesia',32,9],[60,'M Rhaka Syafaka','G','','Indonesia',18,0],
+[2,'Eliano Reijnders','D','','Indonesia',26,11],[3,'Gabriel Mutombo','D','gabriel-mutombo','Prancis',30,6],[4,'Julio Cesar','D','','Brasil',31,10],[5,'Kakang Rudianto','D','kakang-rudianto-1','Indonesia',23,4],[6,'Sandy Walsh','D','','Indonesia',31,8],[22,'Danijel Loncar','D','','Kroasia',29,9],[40,'Ikhwan Ali Tanamal','D','ikhwan-ali-tanamal','Indonesia',23,7],[48,'Patricio Matricardi','D','patricio-matricardi','Argentina',32,13],[66,'Kevin M.I Pasha','D','','',0,null],
+[7,'Beckham Putra','M','beckham-putra-nugraha-496','Indonesia',25,10],[8,'Luciano Guaycochea','M','luciano-guaycochea','Argentina',34,4],[11,'Dedi Kusnandar','M','dado','Indonesia',35,7],[13,'Febri Hariyadi','M','','',0,null],[17,'Gakuto Notsuda','M','','Jepang',32,5],[18,'Adam Alis','M','','Indonesia',33,12],[19,'Nazriel Alfaro','M','','Indonesia',18,1],[23,'Marc Klok','M','marc-anthony-klok-1','Indonesia',33,10],[30,'Rafi Rasyiq','M','','Indonesia',18,0],[33,'Thom Haye','M','thom-jan-marinus-haye','Indonesia',31,12],[36,'Athaya Zahran','M','','',0,null],[97,'Berguinho','M','rosembergne-da-silva','Brasil',29,9],
+[9,'Luka Menalo','F','','Kroasia',30,13],[10,'Mariano Peralta','F','mariano-peralta','Argentina',28,10],[77,'Ragnar Oeratmangoen','F','ragnar-oeratmangoen','Indonesia',28,9],[94,'Uilliam Barros','F','uilliam-barros','Brasil',32,13],[99,'Balsa Sekulic','F','','Montenegro',28,12]];
+let pos='',q='';try{pos=localStorage.getItem('pb-pos2')||''}catch(e){}
+const info=p=>[POS[p[2]],p[4],p[5]?p[5]+' th':'',p[6]!=null?p[6]+' main':''].filter(Boolean).join(' · ');
+const drawSq=()=>{const s=q.trim().toLowerCase();const L=SQ.filter(p=>(!pos||p[2]===pos)&&(!s||p[1].toLowerCase().includes(s)||String(p[0])===s));
+ $('fPos').innerHTML=[['','Semua'],['G','Kiper'],['D','Belakang'],['M','Tengah'],['F','Depan']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${pos===k}">${t}<i>${SQ.filter(p=>!k||p[2]===k).length}</i></button>`).join('');
+ $('sq').innerHTML=L.length?L.map(p=>p[3]?`<div class="pl"><img src="img/p/${p[3]}.jpg" alt="${esc(p[1])}"><span class="no">${p[0]}</span><div class="nm"><b>${esc(p[1])}</b><small>${esc(info(p))}</small></div></div>`:`<div class="pl nofoto"><span class="bg">${p[0]}</span><span class="no">${p[0]}</span><div class="nm"><b>${esc(p[1])}</b><small>${esc(info(p))}</small></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">Pemain nggak ketemu.</div>';
+ try{localStorage.setItem('pb-pos2',pos)}catch(e){}};
+$('fPos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pos=b.dataset.k;drawSq()}});
+$('sqQ').addEventListener('input',e=>{q=e.target.value;drawSq()});
+q=$('sqQ').value;drawSq();
+addEventListener('claude:export',e=>{e.detail.setRows('#fx',M.map(x=>({Tanggal:x[0]||'Menyusul',Jam:x[1]||'',Kompetisi:COMP[x[6]],Tuan_rumah:x[2],Tamu:x[3],Skor:x[4]||'',Stadion:x[5],Catatan:x[7]||''})));e.detail.setRows('#sq',SQ.map(p=>({Nomor:String(p[0]),Nama:p[1],Posisi:POS[p[2]],Negara:p[4],Usia:p[5]?String(p[5]):'',Main:p[6]!=null?String(p[6]):''})))});
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sqQ').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
