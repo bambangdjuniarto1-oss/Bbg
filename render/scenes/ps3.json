@@ -47,14 +47,16 @@
    "bubble": "Pemain **>Rp1 M**, pelatih **>Rp800 jt**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "P08",
    "bubble": "10 M x 12 = **Rp120 M**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 240
   },
   {
    "id": "P09",

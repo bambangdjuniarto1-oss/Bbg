@@ -183,7 +183,7 @@ FLASH = [(t, .22 if t in BIG else .15, "r" if t in RED else "w") for t in KEYS i
 CHROMA = [(16.94, .3), (30.2, .3), (56.8, .35), (58.38, .3), (64.65, .3)]
 PALE = [0, 0, "NONE"]
 
-SHIFT = {}
+SHIFT = {"P07": 150, "P08": 240}
 
 scenes = []
 for sid, bub in S:
