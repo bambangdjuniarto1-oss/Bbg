@@ -78,7 +78,7 @@ def norm(x):
 
 
 assert sum(c[0] for c in CUES) == len(WORDS), (sum(c[0] for c in CUES), len(WORDS))
-SUBY = []   # (t0, t1, y) posisi subtitle khusus
+SUBY = [(14.1, 17.85, 1420)]   # (t0, t1, y) posisi subtitle khusus (P05: hindari petak bulan)
 SUBS = []
 i = 0
 for k, (nw, txt) in enumerate(CUES):
@@ -183,7 +183,8 @@ FLASH = [(t, .22 if t in BIG else .15, "r" if t in RED else "w") for t in KEYS i
 CHROMA = [(16.94, .3), (30.2, .3), (56.8, .35), (58.38, .3), (64.65, .3)]
 PALE = [0, 0, "NONE"]
 
-SHIFT = {"P07": 150, "P08": 240}
+SHIFT = {"P03": 220, "P04": 230, "P05": 230, "P06": 150, "P07": 150, "P08": 240, "P13": 210, "P15": 225,
+         "P16": 160, "P17": 230, "P19": 140, "P20": 230, "P21": 150, "P22": 140}
 
 scenes = []
 for sid, bub in S:

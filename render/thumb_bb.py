@@ -151,10 +151,10 @@ SPEC = {
                    card_imgs=["jbt/full/J10/frames/0150.png", "jbt/full/J02/frames/0070.png"],
                    tile_glob=["jbt/full/J0[1568]/frames/00[4-6]0.png", "jbt/full/J1[358]/frames/00[4-6]0.png"],
                    title="Modal 1,2 Juta, Salah Harga Bisa Boncos", foot="Bedah Bisnis", accent="#F2A93B", bg="#141A36"),
-    "ps3": dict(logo="ps3/tex/lg_persib.png", part="PART 3", card_imgs=["ps3/full/P05/frames/0100.png", "ps3/full/P15/frames/0150.png"],
+    "ps3": dict(logo="ps3/tex/lg_persib.png", part="PART 3", card_imgs=["ps3/full/P01/frames/0080.png", "ps3/full/P08/frames/0190.png"],
                 tile_glob=["ps3/full/P0[1-9]/frames/00[4-8]0.png", "ps3/full/P1[0-6]/frames/00[4-8]0.png"],
                 title="Title Prize = One Month of Salary.", accent="#F5B400", bg="#06122E"),
-    "ps3_id": dict(logo="ps3/tex/lg_persib.png", part="PART 3", card_imgs=["ps3/full/P05/frames/0100.png", "ps3/full/P15/frames/0150.png"],
+    "ps3_id": dict(logo="ps3/tex/lg_persib.png", part="PART 3", card_imgs=["ps3/full/P01/frames/0080.png", "ps3/full/P08/frames/0190.png"],
                    tile_glob=["ps3/full/P0[1-9]/frames/00[4-8]0.png", "ps3/full/P1[0-6]/frames/00[4-8]0.png"],
                    title="Hadiah Juara Cuma Cukup Gaji Sebulan.", foot="Bedah Bisnis", accent="#F5B400", bg="#06122E"),
 }

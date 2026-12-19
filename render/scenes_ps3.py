@@ -390,7 +390,7 @@ def pos_badge(name, num, loc, s=1.0, key_="psb_gold"):
     mb.disc_y(0, -.16 * s, 0, 1.05 * s, .02 * s, "ts_b4" if key_ == "psb_gold" else "hd_ink", n=40)
     ob = mb.build(loc)
     V.glow(ob, {key_: .5})
-    t = text3d(name + "_t", str(num), (0, -.36 * s, -.62 * s), 1.4 * s, "psb_gold" if key_ == "psb_gold" else "hd_white",
+    t = text3d(name + "_t", str(num), (0, -.36 * s, -.62 * s), 1.4 * s, "hd_ink" if key_ == "psb_gold" else "hd_white",
                2.5)
     t.parent = ob
     return ob

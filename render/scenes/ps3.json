@@ -19,28 +19,32 @@
    "bubble": "Kata **pakar SBM ITB**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 220
   },
   {
    "id": "P04",
    "bubble": "Gaji **±Rp10 M / bulan**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 230
   },
   {
    "id": "P05",
    "bubble": "Hadiah = **gaji 1 bulan**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 230
   },
   {
    "id": "P06",
    "bubble": "Pos 1: **GAJI**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "P07",
@@ -91,7 +95,8 @@
    "bubble": "Pos 4: **perjalanan**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 210
   },
   {
    "id": "P14",
@@ -105,21 +110,24 @@
    "bubble": "Total **±Rp160 M** semusim",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 225
   },
   {
    "id": "P16",
    "bubble": "**Rp4,7 M** tiap laga",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 160
   },
   {
    "id": "P17",
    "bubble": "Hadiah = **tambahan**, bukan pondasi",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 230
   },
   {
    "id": "P18",
@@ -133,28 +141,32 @@
    "bubble": "Template • **link di bio**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 140
   },
   {
    "id": "P20",
    "bubble": "CEO sehari: **+Rp10 M**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 230
   },
   {
    "id": "P21",
    "bubble": "Mau dipakai **buat apa?**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 150
   },
   {
    "id": "P22",
    "bubble": "**Tulis di komen**",
    "labels": [],
    "tilt": 0,
-   "theme": "neon"
+   "theme": "neon",
+   "shift_y": 140
   },
   {
    "id": "P23",
@@ -412,13 +424,15 @@
    14.122,
    15.522,
    "Artinya, **hadiah juara Liga**",
-   ""
+   "",
+   1420
   ],
   [
    15.522,
    17.853,
    "cuma cukup buat **bayar gaji 1 bulan.**",
-   ""
+   "",
+   1420
   ],
   [
    17.853,
