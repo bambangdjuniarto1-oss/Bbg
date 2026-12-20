@@ -149,7 +149,7 @@ def card(t0, t1, kicker, title, body="", src_="", accent="#1F5BB8", y=1180, ts=4
 
 CARDS = []   # sumber sudah tampil di kartu berita 3D (outlet + tanggal); daftar lengkap di caption
 
-COMMENTS = [dict(t=89.2, text="Garut hadir, biru sampai pelosok", y=1420, cps=40),
+COMMENTS = [dict(t=89.2, text="Garut hadir, biru di desa!", y=1420, cps=40),
             dict(t=89.45, text="Tasik hadir, Persib nu aing!", y=1570, cps=40),
             dict(t=89.7, text="Makassar jauh, tetap biru!", y=1720, cps=40)]
 
