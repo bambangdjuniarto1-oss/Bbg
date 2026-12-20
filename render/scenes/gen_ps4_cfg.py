@@ -251,6 +251,21 @@ ev += [
     [93.13, "whoosh", .24, 1.2], [93.2, "riser", .14, 1.0], [93.3, "crowd", .08, 2.0], [93.6, "boom", .22],
     [93.7, "sparkle", .18, .8], [94.3, "boom", .18],
 ]
+# lapisan padat tambahan: kilat kamera, kembang api konvoi, busur peta, konfeti
+import random as _r
+_rn = _r.Random(7)
+for t0, t1, n_ in ((13.9, 15.25, 10), (19.5, 22.3, 12)):
+    for k in range(n_):
+        ev.append([round(t0 + (t1 - t0) * k / n_ + _rn.uniform(0, .08), 3), "tick", .1])
+for t in (32.2, 32.9, 33.5, 34.2, 34.7):
+    ev += [[t, "boom", .14], [t + .12, "sparkle", .1, .5]]
+for nm, t in (("JAKARTA", 87.1), ("SURABAYA", 87.45), ("MEDAN", 87.6), ("MAKASSAR", 87.75), ("DENPASAR", 87.85),
+              ("PALEMBANG", 87.95), ("BALIKPAPAN", 88.05), ("PONTIANAK", 88.15), ("JAYAPURA", 88.25), ("PADANG", 88.45),
+              ("MANADO", 88.55), ("AMBON", 88.7)):
+    ev.append([t - .2, "whoosh", .06, .3])
+for sid, t in TL:
+    if sid not in CITY and sid not in ("P21", "P22"):
+        ev.append([t + .1, "sparkle", .06, .9])
 ev.sort(key=lambda e: e[0])
 json.dump(ev, open("render/scenes/ps4_sfx.json", "w"), indent=0)
 print(len(SUBS), "subtitle,", len(ev), "SFX,", len(KEYS), "stamp")

@@ -233,6 +233,45 @@ def gear2(name, r, teeth, key_, loc, sid, t, turns, n, logo_img=None, txt=None):
     return g
 
 
+def confetti(name, n, area, z0, z1, n_frames, seed=5, s=.08, keys=("psb_blue2", "hd_white", "psb_gold")):
+    """kertas biru-putih-emas melayang jatuh berputar (gerak terus sepanjang adegan = layar tidak pernah diam)."""
+    rnd = random.Random(seed)
+    for k in range(n):
+        mb = W.MB(f"{name}{k}")
+        c = keys[k % len(keys)]
+        mb.box(-s, -.008, -s * .6, s, .008, s * .6, c)
+        ob = mb.build()
+        V.glow(ob, {c: .9})
+        x, y = rnd.uniform(area[0], area[2]), rnd.uniform(area[1], area[3])
+        ph, sp = rnd.uniform(0, 1), rnd.uniform(.9, 1.6) * (z1 - z0) / 7.0
+        for f in list(range(1, n_frames + 1, 12)) + [n_frames]:
+            zz = z1 - ((ph * (z1 - z0) + sp * (f - 1) / 30) % (z1 - z0))
+            key(ob, "location", f, (x + .35 * s / .08 * math.sin(f * .09 + k), y, zz))
+            key(ob, "rotation_euler", f, (f * .2 + k, f * .13, f * .17))
+
+
+def flashes(name, sid, t0, t1, n, area, seed=4, r=.09):
+    """kilat kamera wartawan: titik putih menyala sekejap di sekitar subjek."""
+    rnd = random.Random(seed)
+    for k in range(n):
+        mb = W.MB(f"{name}{k}")
+        mb.sphere(0, 0, 0, r, "hd_white")
+        ob = mb.build((rnd.uniform(area[0], area[3]), rnd.uniform(area[1], area[4]), rnd.uniform(area[2], area[5])))
+        V.glow(ob, {"hd_white": 12.0})
+        f = fr(sid, t0 + (t1 - t0) * k / n + rnd.uniform(0, .1))
+        key(ob, "scale", 1, (.001,) * 3)
+        key(ob, "scale", f - 1, (.001,) * 3)
+        key(ob, "scale", f, (2.2,) * 3)
+        key(ob, "scale", f + 3, (.001,) * 3)
+
+
+def stage_fx(sid, n):
+    """suasana panggung: konfeti di belakang konten + sedikit di depan."""
+    nf = n_all(n)
+    confetti(f"cf{sid}_", 46, (-3.4, 1.0, 3.4, 2.4), -.5, 8.5, nf, seed=int(sid[1:]))
+    confetti(f"cg{sid}_", 10, (-3.0, -2.2, 3.0, -1.8), -.5, 8.5, nf, seed=int(sid[1:]) + 50, s=.06)
+
+
 # ================================================================== KAIL
 def p01(n, A_):
     """Coba lihat siapa aja yang ngomongin Persib: dari langit diorama kota Bandung malam yang LUAS (cincin perumahan
@@ -359,6 +398,11 @@ def p05(n, A_):
     label(navy, "n0", "GANINDRA BIMO", (0, -.6, 1.75), .36, sid, 13.95)
     label(gold, "n1", "AKTOR & BOBOTOH", (0, -.7, 1.0), .26, sid, 14.25)
     label(blue, "p0", "CONTOHNYA", (0, -1.2, 6.2), .3, sid, 14.44)
+    flashes("fl", sid, 13.9, 15.25, 16, (-2.6, -1.0, .6, 2.6, -.4, 5.2))
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        st_ = star(f"st{k}", (2.45 * math.cos(a), -.3, 3.65 + 1.55 * math.sin(a)), .13)
+        pop_in(st_, fr(sid, 14.0 + .05 * k), 1.0, 5)
     camera(sid, [(13.88, (0, 0, 3.4), -88, 4, 13.4), (15.29, (0, 0, 3.4), -91, 4, 11.4)], lens=24)
     A_["P0"] = (anchor("p0_a", (0, 0, 3.4)), (0, 0, 0))
 
@@ -390,6 +434,7 @@ def p07(n, A_):
     tr = P.trophy("tr", .55, (-1.95, -.4, .45))
     pop_in(tr, fr(sid, 19.9), 1.0, 8)
     label(navy, "p0", "FINAL PIALA DUNIA 2026", (0, -1.2, 6.5), .3, sid, 19.9)
+    flashes("fl", sid, 19.5, 22.3, 18, (-2.6, -1.0, 1.4, 2.6, -.4, 5.4), seed=8)
     label(gold, "p1", "PAKAI JERSEY PERSIB", (0, -1.4, .9), .28, sid, 20.95)
     st_cam(sid, 19.11, 22.48, 3.0, 12.4, (-93, -87))
     A_["P0"] = (anchor("p0_a", (0, 0, 3.0)), (0, 0, 0))
@@ -445,7 +490,7 @@ def p10(n, A_):
     foto asli konvoi juara 24 Mei 2026 (lautan bobotoh di Asia Afrika; pemain di atas bus membawa trofi) terkunci
     di layar; pelat NGGAK BERHENTI DI MEDSOS + KONVOI JUARA 2026."""
     sid = "P10"
-    info = kota(n)
+    info = kota(n, fw=True)
     sx, sy, _ = info["stadium"]["c"]
     tgt = (sx - 10, sy + 50, G0 + 4)
     camf = (tgt, -100, 34, 150.0)
@@ -468,7 +513,7 @@ def p11(n, A_):
     (centang 'tak kalah') menyala berurutan melayang di atas lapangan; kartu berita VIVA (18 laga kandang beruntun);
     pelat MUSIM LALU + 18 LAGA TAK TERKALAHKAN + DI GBLA."""
     sid = "P11"
-    arena(n, flare=False)
+    arena(n)
     for k in range(18):
         r, c = divmod(k, 9)
         x, z = -6.0 + c * 1.5, 4.45 - r * 1.45
@@ -644,9 +689,12 @@ def p17(n, A_):
         tx.rotation_euler = (-math.radians(30), 0, face(az))
         pop_in(tx, fr(sid, 67.62 + .2 * k), 1.0, 6)
     rnd = random.Random(3)
-    for k in range(10):
-        x = cx - 8 + k * 2.2
-        chat_bubble(f"bb{k}", (x, Q.ROW_N - 1.5, G0 + 2.5), rnd.uniform(.7, 1.0), sid, 65.7 + .12 * k, rise=3.5,
+    shp = mini_crowd("shp", 46, cx - 11, cx + 15, Q.ROW_N - 3.2, Q.ROW_N - .8, G0, .95, seed=9,
+                     keys=("psb_blue", "psb_blue2", "hd_white", "wall_peach"))
+    shp.name = "shoppers"
+    for k in range(18):
+        x = cx - 10 + k * 1.4
+        chat_bubble(f"bb{k}", (x, Q.ROW_N - 1.5, G0 + 2.5), rnd.uniform(.6, .95), sid, 65.7 + .1 * k, rise=3.5,
                     key_=("kc_bub", "hd_white", "psb_blue2")[k % 3])
     p0 = cp(navy, "p0", "BUAT YANG PUNYA USAHA", camf, -.04, .44, .05)
     stamp_in(p0, fr(sid, 65.6), 1.0, 6)
@@ -775,6 +823,24 @@ def idn_map(sid):
     return mp, at
 
 
+def arcs(sid, at, static):
+    """busur biru dari BANDUNG ke tiap kota (digambar saat pinnya muncul; static=1 sudah utuh)."""
+    bx, by, _ = at("BANDUNG")
+    for k, (nm, t) in enumerate(CITIES):
+        x, y, _ = at(nm)
+        dd = math.hypot(x - bx, y - by)
+        if nm == "BANDUNG" or dd < .9:
+            continue
+        hgt = .25 + .22 * dd
+        pts = [(bx + (x - bx) * u, by + (y - by) * u, .1 + hgt * 4 * u * (1 - u)) for u in [i / 14 for i in range(15)]]
+        rc = P.route_curve(f"ac{k}", pts, "psb_blue2", .022, 3.0)
+        if not static:
+            f0, f1 = fr(sid, t - .25), fr(sid, t + .05)
+            key(rc.data, "bevel_factor_end", 1, 0.0)
+            key(rc.data, "bevel_factor_end", f0, 0.0)
+            key(rc.data, "bevel_factor_end", f1, 1.0)
+
+
 def p21(n, A_):
     """Bobotoh, kamu nonton Persib dari kota mana? peta Indonesia rebah (Natural Earth); pin emas BANDUNG menancap,
     lalu pin biru bermunculan di kota-kota se-Indonesia; pelat BOBOTOH + DARI KOTA MANA?"""
@@ -784,6 +850,7 @@ def p21(n, A_):
         big = nm == "BANDUNG"
         pn = P.map_pin(f"pn{k}", at(nm), .55 if big else .3, "psb_gold" if big else "psb_blue2", 3.0)
         pop_in(pn, fr(sid, t), 1.0, 7)
+    arcs(sid, at, 0)
     for nm, dx, dy in (("BANDUNG", 0, -1.0), ("MEDAN", 0, .9), ("MAKASSAR", 0, -.8), ("JAYAPURA", -.6, .8)):
         x, y, _ = at(nm)
         lt = WK._text("lt_" + nm, nm, (x + dx, y + dy, .12), .45, "psb_gold" if nm == "BANDUNG" else "hd_white", 2.5,
@@ -809,6 +876,7 @@ def p22(n, A_):
         big = nm == "BANDUNG"
         pn = P.map_pin(f"pn{k}", at(nm), .55 if big else .3, "psb_gold" if big else "psb_blue2", 3.0)
         pulse(pn, fr(sid, 89.0) + k, n_all(n), .12, 18)
+    arcs(sid, at, 1)
     bx, by, _ = at("BANDUNG")
     for k in range(4):
         ro = LW.ring(f"rg{k}", (bx, by, .1), 1.0, .025, "psb_blue2", 64, 1.6)
@@ -844,6 +912,10 @@ def p23(n, A_):
 def _wrap(sid, fn):
     def run(n, A):
         r = fn(n, A)
+        if sid not in CITY | ARENA | {"P21", "P22"}:
+            stage_fx(sid, n)
+        elif sid in ARENA:
+            confetti(f"ca{sid}_", 70, (-14, -8, 14, 8), 0, 14, n_all(n), seed=int(sid[1:]), s=.16)
         _lock_plates(sid)
         return r
     return run
