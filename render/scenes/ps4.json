@@ -1,0 +1,993 @@
+{
+ "scenes": [
+  {
+   "id": "P01",
+   "bubble": "Siapa aja yang **ngomongin Persib?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "P02",
+   "bubble": "**Aktor**, **musisi**, **akun fans**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P03",
+   "bubble": "Bobotoh **nobar di kolong jembatan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P04",
+   "bubble": "**Bukan** karyawan Persib",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P05",
+   "bubble": "Contoh: **Ganindra Bimo**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 180
+  },
+  {
+   "id": "P06",
+   "bubble": "Jersey Persib untuk **Zlatan** & **Nico Paz**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P07",
+   "bubble": "**Final Piala Dunia** pakai jersey Persib",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P08",
+   "bubble": "Semua **sebagai Bobotoh**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P09",
+   "bubble": "IG Persib **11 juta+** · no. 2 Asia",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P10",
+   "bubble": "Efeknya **sampai ke jalan**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "P11",
+   "bubble": "**18 laga** kandang tak terkalahkan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "P12",
+   "bubble": "Bobotoh = **keuntungan besar**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "P13",
+   "bubble": "Atmosfer **makin luar biasa**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "P14",
+   "bubble": "Brand + tim = **satu mesin**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 130
+  },
+  {
+   "id": "P15",
+   "bubble": "Prestasi > bangga > **suara** > sponsor",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 120
+  },
+  {
+   "id": "P16",
+   "bubble": "**16 sponsor** musim ini",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P17",
+   "bubble": "**3 pelajaran** buat usahamu",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "P18",
+   "bubble": "1. **Identitas** yang dibanggakan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P19",
+   "bubble": "2. Pelanggan **ikut bersuara**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P20",
+   "bubble": "3. Jaga **kualitas produk**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "P21",
+   "bubble": "Nonton Persib **dari kota mana?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 60
+  },
+  {
+   "id": "P22",
+   "bubble": "**Tulis di komen**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 60
+  },
+  {
+   "id": "P23",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 28.9,
+   "t1": 31.7,
+   "text": "**11.102.627**",
+   "sub": "pengikut IG @persib · Instastatistics, 20 Des 2026",
+   "style": "gold",
+   "size": 104,
+   "y": 1440,
+   "stroke": true,
+   "count": {
+    "t0": 28.9,
+    "t1": 29.9,
+    "frm": 0,
+    "to": 11102627,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 36.7,
+   "t1": 38.5,
+   "text": "**18** laga",
+   "sub": "kandang beruntun tak terkalahkan · GBLA",
+   "style": "gold",
+   "size": 110,
+   "y": 1440,
+   "stroke": true,
+   "count": {
+    "t0": 36.7,
+    "t1": 37.4,
+    "frm": 0,
+    "to": 18,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 63.27,
+   "t1": 65.45,
+   "text": "**16** sponsor",
+   "sub": "musim 2026/27 · 6 sponsor baru",
+   "style": "gold",
+   "size": 110,
+   "y": 1440,
+   "stroke": true,
+   "count": {
+    "t0": 63.27,
+    "t1": 63.9,
+    "frm": 0,
+    "to": 16,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "cards": [],
+ "comments": [
+  {
+   "t": 89.2,
+   "text": "Garut hadir, biru sampai pelosok",
+   "y": 1420,
+   "cps": 40
+  },
+  {
+   "t": 89.45,
+   "text": "Tasik hadir, Persib nu aing!",
+   "y": 1570,
+   "cps": 40
+  },
+  {
+   "t": 89.7,
+   "text": "Makassar jauh, tetap biru!",
+   "y": 1720,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "P22",
+ "bisubs": [
+  [
+   0,
+   1.812,
+   "Coba lihat siapa aja yang **ngomongin Persib.**",
+   ""
+  ],
+  [
+   1.812,
+   2.592,
+   "Ada **aktor,**",
+   ""
+  ],
+  [
+   2.592,
+   4.972,
+   "**musisi** yang bikin **lagu khusus** buat Persib,",
+   ""
+  ],
+  [
+   4.972,
+   7.432,
+   "**akun media fans** yang pengikutnya **jutaan,**",
+   ""
+  ],
+  [
+   7.432,
+   8.612,
+   "sampai **Bobotoh biasa**",
+   ""
+  ],
+  [
+   8.612,
+   10.554,
+   "yang bikin **nobar di kolong jembatan.**",
+   ""
+  ],
+  [
+   10.554,
+   12.55,
+   "**Nggak satu pun** dari mereka",
+   ""
+  ],
+  [
+   12.55,
+   13.818,
+   "**karyawan Persib.**",
+   ""
+  ],
+  [
+   13.818,
+   15.23,
+   "**Ganindra Bimo** contohnya.",
+   ""
+  ],
+  [
+   15.23,
+   16.63,
+   "Dia ngasih **jersey Persib**",
+   ""
+  ],
+  [
+   16.63,
+   19.055,
+   "ke **Zlatan Ibrahimovic** dan **Nico Paz,**",
+   ""
+  ],
+  [
+   19.055,
+   20.875,
+   "dan datang ke **final Piala Dunia**",
+   ""
+  ],
+  [
+   20.875,
+   22.417,
+   "pakai **jersey Persib.**",
+   ""
+  ],
+  [
+   22.417,
+   24.255,
+   "Semua itu dia lakukan",
+   ""
+  ],
+  [
+   24.255,
+   26.166,
+   "**sebagai Bobotoh.**",
+   ""
+  ],
+  [
+   26.166,
+   28.276,
+   "Semua suara itu bikin **Instagram Persib**",
+   ""
+  ],
+  [
+   28.276,
+   30.381,
+   "tembus **11 juta pengikut,**",
+   ""
+  ],
+  [
+   30.381,
+   31.758,
+   "**nomor 2 di Asia.**",
+   ""
+  ],
+  [
+   31.758,
+   33.45,
+   "Tapi efeknya **nggak berhenti**",
+   ""
+  ],
+  [
+   33.45,
+   34.957,
+   "di **media sosial.**",
+   ""
+  ],
+  [
+   34.957,
+   35.877,
+   "**Musim lalu** Persib",
+   ""
+  ],
+  [
+   35.877,
+   38.597,
+   "**nggak terkalahkan 18 laga beruntun** di **GBLA,**",
+   ""
+  ],
+  [
+   38.597,
+   39.597,
+   "dan **pelatihnya** bilang",
+   ""
+  ],
+  [
+   39.597,
+   41.737,
+   "**dukungan Bobotoh** adalah **keuntungan besar**",
+   ""
+  ],
+  [
+   41.737,
+   43.084,
+   "setiap main di **kandang.**",
+   ""
+  ],
+  [
+   43.084,
+   44.724,
+   "**Musim ini,** pelatih barunya bilang",
+   ""
+  ],
+  [
+   44.724,
+   46.724,
+   "atmosfernya malah **lebih luar biasa**",
+   ""
+  ],
+  [
+   46.724,
+   48.055,
+   "dari musim lalu.",
+   ""
+  ],
+  [
+   48.055,
+   49.915,
+   "Di sinilah **brand** dan **tim**",
+   ""
+  ],
+  [
+   49.915,
+   51.696,
+   "jadi **satu mesin.**",
+   ""
+  ],
+  [
+   51.696,
+   53.947,
+   "**Prestasi** bikin Bobotoh **bangga,**",
+   ""
+  ],
+  [
+   53.947,
+   56.382,
+   "rasa bangga bikin mereka **bersuara,**",
+   ""
+  ],
+  [
+   56.382,
+   58.282,
+   "suara mereka **menarik sponsor,**",
+   ""
+  ],
+  [
+   58.282,
+   60.929,
+   "dan **sponsor** bikin tim **makin kuat.**",
+   ""
+  ],
+  [
+   60.929,
+   63.211,
+   "Buktinya, musim ini ada",
+   ""
+  ],
+  [
+   63.211,
+   65.523,
+   "**16 sponsor.**",
+   ""
+  ],
+  [
+   65.523,
+   67.438,
+   "Buat kamu yang **punya usaha,**",
+   ""
+  ],
+  [
+   67.438,
+   69.07,
+   "ada **3 pelajaran** dari sini.",
+   ""
+  ],
+  [
+   69.07,
+   71.03,
+   "**Pertama,** punya **identitas**",
+   ""
+  ],
+  [
+   71.03,
+   72.35,
+   "yang bikin orang **bangga,**",
+   ""
+  ],
+  [
+   72.35,
+   73.596,
+   "**bukan cuma logo.**",
+   ""
+  ],
+  [
+   73.596,
+   75.082,
+   "**Kedua,** kasih **ruang pelanggan**",
+   ""
+  ],
+  [
+   75.082,
+   76.262,
+   "ikut **bersuara,**",
+   ""
+  ],
+  [
+   76.262,
+   78.055,
+   "karena **cerita mereka** lebih **dipercaya**",
+   ""
+  ],
+  [
+   78.055,
+   79.336,
+   "daripada **iklanmu.**",
+   ""
+  ],
+  [
+   79.336,
+   81.907,
+   "**Ketiga,** jaga **kualitas produk,**",
+   ""
+  ],
+  [
+   81.907,
+   83.827,
+   "karena **brand** dan **produk** itu",
+   ""
+  ],
+  [
+   83.827,
+   86.293,
+   "**satu mesin** yang saling mendorong.",
+   ""
+  ],
+  [
+   86.293,
+   87.761,
+   "**Bobotoh,** kamu nonton Persib",
+   ""
+  ],
+  [
+   87.761,
+   88.726,
+   "dari **kota mana?**",
+   ""
+  ],
+  [
+   88.726,
+   89.79,
+   "**Tulis di komen,**",
+   "",
+   1200
+  ],
+  [
+   89.79,
+   93.067,
+   "kita lihat seberapa **luas birunya.**",
+   "",
+   1200
+  ],
+  [
+   93.067,
+   95.587,
+   "**Follow** biar nggak ketinggalan, fren.",
+   "",
+   1250
+  ]
+ ],
+ "sub_y": 1700,
+ "sub_style": {
+  "en_size": 58,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.4,
+    0.9
+   ],
+   [
+    1.1,
+    1.3
+   ],
+   [
+    1.9,
+    1.3
+   ],
+   [
+    2.05,
+    1.3
+   ],
+   [
+    2.75,
+    1.3
+   ],
+   [
+    3.5,
+    0.9
+   ],
+   [
+    5.1,
+    1.3
+   ],
+   [
+    6.1,
+    0.9
+   ],
+   [
+    7.8,
+    0.9
+   ],
+   [
+    9.6,
+    1.3
+   ],
+   [
+    10.65,
+    0.9
+   ],
+   [
+    12.7,
+    1.3
+   ],
+   [
+    13.95,
+    1.3
+   ],
+   [
+    14.25,
+    0.9
+   ],
+   [
+    14.44,
+    0.9
+   ],
+   [
+    15.6,
+    0.9
+   ],
+   [
+    15.99,
+    0.9
+   ],
+   [
+    16.95,
+    1.3
+   ],
+   [
+    18.2,
+    1.3
+   ],
+   [
+    19.9,
+    1.3
+   ],
+   [
+    20.95,
+    0.9
+   ],
+   [
+    22.5,
+    0.9
+   ],
+   [
+    24.32,
+    1.3
+   ],
+   [
+    27.44,
+    0.9
+   ],
+   [
+    28.9,
+    1.3
+   ],
+   [
+    30.44,
+    1.3
+   ],
+   [
+    30.6,
+    0.9
+   ],
+   [
+    32.48,
+    0.9
+   ],
+   [
+    32.7,
+    0.9
+   ],
+   [
+    33.73,
+    1.3
+   ],
+   [
+    35.05,
+    0.9
+   ],
+   [
+    36.7,
+    1.3
+   ],
+   [
+    37.9,
+    0.9
+   ],
+   [
+    38.9,
+    0.9
+   ],
+   [
+    39.2,
+    0.9
+   ],
+   [
+    41.0,
+    1.3
+   ],
+   [
+    43.16,
+    0.9
+   ],
+   [
+    43.84,
+    0.9
+   ],
+   [
+    45.84,
+    1.3
+   ],
+   [
+    48.62,
+    0.9
+   ],
+   [
+    49.55,
+    0.9
+   ],
+   [
+    50.59,
+    1.3
+   ],
+   [
+    51.8,
+    1.3
+   ],
+   [
+    59.5,
+    1.3
+   ],
+   [
+    61.71,
+    0.9
+   ],
+   [
+    65.6,
+    0.9
+   ],
+   [
+    67.56,
+    1.3
+   ],
+   [
+    70.23,
+    0.9
+   ],
+   [
+    71.33,
+    0.9
+   ],
+   [
+    72.41,
+    1.3
+   ],
+   [
+    74.3,
+    0.9
+   ],
+   [
+    77.53,
+    1.3
+   ],
+   [
+    78.2,
+    0.9
+   ],
+   [
+    80.23,
+    0.9
+   ],
+   [
+    80.55,
+    0.9
+   ],
+   [
+    81.0,
+    0.9
+   ],
+   [
+    82.35,
+    0.9
+   ],
+   [
+    83.89,
+    1.3
+   ],
+   [
+    85.15,
+    0.9
+   ],
+   [
+    12.85,
+    1.5
+   ],
+   [
+    29.099999999999998,
+    1.5
+   ],
+   [
+    36.900000000000006,
+    1.5
+   ],
+   [
+    63.470000000000006,
+    1.5
+   ]
+  ],
+  "flash": [
+   [
+    1.1,
+    0.2,
+    "w"
+   ],
+   [
+    1.9,
+    0.2,
+    "w"
+   ],
+   [
+    2.05,
+    0.2,
+    "w"
+   ],
+   [
+    2.75,
+    0.2,
+    "w"
+   ],
+   [
+    5.1,
+    0.2,
+    "w"
+   ],
+   [
+    9.6,
+    0.2,
+    "w"
+   ],
+   [
+    12.7,
+    0.2,
+    "w"
+   ],
+   [
+    13.95,
+    0.2,
+    "w"
+   ],
+   [
+    16.95,
+    0.2,
+    "w"
+   ],
+   [
+    18.2,
+    0.2,
+    "w"
+   ],
+   [
+    19.9,
+    0.2,
+    "w"
+   ],
+   [
+    24.32,
+    0.2,
+    "w"
+   ],
+   [
+    28.9,
+    0.2,
+    "w"
+   ],
+   [
+    30.44,
+    0.2,
+    "w"
+   ],
+   [
+    33.73,
+    0.2,
+    "w"
+   ],
+   [
+    36.7,
+    0.2,
+    "w"
+   ],
+   [
+    41.0,
+    0.2,
+    "w"
+   ],
+   [
+    45.84,
+    0.2,
+    "w"
+   ],
+   [
+    50.59,
+    0.2,
+    "w"
+   ],
+   [
+    51.8,
+    0.2,
+    "w"
+   ],
+   [
+    59.5,
+    0.2,
+    "w"
+   ],
+   [
+    67.56,
+    0.2,
+    "w"
+   ],
+   [
+    72.41,
+    0.2,
+    "w"
+   ],
+   [
+    77.53,
+    0.2,
+    "w"
+   ],
+   [
+    83.89,
+    0.2,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    12.65,
+    0.3
+   ],
+   [
+    28.9,
+    0.25
+   ],
+   [
+    50.59,
+    0.25
+   ],
+   [
+    63.27,
+    0.25
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
