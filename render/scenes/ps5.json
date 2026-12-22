@@ -1,0 +1,688 @@
+{
+ "scenes": [
+  {
+   "id": "Q01",
+   "bubble": "Dari **Bandung** sampai **Amerika**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q02",
+   "bubble": "Video kemarin: **260 ribu+** penonton",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "Q03",
+   "bubble": "Yang dekat: **Bojongsoang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "Q04",
+   "bubble": "Lalu **se-Indonesia**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q05",
+   "bubble": "Yang jauh: **4 negara**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q06",
+   "bubble": "Baru **sebagian** komentar",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 140
+  },
+  {
+   "id": "Q07",
+   "bubble": "Paling disukai **bukan** yang terjauh",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "Q08",
+   "bubble": "Komentar teratas: **109 suka**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "Q09",
+   "bubble": "Bukan darah Sunda, **hidupnya Persib**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "Q10",
+   "bubble": "**3 pelajaran** buat usahamu",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 150
+  },
+  {
+   "id": "Q11",
+   "bubble": "1. Loyalitas **nggak ikut alamat**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 120
+  },
+  {
+   "id": "Q12",
+   "bubble": "2. Identitas **bisa diadopsi**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 120
+  },
+  {
+   "id": "Q13",
+   "bubble": "3. Komunitas dihargai **membalas**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "shift_y": 120
+  },
+  {
+   "id": "Q14",
+   "bubble": "Kota kamu **belum kesebut?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon"
+  },
+  {
+   "id": "Q15",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "neon",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 7.95,
+   "t1": 11.5,
+   "text": "**260.000+**",
+   "sub": "penonton video kemarin",
+   "style": "gold",
+   "size": 110,
+   "y": 1230,
+   "stroke": true,
+   "count": {
+    "t0": 7.95,
+    "t1": 8.9,
+    "frm": 0,
+    "to": 260000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.8,
+   "text": "**109** suka",
+   "sub": "komentar teratas · kolom komentar video kemarin",
+   "style": "gold",
+   "size": 110,
+   "y": 1260,
+   "stroke": true,
+   "count": {
+    "t0": 36.0,
+    "t1": 36.7,
+    "frm": 0,
+    "to": 109,
+    "fmt": "{}"
+   }
+  }
+ ],
+ "cards": [],
+ "comments": [],
+ "comment_scene": "",
+ "bisubs": [
+  [
+   0,
+   2.73,
+   "Dari **Bojongsoang** sampai **Washington DC,**",
+   ""
+  ],
+  [
+   2.73,
+   5.087,
+   "kalian semua menjawab **pertanyaan yang sama.**",
+   ""
+  ],
+  [
+   5.087,
+   7.307,
+   "Di **video kemarin** yang ditonton",
+   ""
+  ],
+  [
+   7.307,
+   9.547,
+   "lebih dari **260.000 orang,**",
+   ""
+  ],
+  [
+   9.547,
+   12.168,
+   "aku tanya, kalian nonton Persib **dari kota mana?**",
+   ""
+  ],
+  [
+   12.168,
+   15.053,
+   "Yang **dekat** ada **Bojongsoang** dan **Pangalengan,**",
+   ""
+  ],
+  [
+   15.053,
+   17.493,
+   "lalu **Ciamis, Cirebon, Jakarta,**",
+   ""
+  ],
+  [
+   17.493,
+   19.653,
+   "**Tangerang, Kebumen, Binjai,**",
+   ""
+  ],
+  [
+   19.653,
+   22.233,
+   "**Palembang, Ternate,** sampai **Papua.**",
+   ""
+  ],
+  [
+   22.233,
+   24.886,
+   "Yang **jauh** ada **Washington DC,**",
+   ""
+  ],
+  [
+   24.886,
+   27.226,
+   "**Taoyuan** di Taiwan, **Lebanon,**",
+   ""
+  ],
+  [
+   27.226,
+   28.708,
+   "sampai **Afghanistan.**",
+   ""
+  ],
+  [
+   28.708,
+   30.808,
+   "Itu pun **baru dari sebagian** komentar",
+   ""
+  ],
+  [
+   30.808,
+   32.279,
+   "yang aku baca.",
+   ""
+  ],
+  [
+   32.279,
+   33.999,
+   "Tapi komentar yang **paling banyak disukai**",
+   ""
+  ],
+  [
+   33.999,
+   35.876,
+   "justru **bukan yang paling jauh.**",
+   ""
+  ],
+  [
+   35.876,
+   37.376,
+   "Komentar itu cuma bilang,",
+   ""
+  ],
+  [
+   37.376,
+   39.843,
+   "**Jakarta, aing Persib sejak lahir.**",
+   ""
+  ],
+  [
+   39.843,
+   40.778,
+   "Ada juga yang bilang,",
+   ""
+  ],
+  [
+   40.778,
+   41.738,
+   "**bukan darah Sunda,**",
+   ""
+  ],
+  [
+   41.738,
+   44.014,
+   "tapi besar di Bandung dan **hidupnya Persib.**",
+   ""
+  ],
+  [
+   44.014,
+   46.342,
+   "Buat kamu yang **punya usaha,**",
+   ""
+  ],
+  [
+   46.342,
+   48.204,
+   "ada **3 pelajaran** dari sini.",
+   ""
+  ],
+  [
+   48.204,
+   50.589,
+   "**Pertama,** loyalitas **nggak ikut alamat,**",
+   "",
+   1735
+  ],
+  [
+   50.589,
+   52.029,
+   "jadi pelanggan yang **pindah kota**",
+   "",
+   1735
+  ],
+  [
+   52.029,
+   53.229,
+   "akan **tetap mencarimu**",
+   "",
+   1735
+  ],
+  [
+   53.229,
+   56.162,
+   "kalau **brandmu** sudah jadi **bagian dari dirinya.**",
+   "",
+   1735
+  ],
+  [
+   56.162,
+   58.103,
+   "**Kedua,** identitas yang **kuat**",
+   "",
+   1735
+  ],
+  [
+   58.103,
+   60.263,
+   "bisa **diadopsi siapa saja,**",
+   "",
+   1735
+  ],
+  [
+   60.263,
+   62.419,
+   "nggak harus **lahir di tempat yang sama.**",
+   "",
+   1735
+  ],
+  [
+   62.419,
+   65.795,
+   "**Ketiga,** komunitas yang **dihargai** akan **membalas,**",
+   "",
+   1735
+  ],
+  [
+   65.795,
+   67.815,
+   "seperti komentar yang bilang,",
+   "",
+   1735
+  ],
+  [
+   67.815,
+   70.711,
+   "**bahas Persib wajib like dan komen.**",
+   "",
+   1735
+  ],
+  [
+   70.711,
+   72.451,
+   "**Kota kamu** belum kesebut?",
+   ""
+  ],
+  [
+   72.451,
+   73.246,
+   "**tulis di komen,**",
+   ""
+  ],
+  [
+   73.246,
+   75.103,
+   "nanti kita **lengkapi petanya** bareng-bareng.",
+   ""
+  ],
+  [
+   75.103,
+   76.903,
+   "**Follow** biar nggak ketinggalan, fren.",
+   "",
+   1250
+  ]
+ ],
+ "sub_y": 1700,
+ "sub_style": {
+  "en_size": 58,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.45,
+    1.3
+   ],
+   [
+    1.82,
+    1.3
+   ],
+   [
+    3.9,
+    1.3
+   ],
+   [
+    5.33,
+    0.9
+   ],
+   [
+    10.08,
+    1.3
+   ],
+   [
+    12.3,
+    1.3
+   ],
+   [
+    22.35,
+    1.3
+   ],
+   [
+    28.8,
+    1.3
+   ],
+   [
+    30.4,
+    0.9
+   ],
+   [
+    33.1,
+    1.3
+   ],
+   [
+    34.52,
+    0.9
+   ],
+   [
+    35.98,
+    1.3
+   ],
+   [
+    36.0,
+    1.3
+   ],
+   [
+    38.24,
+    1.3
+   ],
+   [
+    40.5,
+    1.3
+   ],
+   [
+    40.84,
+    0.9
+   ],
+   [
+    43.04,
+    1.3
+   ],
+   [
+    44.1,
+    0.9
+   ],
+   [
+    46.52,
+    1.3
+   ],
+   [
+    48.85,
+    1.3
+   ],
+   [
+    49.45,
+    0.9
+   ],
+   [
+    52.35,
+    1.3
+   ],
+   [
+    57.02,
+    1.3
+   ],
+   [
+    58.72,
+    1.3
+   ],
+   [
+    63.26,
+    1.3
+   ],
+   [
+    64.72,
+    1.3
+   ],
+   [
+    67.8,
+    1.3
+   ],
+   [
+    70.8,
+    0.9
+   ],
+   [
+    71.5,
+    1.3
+   ],
+   [
+    72.55,
+    1.3
+   ],
+   [
+    0.61,
+    1.5
+   ],
+   [
+    2.5,
+    1.5
+   ],
+   [
+    8.14,
+    1.5
+   ],
+   [
+    36.15,
+    1.5
+   ],
+   [
+    67.95,
+    1.5
+   ]
+  ],
+  "flash": [
+   [
+    0.45,
+    0.2,
+    "w"
+   ],
+   [
+    1.82,
+    0.2,
+    "w"
+   ],
+   [
+    3.9,
+    0.2,
+    "w"
+   ],
+   [
+    10.08,
+    0.2,
+    "w"
+   ],
+   [
+    12.3,
+    0.2,
+    "w"
+   ],
+   [
+    22.35,
+    0.2,
+    "w"
+   ],
+   [
+    28.8,
+    0.2,
+    "w"
+   ],
+   [
+    33.1,
+    0.2,
+    "w"
+   ],
+   [
+    35.98,
+    0.2,
+    "w"
+   ],
+   [
+    36.0,
+    0.2,
+    "w"
+   ],
+   [
+    38.24,
+    0.2,
+    "w"
+   ],
+   [
+    40.5,
+    0.2,
+    "w"
+   ],
+   [
+    43.04,
+    0.2,
+    "w"
+   ],
+   [
+    46.52,
+    0.2,
+    "w"
+   ],
+   [
+    48.85,
+    0.2,
+    "w"
+   ],
+   [
+    52.35,
+    0.2,
+    "w"
+   ],
+   [
+    57.02,
+    0.2,
+    "w"
+   ],
+   [
+    58.72,
+    0.2,
+    "w"
+   ],
+   [
+    63.26,
+    0.2,
+    "w"
+   ],
+   [
+    64.72,
+    0.2,
+    "w"
+   ],
+   [
+    67.8,
+    0.2,
+    "w"
+   ],
+   [
+    71.5,
+    0.2,
+    "w"
+   ],
+   [
+    72.55,
+    0.2,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    2.35,
+    0.3
+   ],
+   [
+    7.99,
+    0.25
+   ],
+   [
+    23.59,
+    0.2
+   ],
+   [
+    36.0,
+    0.3
+   ],
+   [
+    67.8,
+    0.25
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
