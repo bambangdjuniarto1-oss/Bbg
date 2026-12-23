@@ -37,8 +37,8 @@
 
   /* halaman 1 */
   .hero { display: grid; grid-template-columns: 42mm 1fr; gap: 8mm; align-items: center; margin-top: 8mm; }
-  .avatar { width: 42mm; height: 42mm; border-radius: 50%; border: 2px solid var(--accent); padding: 1.6mm; }
-  .avatar img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+  .logo { width: 42mm; height: 46mm; display: flex; align-items: center; justify-content: center; }
+  .logo img { max-width: 100%; max-height: 100%; display: block; }
   h1 { font-family: "Display", sans-serif; font-weight: 700; font-size: 54pt; line-height: .9; letter-spacing: .01em; }
   h1 span { color: var(--accent); }
   .role { font-family: "Serif", serif; font-style: italic; font-size: 19pt; margin-top: 2mm; }
@@ -111,7 +111,8 @@
   .p2 h2 { margin: 5mm 0 0; font-size: 19pt; }
   .p2 .box li { font-size: 8.8pt; margin-bottom: .6mm; }
   .p2 .terms { margin-top: 3mm; gap: 3mm; }
-  .p2 .contact { margin-top: 3.5mm; padding: 4mm 6mm; }
+  .p2 .contact { margin-top: 3mm; padding: 3.5mm 6mm; }
+  .p2 .terms .box { padding-top: 3.5mm; padding-bottom: 3.5mm; }
 </style>
 </head>
 <body>
@@ -119,12 +120,12 @@
 <!-- ============ HALAMAN 1: PROFIL ============ -->
 <section class="page">
   <div class="topbar">
-    <div class="mono"><span class="dot"></span>Media Kit &amp; Rate Card · 2026</div>
+    <div class="mono"><span class="dot"></span>Media Kit &amp; Rate Card · Desember 2026</div>
     <div class="mono">@ai.byteinsight</div>
   </div>
 
   <div class="hero">
-    <div class="avatar"><img src="img/avatar.png" alt="Byte Insight"></div>
+    <div class="logo"><img src="img/logo.png" alt="Byte Insight"></div>
     <div>
       <div class="mono" style="color:var(--accent)">@ai.byteinsight</div>
       <h1>BYTE<br><span>INSIGHT</span></h1>
@@ -186,7 +187,7 @@
 <!-- ============ HALAMAN 2: RATE CARD ============ -->
 <section class="page p2">
   <div class="topbar">
-    <div class="mono"><span class="dot"></span>Media Kit &amp; Rate Card · 2026</div>
+    <div class="mono"><span class="dot"></span>Media Kit &amp; Rate Card · Desember 2026</div>
     <div class="mono">@ai.byteinsight</div>
   </div>
 
@@ -195,7 +196,7 @@
       <div class="mono" style="color:var(--accent)">Instagram · per konten</div>
       <h1>RATE <span>CARD</span></h1>
     </div>
-    <div class="note">Harga dalam Rupiah<br>Sudah termasuk tayang permanen<br>Berlaku Desember 2026</div>
+    <div class="note">Harga dalam Rupiah<br>Sudah termasuk tayang permanen<br><b style="color:var(--accent)">Harga masih bisa dinegosiasikan</b></div>
   </div>
 
   <div class="rates">
@@ -203,32 +204,32 @@
       <div class="kind"><span class="mono">01 · Feed</span><span class="pill">RTP</span></div>
       <h3>CAROUSEL RTP</h3>
       <p>Materi carousel disiapkan brand, diposting di feed @ai.byteinsight. Caption menyesuaikan gaya akun.</p>
-      <div class="price"><small>Kisaran harga</small><b>Rp750RB – 1,5JT</b></div>
+      <div class="price"><small>Kisaran harga</small><b>Rp500RB – 1JT</b></div>
     </div>
     <div class="rate">
       <div class="kind"><span class="mono">02 · Reels</span><span class="pill">RTP</span></div>
       <h3>REELS RTP</h3>
       <p>Video disiapkan brand, diposting sebagai Reels di @ai.byteinsight dengan caption &amp; hashtag dari kami.</p>
-      <div class="price"><small>Kisaran harga</small><b>Rp1,5JT – 2,5JT</b></div>
+      <div class="price"><small>Kisaran harga</small><b>Rp1JT – 1,75JT</b></div>
     </div>
     <div class="rate">
       <div class="kind"><span class="mono">03 · Feed</span><span class="pill ed">Editorial</span></div>
       <h3>CAROUSEL EDITORIAL</h3>
       <p>Riset, copywriting, dan desain slide dibuat tim kami. Produk dibahas dengan format tutorial / tips yang edukatif.</p>
-      <div class="price"><small>Kisaran harga</small><b>Rp1,5JT – 3JT</b></div>
+      <div class="price"><small>Kisaran harga</small><b>Rp1JT – 2JT</b></div>
     </div>
     <div class="rate hot">
       <div class="kind"><span class="mono">04 · Reels</span><span class="pill ed">Editorial · Paling efektif</span></div>
       <h3>REELS EDITORIAL</h3>
       <p>Konsep, naskah, produksi (termasuk visual / video AI), voice-over, dan editing oleh tim kami. Format yang menghasilkan reels 100rb+ views.</p>
-      <div class="price"><small>Kisaran harga</small><b>Rp3JT – 6JT</b></div>
+      <div class="price"><small>Kisaran harga</small><b>Rp2JT – 4JT</b></div>
     </div>
   </div>
 
   <h2>ADD-ON</h2>
   <div class="box addons">
     <table>
-      <tr><td>Instagram Story + link (per frame)</td><td>Rp300RB</td></tr>
+      <tr><td>Instagram Story + link (per frame)</td><td>Rp200RB</td></tr>
       <tr><td>Collab Post (tampil di akun brand &amp; @ai.byteinsight)</td><td>+20%</td></tr>
       <tr><td>Izin pakai konten untuk iklan / whitelisting (per bulan)</td><td>+30%</td></tr>
       <tr><td>Bundling 1 Reels Editorial + 3 Story</td><td>Hubungi kami</td></tr>
@@ -240,6 +241,7 @@
       <h3>Ketentuan</h3>
       <ul>
         <li>Harga per 1 konten, tayang permanen</li>
+        <li><b>Harga masih bisa dinegosiasikan</b></li>
         <li>Rentang harga tergantung brief, tingkat kesulitan &amp; durasi video</li>
         <li>Revisi maksimal 2× untuk konten Editorial</li>
         <li>Draft dikirim untuk approval sebelum tayang</li>
