@@ -120,9 +120,9 @@ HERO = [
     hero(54.3, 56.9, "**+Rp1.000-2.000**", "skenario B: naik bertahap", style="blue", size=96),
 ]
 CARDS = []
-COMMENTS = [dict(t=75.0, text="A aja, sekali sakit langsung beres", y=1180, cps=40),
-            dict(t=75.6, text="B, biar usaha kecil masih bisa napas", y=1330, cps=40),
-            dict(t=76.2, text="B, asal harga di pasar nggak ikut lari", y=1480, cps=40)]
+COMMENTS = [dict(t=75.0, text="A aja, sekali sakit beres", y=1180, cps=40),
+            dict(t=75.6, text="B, biar usaha kecil bisa napas", y=1330, cps=40),
+            dict(t=76.2, text="B, asal harga pasar nggak lari", y=1480, cps=40)]
 
 KEYS = sorted({float(x) for x in re.findall(r"plate\([^\n]*?sid, ([\d.]+)", src)} |
               {float(x) for x in re.findall(r"stamp_in\([^\n]*?fr\(sid, ([\d.]+)\)", src)})

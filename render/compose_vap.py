@@ -246,16 +246,21 @@ def draw_comment(img, c, tg):
                    fill=(int(255 * u + 157 * (1 - u)), int(63 * u + 77 * (1 - u)), int(164 * u + 255 * (1 - u)), 255))
     layer.alpha_composite(av, (30, 33))
     fn, fm, ft = C.font(C.F800, 30), C.font(C.F700, 26), C.font(C.F800, 50)
+    fs = 50                                      # kecilkan huruf bila komentar panjang (muat sebelum ikon hati)
+    while ft.getlength(c["text"]) > w - 136 - 108 and fs > 34:
+        fs -= 2
+        ft = C.font(C.F800, fs)
+    ty = 66 + (50 - fs) * .6
     d.text((136, 26), "kamu", font=fn, fill=(20, 18, 28))
     d.text((136 + fn.getlength("kamu ") + 4, 29), "· baru saja", font=fm, fill=(140, 136, 150))
     n = len(c["text"])
     ch = 1 / c.get("cps", 20)  # detik per huruf (default 20 huruf/detik)
     k = min(n, int(max(0, t_in - .1) / ch))
     txt = c["text"][:k]
-    d.text((136, 66), txt, font=ft, fill=(20, 18, 28))
+    d.text((136, ty), txt, font=ft, fill=(20, 18, 28))
     if k < n and int(t_in * 6) % 2 == 0:
         x = 136 + ft.getlength(txt) + 4
-        d.rectangle([x, 74, x + 4, 120], fill=(255, 63, 164))
+        d.rectangle([x, ty + 8, x + 4, ty + 8 + fs * .92], fill=(255, 63, 164))
     hx, hy = w - 76, 52
     liked = t_in > .1 + n * ch + .25
     hs = 1.0 + (.35 * math.exp(-(t_in - (.1 + n * ch + .25)) * 8) if liked else 0)
