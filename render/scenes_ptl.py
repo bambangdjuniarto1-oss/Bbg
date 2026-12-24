@@ -666,8 +666,84 @@ def _wrap(sid, fn):
         S4.ROWS.clear()
         S4.STK["bottom"] = .56
         cam.data.clip_end = 4000
+        _clear_cam(cam, sid)
         return r
     return run
+
+
+def _clear_cam(cam, sid, pad=.9):
+    """hapus objek statis (pohon, semak, tiang) yang ditembus kamera di sepanjang jalurnya."""
+    from bpy_extras import anim_utils
+    from mathutils import Vector
+    ad = cam.animation_data
+    bag = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot) if ad and ad.action else None
+    if bag is None:
+        return
+    fc = {c.array_index: c for c in bag.fcurves if c.data_path == "location"}
+    if len(fc) < 3:
+        return
+    n = int(max(k.co.x for k in fc[0].keyframe_points))
+    pts = [Vector([fc[i].evaluate(f) for i in range(3)]) for f in range(1, n + 1)]
+    lo = Vector([min(p[i] for p in pts) - 40 for i in range(3)])
+    hi = Vector([max(p[i] for p in pts) + 40 for i in range(3)])
+    gone = []
+    for ob in [o for o in bpy.data.objects if o.parent is None and o.type in ("MESH", "EMPTY") and o != cam]:
+        if ob.animation_data or not (lo.x < ob.location.x < hi.x and lo.y < ob.location.y < hi.y):
+            continue
+        obs = [o for o in [ob] + list(ob.children_recursive) if o.type == "MESH"]
+        if not obs or any(o.animation_data for o in obs):
+            continue
+        cs = [o.matrix_world @ Vector(c) for o in obs for c in o.bound_box]
+        a = Vector([min(c[i] for c in cs) - pad for i in range(3)])
+        b = Vector([max(c[i] for c in cs) + pad for i in range(3)])
+        if max(b - a) > 24:
+            continue
+        if any(a.x < p.x < b.x and a.y < p.y < b.y and a.z < p.z < b.z for p in pts):
+            gone.append(ob.name)
+            for o in list(ob.children_recursive) + [ob]:
+                bpy.data.objects.remove(o, do_unlink=True)
+    for ob in [o for o in bpy.data.objects if o.type == "MESH" and "tree" in o.name and not o.animation_data]:
+        k = _cut_islands(ob, pts, pad)
+        if k:
+            gone.append(f"{ob.name}:{k}")
+    if gone:
+        print(sid, "clear_cam:", gone)
+
+
+def _cut_islands(ob, pts, pad):
+    """hapus pulau-pulau mesh (mis. satu pohon di mesh gabungan) yang ditembus titik kamera."""
+    import bmesh
+    from mathutils import Vector
+    mw = ob.matrix_world
+    inv = mw.inverted()
+    loc = [inv @ p for p in pts]
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.verts.ensure_lookup_table()
+    seen = set()
+    kill = []
+    for v0 in bm.verts:
+        if v0.index in seen:
+            continue
+        isl = [v0]
+        seen.add(v0.index)
+        i = 0
+        while i < len(isl):
+            for e in isl[i].link_edges:
+                w = e.other_vert(isl[i])
+                if w.index not in seen:
+                    seen.add(w.index)
+                    isl.append(w)
+            i += 1
+        a = Vector([min(v.co[j] for v in isl) - pad for j in range(3)])
+        b = Vector([max(v.co[j] for v in isl) + pad for j in range(3)])
+        if any(a.x < p.x < b.x and a.y < p.y < b.y and a.z < p.z < b.z for p in loc):
+            kill.append(isl)
+    if kill:
+        bmesh.ops.delete(bm, geom=[v for isl in kill for v in isl], context="VERTS")
+        bm.to_mesh(ob.data)
+    bm.free()
+    return len(kill)
 
 
 SCENES = {f"S{i:02d}": _wrap(f"S{i:02d}", globals()[f"s{i:02d}"]) for i in range(1, 22)}
