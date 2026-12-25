@@ -899,6 +899,8 @@ def city_mun(n_frames, seed=3, people=True, crowd=True):
     if GG.AVE_E not in Q.AVE:
         Q.AVE = tuple(Q.AVE) + (GG.AVE_E,)
     V.setup_day_light()
+    sun = bpy.data.objects.get("sun")
+    sun.rotation_euler = (math.radians(42), 0, math.radians(32))     # matahari dari tenggara: muka timur OT terang
     WT.base_plate()
     south_land()
     info = {}
