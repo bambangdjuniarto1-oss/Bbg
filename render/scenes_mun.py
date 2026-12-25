@@ -290,8 +290,9 @@ def s09(n, A_):
     wplate(crm, "l0", "UTANG LAMA \u00a3578 jt", (side[0], side[1], G0 + 7.0), 1.45, az, sid, 52.3)
     wplate(crm, "l1", "KREDIT \u00a3200 jt", (side[0], side[1], G0 + 17.2), 1.45, az, sid, 53.1)
     wplate(crm, "l2", "TRANSFER \u00a3375 jt", (side[0], side[1], G0 + 25.0), 1.45, az, sid, 53.6)
-    camera(sid, [(51.46, (bx, by, 8.0), az, 10, 46.0), (54.5, (bx, by, 15.0), az + 4, 10, 62.0),
-                 (56.67, (bx, by, 16.0), az + 6, 11, 68.0)])
+    cx, cy = bx + 1.8, by - 5.0
+    camera(sid, [(51.46, (cx, cy, 10.0), az, 10, 54.0), (54.5, (cx, cy, 16.5), az + 4, 10, 78.0),
+                 (56.67, (cx, cy, 17.5), az + 6, 11, 83.0)])
     plate(red, "p0", "TOTAL UTANG", 0, .52, sid, 51.63, .055)
 
 
@@ -340,12 +341,42 @@ def s12(n, A_):
     plate(gold, "p0", "ADAPTASI DARI AWAL", 0, .52, sid, 64.89, .05)
 
 
+
+def road_crowd(n, seed=13):
+    """hari pertandingan: Sir Matt Busby Way ditutup & dipenuhi suporter berbaju merah (kendaraan di ruas itu disembunyikan)."""
+    from mathutils import Vector
+    sc = bpy.context.scene
+    obs = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("mu_fans")]
+    for f in sorted({1, (n + TAIL) // 2, n + TAIL}):
+        sc.frame_set(f)
+        for ob in obs:
+            cs = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+            cx = sum(c.x for c in cs) / 8
+            cy = sum(c.y for c in cs) / 8
+            dx = max(c.x for c in cs) - min(c.x for c in cs)
+            dy = max(c.y for c in cs) - min(c.y for c in cs)
+            if max(dx, dy) < 14 and -7.5 < cx < 5.5 and -135 < cy < -45:
+                ob.hide_render = True
+    sc.frame_set(1)
+    rnd = random.Random(seed)
+    mb = W.MB("mu_road_crowd")
+    for k in range(520):
+        x = rnd.uniform(-5.4, 3.4)
+        y = rnd.uniform(-122, -60)
+        C.mini_person(mb, x, y, WM.G0 + .03, rnd.uniform(.92, 1.08), rnd.choice(WM.FAN_KEYS),
+                      rnd.choice(("skin1", "skin2", "skin3")), "hair_blk")
+    ob = mb.build()
+    anim(ob, "location", 1, max(2, n + TAIL), (0, 0, 0), (0, -4.0, 0), "lin")
+    return ob
+
+
 def s13(n, A_):
     """Fans MU, kamu dukung sejak era siapa? Part dua soal...: suporter berkaos merah memadati Sir Matt Busby Way
     menuju Old Trafford; kartu komentar; pelat PART 2."""
     sid = "S13"
     kota(n)
-    camera(sid, [(67.02, (-1.0, -96.0, 1.4), 96, 9, 22.0), (70.25, (-1.0, -108.0, 3.0), 92, 14, 42.0)])
+    road_crowd(n)
+    camera(sid, [(67.02, (-1.0, -100.0, 2.0), 98, 24, 34.0), (70.25, (-1.0, -112.0, 4.0), 94, 22, 50.0)])
     plate(gold, "p0", "PART 2", 0, .52, sid, 68.94, .065)
 
 
