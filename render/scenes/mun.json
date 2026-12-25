@@ -1,0 +1,731 @@
+{
+ "scenes": [
+  {
+   "id": "S01",
+   "bubble": "Pendapatan MU **rekor**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S02",
+   "bubble": "Natal 2026: **juru kunci**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S03",
+   "bubble": "Tapi tetap **rugi**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S04",
+   "bubble": "Untungnya **dimakan bunga**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S05",
+   "bubble": "Omzet rekor, sisanya **minus**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S06",
+   "bubble": "Warisan **2005**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S07",
+   "bubble": "Bunga sejak 2005: **±Rp20 T**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S08",
+   "bubble": "Bisa buat **beli pemain**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S09",
+   "bubble": "Total utang **> Rp27 T**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S10",
+   "bubble": "Kursi pelatih **panas**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S11",
+   "bubble": "**3x** ganti pelatih",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S12",
+   "bubble": "Adaptasi **dari awal**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S13",
+   "bubble": "Sejak **era siapa?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S14",
+   "bubble": "Kalau MU **degradasi?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S15",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 6.5,
+   "t1": 8.6,
+   "text": "**Rp16 T**",
+   "sub": "pendapatan 2025/26 · £677,6 jt · rekor klub",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 6.5,
+    "t1": 7.3,
+    "frm": 0,
+    "to": 16,
+    "fmt": "Rp{} T"
+   }
+  },
+  {
+   "t0": 19.3,
+   "t1": 21.2,
+   "text": "**−Rp1 T**",
+   "sub": "rugi bersih 2025/26 · £43 jt",
+   "style": "red",
+   "size": 110,
+   "y": 1300,
+   "stroke": true
+  },
+  {
+   "t0": 27.84,
+   "t1": 29.35,
+   "text": "**3x lebih besar**",
+   "sub": "biaya keuangan £69,6 jt vs laba operasional £22,6 jt",
+   "style": "red",
+   "size": 96,
+   "y": 1300,
+   "stroke": true
+  },
+  {
+   "t0": 44.61,
+   "t1": 46.5,
+   "text": "**±Rp20 T**",
+   "sub": "estimasi bunga yang dibayar sejak 2005",
+   "style": "red",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 44.61,
+    "t1": 45.3,
+    "frm": 0,
+    "to": 20,
+    "fmt": "±Rp{} T"
+   }
+  },
+  {
+   "t0": 55.15,
+   "t1": 56.6,
+   "text": "**> Rp27 T**",
+   "sub": "±£1,15 miliar, termasuk cicilan transfer pemain",
+   "style": "red",
+   "size": 110,
+   "y": 1300,
+   "stroke": true
+  }
+ ],
+ "cards": [],
+ "comments": [
+  {
+   "t": 67.75,
+   "text": "Era Fergie, nggak pernah pindah",
+   "y": 1180,
+   "cps": 40
+  },
+  {
+   "t": 68.35,
+   "text": "Sejak Ronaldo-Rooney 2008",
+   "y": 1330,
+   "cps": 40
+  },
+  {
+   "t": 68.95,
+   "text": "Zaman Beckham, sampai sekarang",
+   "y": 1480,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "S13",
+ "bisubs": [
+  [
+   0,
+   2.405,
+   "**Musim lalu,** Manchester United mencetak",
+   ""
+  ],
+  [
+   2.405,
+   5.677,
+   "**pendapatan tertinggi** sepanjang sejarah klub,",
+   ""
+  ],
+  [
+   5.677,
+   8.67,
+   "sekitar **16 triliun rupiah.**",
+   ""
+  ],
+  [
+   8.67,
+   11.17,
+   "Tapi, **Natal tahun ini,** mereka ada",
+   ""
+  ],
+  [
+   11.17,
+   12.77,
+   "di **dasar klasemen** Liga Inggris",
+   ""
+  ],
+  [
+   12.77,
+   15.318,
+   "untuk **pertama kalinya** dalam **90 tahun.**",
+   ""
+  ],
+  [
+   15.318,
+   17.52,
+   "Yang lebih aneh, pendapatan sebesar itu",
+   ""
+  ],
+  [
+   17.52,
+   21.25,
+   "tetap berakhir **rugi** sekitar **1 triliun rupiah.**",
+   ""
+  ],
+  [
+   21.25,
+   24.43,
+   "Dari **operasional** MU sebenarnya **untung,**",
+   ""
+  ],
+  [
+   24.43,
+   26.183,
+   "tapi untungnya **habis dimakan**",
+   ""
+  ],
+  [
+   26.183,
+   27.497,
+   "**biaya bunga** dan **keuangan**",
+   ""
+  ],
+  [
+   27.497,
+   29.418,
+   "yang **3 kali lebih besar.**",
+   ""
+  ],
+  [
+   29.418,
+   30.866,
+   "Jadi, omzetnya memang **rekor,**",
+   ""
+  ],
+  [
+   30.866,
+   33.342,
+   "tapi yang tersisa setelah **bayar cicilan**",
+   ""
+  ],
+  [
+   33.342,
+   34.667,
+   "justru **minus.**",
+   ""
+  ],
+  [
+   34.667,
+   38.0,
+   "Cicilan itu **warisan** dari tahun **2005,**",
+   ""
+  ],
+  [
+   38.0,
+   39.907,
+   "waktu klub dibeli pakai **uang pinjaman.**",
+   ""
+  ],
+  [
+   39.907,
+   41.888,
+   "Menurut hitungan **analis keuangan,**",
+   ""
+  ],
+  [
+   41.888,
+   43.869,
+   "sejak saat itu **bunga** yang sudah dibayar",
+   ""
+  ],
+  [
+   43.869,
+   46.535,
+   "sekitar **20 triliun rupiah,**",
+   ""
+  ],
+  [
+   46.535,
+   48.669,
+   "uang yang sebenarnya bisa dipakai",
+   ""
+  ],
+  [
+   48.669,
+   51.404,
+   "buat **beli pemain** atau **memperbaiki stadion.**",
+   ""
+  ],
+  [
+   51.404,
+   52.547,
+   "Sekarang **total utangnya,**",
+   ""
+  ],
+  [
+   52.547,
+   54.437,
+   "termasuk **cicilan transfer pemain,**",
+   ""
+  ],
+  [
+   54.437,
+   56.614,
+   "sudah **lebih dari 27 triliun.**",
+   ""
+  ],
+  [
+   56.614,
+   58.671,
+   "Di saat keuangan **seberat itu,**",
+   ""
+  ],
+  [
+   58.671,
+   60.483,
+   "**kursi pelatih** juga nggak pernah tenang.",
+   ""
+  ],
+  [
+   60.483,
+   61.664,
+   "Sepanjang tahun ini saja,",
+   ""
+  ],
+  [
+   61.664,
+   63.15,
+   "MU sudah **3 kali ganti pelatih**",
+   ""
+  ],
+  [
+   63.15,
+   64.578,
+   "dan tiap ganti pelatih,",
+   ""
+  ],
+  [
+   64.578,
+   66.96,
+   "tim harus **beradaptasi lagi** dari awal.",
+   ""
+  ],
+  [
+   66.96,
+   68.877,
+   "**Fans MU,** kamu dukung sejak **era siapa?**",
+   "",
+   1735
+  ],
+  [
+   68.877,
+   71.45,
+   "**Part 2** soal siapa yang **paling rugi**",
+   "",
+   1735
+  ],
+  [
+   71.45,
+   73.335,
+   "kalau MU beneran **degradasi lagi,**",
+   ""
+  ],
+  [
+   73.335,
+   74.051,
+   "aku siapkan.",
+   ""
+  ],
+  [
+   74.051,
+   75.711,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1700,
+ "sub_style": {
+  "en_size": 58,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    1.15,
+    0.9
+   ],
+   [
+    2.46,
+    1.3
+   ],
+   [
+    3.83,
+    0.9
+   ],
+   [
+    9.48,
+    1.3
+   ],
+   [
+    11.32,
+    1.3
+   ],
+   [
+    13.0,
+    0.9
+   ],
+   [
+    13.86,
+    1.3
+   ],
+   [
+    16.19,
+    0.9
+   ],
+   [
+    18.51,
+    1.3
+   ],
+   [
+    22.2,
+    0.9
+   ],
+   [
+    22.59,
+    1.3
+   ],
+   [
+    22.9,
+    0.9
+   ],
+   [
+    26.3,
+    0.9
+   ],
+   [
+    27.5,
+    0.9
+   ],
+   [
+    29.7,
+    0.9
+   ],
+   [
+    30.3,
+    1.3
+   ],
+   [
+    33.97,
+    1.3
+   ],
+   [
+    35.89,
+    1.3
+   ],
+   [
+    36.9,
+    0.9
+   ],
+   [
+    38.5,
+    1.3
+   ],
+   [
+    40.27,
+    0.9
+   ],
+   [
+    42.69,
+    1.3
+   ],
+   [
+    49.03,
+    1.3
+   ],
+   [
+    50.01,
+    0.9
+   ],
+   [
+    51.63,
+    1.3
+   ],
+   [
+    52.3,
+    0.9
+   ],
+   [
+    53.1,
+    0.9
+   ],
+   [
+    53.6,
+    0.9
+   ],
+   [
+    56.98,
+    0.9
+   ],
+   [
+    58.73,
+    1.3
+   ],
+   [
+    61.8,
+    1.3
+   ],
+   [
+    64.89,
+    1.3
+   ],
+   [
+    68.94,
+    1.3
+   ],
+   [
+    70.84,
+    0.9
+   ],
+   [
+    71.2,
+    0.9
+   ],
+   [
+    72.59,
+    1.3
+   ],
+   [
+    7.3,
+    1.6
+   ],
+   [
+    19.3,
+    1.6
+   ],
+   [
+    27.84,
+    1.6
+   ],
+   [
+    45.3,
+    1.6
+   ],
+   [
+    55.15,
+    1.6
+   ]
+  ],
+  "flash": [
+   [
+    2.46,
+    0.2,
+    "w"
+   ],
+   [
+    9.48,
+    0.2,
+    "w"
+   ],
+   [
+    11.32,
+    0.2,
+    "w"
+   ],
+   [
+    13.86,
+    0.2,
+    "r"
+   ],
+   [
+    18.51,
+    0.2,
+    "r"
+   ],
+   [
+    22.59,
+    0.2,
+    "w"
+   ],
+   [
+    30.3,
+    0.2,
+    "w"
+   ],
+   [
+    33.97,
+    0.2,
+    "r"
+   ],
+   [
+    35.89,
+    0.2,
+    "w"
+   ],
+   [
+    38.5,
+    0.2,
+    "r"
+   ],
+   [
+    42.69,
+    0.2,
+    "w"
+   ],
+   [
+    49.03,
+    0.2,
+    "w"
+   ],
+   [
+    51.63,
+    0.2,
+    "w"
+   ],
+   [
+    58.73,
+    0.2,
+    "r"
+   ],
+   [
+    61.8,
+    0.2,
+    "w"
+   ],
+   [
+    64.89,
+    0.2,
+    "w"
+   ],
+   [
+    68.94,
+    0.2,
+    "w"
+   ],
+   [
+    72.59,
+    0.2,
+    "r"
+   ],
+   [
+    19.3,
+    0.22,
+    "r"
+   ],
+   [
+    27.84,
+    0.22,
+    "r"
+   ],
+   [
+    55.15,
+    0.25,
+    "r"
+   ]
+  ],
+  "chroma": [
+   [
+    11.32,
+    0.25
+   ],
+   [
+    18.51,
+    0.3
+   ],
+   [
+    27.84,
+    0.3
+   ],
+   [
+    33.97,
+    0.25
+   ],
+   [
+    55.15,
+    0.3
+   ],
+   [
+    72.59,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}
