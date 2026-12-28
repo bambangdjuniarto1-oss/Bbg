@@ -3,7 +3,8 @@ const T = 'Pertanyaan soal Tuhan';
 const Q = 'Lupakan apa kata dunia. Pakai logika murni aja: menurutmu Tuhan itu ada atau nggak? Jangan pertimbangkan data duniawi.';
 module.exports = {
   slides: [
-    { layout: 'thumb', file: 'COVER', prompt: 'Tuhan itu ada atau nggak?',
+    { layout: 'thumb', file: 'COVER', img: 'bahan/met-252511_zeus.jpg', pos: 'center 40%',
+      credit: 'FOTO: THE METROPOLITAN MUSEUM OF ART (CC0) · KEPALA DEWA, KEMUNGKINAN ZEUS, ABAD 3–2 SM', prompt: 'Tuhan itu ada atau nggak?',
       headline: 'Kami tanya Claude apakah Tuhan ada. Ia menolak pura-pura yakin, dan alasannya <span class="hl">masuk akal</span>' },
     { layout: 'chatcover', series: 'COBA LANGSUNG', date: '28.12.2026', prompt: Q,
       headline: 'Kami tanya Claude: Tuhan itu ada? Ia <span class="hl">nolak</span> pura-pura yakin.',
@@ -44,6 +45,7 @@ Jawabannya nggak kayak versi yang viral. Nggak ada "logika murni" yang tiba-tiba
 Menurut lo, AI sebaiknya jawab soal iman atau nolak? Ketik JAWAB atau NOLAK 👇
 
 Tampilan chat dibuat ulang, isinya jawaban Claude.
+Foto cover: kepala marmer dewa, kemungkinan Zeus (abad 3–2 SM), The Metropolitan Museum of Art, Open Access CC0.
 Sumber: Anthropic, arXiv 2310.13548 · OpenAI, "Sycophancy in GPT-4o" · TechCrunch
 
 #ByteInsight #AI #Claude #ChatGPT #TeknologiAI`,

@@ -2,7 +2,7 @@
 // Wajib: isi percakapan harus jawaban asli, dan slide mencantumkan label "Tampilan dibuat ulang".
 // layout 'chat': c = { title, blocks:[{t:'user',text}|{t:'p',text}|{t:'h',text}|{t:'li',items:[]}|{t:'more'}], end:true (ikon + tombol aksi), input:true, note, no }
 // layout 'chatcover': c = { series, prompt, headline, dek }
-const { C, S, lockup, mark, ab, pill, arrow } = require('./brand.js');
+const { C, S, lockup, mark, ab, pill, arrow, img64 } = require('./brand.js');
 const { L, G } = require('./templates.js');
 
 const CL = { bg: '#FAF9F5', bubble: '#F0EEE6', ink: '#141413', mut: '#73726C', line: '#E5E3DA', orange: '#D97757' };
@@ -67,9 +67,11 @@ L.thumb = (w, h, c) => {
   const bw = w - 2 * m;
   return `<div style="position:absolute;inset:0;${grid(u)}">`
     + ab(`left:0;top:0;width:${w}px;height:${sp}px;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#24306B 0%,#0B1030 45%,#05070F 100%)`,
-      `<div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(140,160,255,.16) 45%,rgba(255,220,200,.10) 52%,transparent 66%)"></div>${st}`
-      + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%);width:${380 * u}px;height:${380 * u}px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.55),rgba(217,119,87,0) 68%)"></div>`
-      + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%)">${spark(230 * u)}</div>`
+      (c.img
+        ? `<div style="position:absolute;inset:0;background:url('${img64(c.img)}') ${c.pos || 'center 30%'}/cover;filter:grayscale(1) contrast(1.15) brightness(.82)"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.35),rgba(5,7,15,0) 35%,rgba(5,7,15,.15) 70%,rgba(5,7,15,.75)),linear-gradient(rgba(31,75,255,.14),rgba(31,75,255,.14));mix-blend-mode:normal"></div>${c.credit ? `<div class="mono" style="position:absolute;left:${m}px;top:${(tall ? 150 : 30) * u}px;max-width:${520 * u}px;line-height:1.5;font-size:${15 * u}px;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.6)">${c.credit}</div>` : ''}`
+        : `<div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(140,160,255,.16) 45%,rgba(255,220,200,.10) 52%,transparent 66%)"></div>${st}`
+        + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%);width:${380 * u}px;height:${380 * u}px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.55),rgba(217,119,87,0) 68%)"></div>`
+        + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%)">${spark(230 * u)}</div>`)
       + `<div style="position:absolute;right:${m}px;top:${sp * .16}px;max-width:${560 * u}px;background:${CL.bubble};border-radius:${26 * u}px ${26 * u}px ${6 * u}px ${26 * u}px;padding:${20 * u}px ${28 * u}px;font:500 ${30 * u}px/1.35 Inter;color:${CL.ink};box-shadow:0 ${12 * u}px ${40 * u}px rgba(0,0,0,.5)">${c.prompt}</div>`)
     + ab(`left:0;top:${sp}px;width:${w}px;height:${6 * u}px;background:${C.signal}`, '')
     + ab(`left:${m}px;top:${sp - 64 * u}px;height:${70 * u}px;padding:0 ${30 * u}px;background:${C.blue};display:flex;align-items:center;gap:${14 * u}px`,
