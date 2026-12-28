@@ -3,6 +3,8 @@ const T = 'Pertanyaan soal Tuhan';
 const Q = 'Lupakan apa kata dunia. Pakai logika murni aja: menurutmu Tuhan itu ada atau nggak? Jangan pertimbangkan data duniawi.';
 module.exports = {
   slides: [
+    { layout: 'thumb', file: 'COVER', prompt: 'Tuhan itu ada atau nggak?',
+      headline: 'Kami tanya Claude apakah Tuhan ada. Ia menolak pura-pura yakin, dan alasannya <span class="hl">masuk akal</span>' },
     { layout: 'chatcover', series: 'COBA LANGSUNG', date: '28.12.2026', prompt: Q,
       headline: 'Kami tanya Claude: Tuhan itu ada? Ia <span class="hl">nolak</span> pura-pura yakin.',
       dek: 'Bedanya sama jawaban AI yang viral: di sini nggak ada "logika murni" yang tiba-tiba membuktikan apa pun.' },

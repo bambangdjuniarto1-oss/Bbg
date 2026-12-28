@@ -57,4 +57,27 @@ L.chatcover = (w, h, c) => {
       lockup(28 * u, S.white) + `<div style="display:flex;align-items:center;gap:${10 * u}px"><span class="mono" style="font-size:${22 * u}px;color:#fff">Geser</span>${arrow(30 * u, '#fff')}</div>`)
     + '</div>';
 };
+// THUMB (cover gaya "kartu judul"): langit malam + elemen chat di atas, tab label + kotak headline kapital di bawah.
+// c = { tab, headline, prompt, split (0-1, tinggi area visual) }
+L.thumb = (w, h, c) => {
+  const { u, tall, m } = G(w, h), sp = Math.round(h * (c.split || (tall ? .5 : .57)));
+  let r = 7, rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, st = '';
+  for (let i = 0; i < 260; i++) { const x = rnd() * w, y = rnd() * sp, s = (rnd() < .9 ? 1.4 : 3.2) * u, o = .35 + rnd() * .65;
+    st += `<i style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;opacity:${o}"></i>`; }
+  const bw = w - 2 * m;
+  return `<div style="position:absolute;inset:0;${grid(u)}">`
+    + ab(`left:0;top:0;width:${w}px;height:${sp}px;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#24306B 0%,#0B1030 45%,#05070F 100%)`,
+      `<div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(140,160,255,.16) 45%,rgba(255,220,200,.10) 52%,transparent 66%)"></div>${st}`
+      + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%);width:${380 * u}px;height:${380 * u}px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.55),rgba(217,119,87,0) 68%)"></div>`
+      + `<div style="position:absolute;left:50%;top:${sp * .5}px;transform:translate(-50%,-50%)">${spark(230 * u)}</div>`
+      + `<div style="position:absolute;right:${m}px;top:${sp * .16}px;max-width:${560 * u}px;background:${CL.bubble};border-radius:${26 * u}px ${26 * u}px ${6 * u}px ${26 * u}px;padding:${20 * u}px ${28 * u}px;font:500 ${30 * u}px/1.35 Inter;color:${CL.ink};box-shadow:0 ${12 * u}px ${40 * u}px rgba(0,0,0,.5)">${c.prompt}</div>`)
+    + ab(`left:0;top:${sp}px;width:${w}px;height:${6 * u}px;background:${C.signal}`, '')
+    + ab(`left:${m}px;top:${sp - 64 * u}px;height:${70 * u}px;padding:0 ${30 * u}px;background:${C.blue};display:flex;align-items:center;gap:${14 * u}px`,
+      mark(40 * u, S.onblue) + `<span class="h" style="font-size:${36 * u}px;color:#fff">${c.tab || 'Byte Insight'}</span>`)
+    + ab(`left:${m}px;width:${bw}px;top:${sp + 50 * u}px;background:${C.paper};padding:${40 * u}px ${36 * u}px;box-shadow:${12 * u}px ${12 * u}px 0 ${C.ink}`,
+      `<div class="h" style="font-size:${(c.hs || 64) * u}px;line-height:1.02;text-transform:uppercase;text-align:center;color:${C.ink};--hlb:${C.signal};--hlt:#fff">${c.headline}</div>`)
+    + ab(`left:${m}px;right:${m}px;bottom:${(tall ? 380 : 56) * u}px;display:flex;justify-content:space-between;align-items:center`,
+      `<span class="mono" style="font-size:${22 * u}px;color:#fff">@ai.byteinsight</span><div style="display:flex;align-items:center;gap:${10 * u}px"><span class="mono" style="font-size:${22 * u}px;color:#fff">Geser</span>${arrow(30 * u, '#fff')}</div>`)
+    + '</div>';
+};
 module.exports = { L, CL, spark };
