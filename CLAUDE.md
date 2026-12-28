@@ -1,78 +1,66 @@
-# KnowByHours — brief kerja untuk Claude
+# Byte Insight — brief kerja untuk Claude
 
-Repo ini berisi mesin pembuat konten KnowByHours (folder `knowbyhours/`). Baca `knowbyhours/README.md` untuk perintah render. Brief ini berisi aturan tetap dari pemilik akun. Ikuti semuanya tanpa perlu diingatkan lagi.
+Branch ini khusus untuk akun **Byte Insight**. Folder kerjanya `byteinsight/`.
 
-> **Akun Priden Blue (khusus Persib Bandung):** kalau user minta konten Priden/PRDN/Persib, ikuti `PRIDEN.md`.
+Folder `knowbyhours/` berisi mesin konten akun lain (KnowByHours). Pakai **sebagai mesin dan contoh teknis**: render HTML ke PNG dengan Playwright, Reels dengan ffmpeg, template carousel, dan config. **Jangan** pakai identitas, warna, logo, atau gaya bahasa KnowByHours. Abaikan `PRIDEN.md`, karena itu untuk akun lain.
 
-## Cara kerja
+## Tentang akun (konfirmasi ke user di awal)
+
+- Nama: **Byte Insight**. Dari namanya, akun ini kemungkinan berisi info dan insight teknologi: AI, gadget, aplikasi, internet, keamanan digital, startup, dan tips digital. **Tanyakan dulu ke user** soal niche pastinya, target audiens, handle tiap platform (IG/TikTok/Threads/FB), dan bahasa kontennya. Jangan mengarang.
+- Belum ada logo atau identitas. Brand kit dibuat dari nol.
+
+## Cara kerja (wajib)
 
 - **Kerja sesuai perintah saja.** Jangan bikin atau kirim konten otomatis, dan jangan bikin jadwal otomatis.
-- **Preview dulu.** Kirim hasil (PNG/MP4 + caption) sebagai preview di chat. Upload ke Google Drive hanya setelah user bilang **"kirim"**.
+- **Preview dulu.** Kirim hasil (PNG/MP4 + caption) sebagai preview di chat. Upload ke Google Drive hanya setelah user bilang **"kirim"**. Kalau user secara eksplisit minta "langsung ke Drive" untuk konten tertentu, ikuti perintah itu.
+- Untuk keputusan desain penting (logo, palet, font), kasih 2–3 opsi dalam bentuk gambar biar user tinggal pilih.
 - Topik yang berbeda = konten yang berbeda (folder sendiri).
 - Bahasa ke user: santai, "gue/lo", singkat dan jelas.
-
-## Identitas "Stabilo"
-
-- Warna: hitam `#0B0B0C`, kuning `#FFE14D`, putih, abu `#8A8A8F`. Font Anton (judul) + Archivo (teks).
-- Kata kunci di judul diberi highlight kuning (`<span class="hl">`).
-- Simbol K, wordmark KNOWBYHOURS dengan kata KNOW di-highlight. Komponen ada di `knowbyhours/stabilo/gen.js` (`sym`, `wm`, `lockup`).
-- Template favorit user: **Feature** (`stabilo/feature.js`). Warna latar mengikuti topik, kuning tetap aksen, cover harus framing-nya rapi (wajah tidak terpotong, judul tidak menabrak frame).
-- Tanpa label kategori.
 
 ## Aturan konten
 
 - Suara copywriter manusia, jangan terdengar seperti AI. Nada caption mengikuti topik.
-- Setiap post punya **hook** dan **CTA**.
-- Fakta minimal dikonfirmasi **2 sumber**. Tulis sumber di caption.
-- Foto terang, sumber minimal 720p, output 1080. Jangan pakai foto arsip untuk peristiwa terkini.
-- **Dilarang:** foto/video Getty, Shutterstock, iStock, AFP, Reuters, AP, dan gambar AI.
+- Setiap post punya **hook** dan **CTA**. Hook bagus untuk memancing komentar: pertanyaan yang gampang dijawab satu kata, kalimat yang digantung ("atau…"), dan pilihan A/B.
+- Fakta minimal dikonfirmasi **2 sumber** (utamakan sumber resmi: rilis perusahaan, blog resmi, dokumentasi, media teknologi kredibel). Tulis sumber di caption. Untuk spesifikasi dan harga, cek sumber resmi.
+- **Dilarang:** foto/video Getty, Shutterstock, iStock, AFP, Reuters, AP, dan gambar AI yang dipakai sebagai foto asli. Pakai foto atau press kit resmi perusahaan (dengan kredit), Wikimedia Commons, tangkapan layar produk, atau foto milik user.
 - Kredit foto/video ditulis **di gambar dan di caption**.
-- Tersangka pidana: wajah ditutup hitam dan nama ditulis inisial.
-- Reels harus **video asli dengan suara asli**, bukan grafis animasi.
+- Reels harus video asli dengan suara asli, bukan grafis animasi semata.
+- Maksimal **5 hashtag** per caption.
+
+## Pelajaran dari akun lain (supaya nggak stuck)
+
+- Terlalu sering repost video orang bikin jangkauan turun. Utamakan konten original: voiceover sendiri, screen recording, demo, atau komentar dengan sudut pandang sendiri.
+- Jangan sekadar meniru format akun besar. Bangun **series bernama tetap** dengan sudut pandang khas akun ini.
+- Kecepatan penting untuk berita (maksimal 1–3 jam). Kalau terlambat, angkat sudut "explainer/kenapa ini penting".
+- Posting rutin 1–2 kali sehari lebih baik daripada banyak sekaligus lalu menghilang.
 
 ## Ukuran & format
 
 | Output | Ukuran |
 |---|---|
-| IG/FB | 1080x1350 PNG |
-| TikTok | 1080x1920 PNG |
-| Video/Reels | 1080x1920, 30fps, HEVC (`libx265`, `-tag:v hvc1`), **maks 3 MB** (naikkan `crf` kalau lebih) |
+| IG/FB/Threads feed | 1080x1350 PNG |
+| TikTok/Story | 1080x1920 PNG |
+| Video/Reels | 1080x1920, 30fps, HEVC (`libx265`, `-tag:v hvc1`), **maks 3 MB** (naikkan `crf` atau potong ke momen terbaik kalau lebih) |
 
-Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (lihat contoh `konten/reel/reel-full-jokowi.js`). Bubble jangan menutupi wajah; kalau perlu taruh di bawah wajah dengan `tail:'up'`.
+Mesin Reels yang bisa dipakai: `knowbyhours/stabilo/reel-full.js`.
+- Gaya bubble hook di detik awal: contoh `konten/reel/reel-full-jokowi.js`.
+- Gaya simpel dengan watermark kecil + kotak caption sepanjang video (cocok buat nutup teks bawaan video): `look:'simple'`, `bubble:{style:'box', until:'all'}`, contoh `konten/reel/reel-box-jungkook.js`.
+
+Setelah brand kit jadi, buat versi mesin dengan identitas Byte Insight di `byteinsight/` (logo, warna, font sendiri), jangan ubah identitas KnowByHours.
 
 ## Google Drive
 
-- Folder induk: **"KnowByHours – Konten Harian"** (cari dengan nama). Di dalamnya ada folder per hari, misalnya `2026-12-04 Jumat`.
-- Satu subfolder per konten, **tanpa ZIP**.
-- Nama file: `IG-FB_slide-01.png`, `TikTok_slide-01.png`, `IG-FB_COVER.png`, `TikTok_COVER.png`, video `Reels_1080x1920.mp4`.
+- Folder induk: **"Byte Insight – Konten Harian"** (buat saat pertama kali diperlukan, terpisah dari folder akun lain). Di dalamnya ada `01 Brand Kit`, lalu folder per hari (misalnya `2026-12-28 Senin`) dengan satu subfolder per konten.
+- **Tanpa ZIP.** Nama file: `IG-FB_slide-01.png`, `TikTok_slide-01.png`, `IG-FB_COVER.png`, `TikTok_COVER.png`, video `Reels_1080x1920.mp4`.
 - Caption dalam Google Doc berjudul `00 CAPTION & JADWAL — <judul>` (upload teks `text/plain` supaya jadi Google Doc).
 - Upload file biner lewat konektor Drive: taruh file di scratchpad lalu pakai referensi `sha256:<hash>:<path absolut>` dengan `disableConversionToGoogleType: true`.
 
 ## Catatan teknis
 
-- Render: Node + Playwright (Chromium sudah terpasang di sesi cloud) lalu ffmpeg. Jalankan dari folder `knowbyhours/`.
-- Bahan (foto/video sumber) taruh di `knowbyhours/bahan/` atau scratchpad. Hasil render jangan di-commit (sudah di `.gitignore`).
-- Transkripsi: `tools/sttw.py` (faster-whisper `medium`). Model di-download sekali ke scratchpad; pakai `HF_HUB_DISABLE_XET=1`.
-- Banyak situs berita lokal diblokir proxy. Jangan minta tambah allowlist untuk megapolitan.kompas.com dan detik.com (sudah ditolak user). Pakai sumber lain yang bisa diakses.
-- Simpan perubahan skrip/template ke branch `knowbyhours-konten`, lalu commit dan push.
-
-## Akun knowbyhours.football (info bola seluruh dunia)
-
-- Identitas tetap Stabilo, dengan tag **FOOTBALL** di logo.
-- **Konten dalam bahasa Inggris** (teks di gambar, caption, CTA, bubble Reels), **kecuali konten tentang tim Indonesia** (Timnas, klub liga Indonesia, termasuk saat main di AFC): pakai bahasa Indonesia (`lang:'id'`; tema `indo` otomatis). Ngobrol ke user tetap bahasa Indonesia santai.
-- Template: `stabilo/football.js` (contoh per topik di `konten/football/`).
-- Format yang direncanakan: Skor Akhir, Transfer, Jadwal (jam WIB), Klasemen, Statistik, Quote pelatih/pemain.
-- Foto pertandingan kebanyakan milik Getty/AFP/Reuters/AP, dan itu dilarang. Pakai foto resmi klub/liga/federasi (kredit ke mereka), Wikimedia Commons, atau frame dari video resmi klub.
-- Reels: hindari cuplikan siaran TV (rawan klaim hak cipta). Pakai konferensi pers, video akun resmi klub/pemain (dengan kredit), latihan, atau perkenalan pemain.
-- Konten football disimpan di folder Drive terpisah: **"KnowByHours Football – Konten Harian"** (sejajar dengan folder akun utama). Strukturnya sama: folder per hari, lalu subfolder per konten (mis. `01 Carousel – Toulouse 0-2 PSG`).
-- Catatan: `read_file_content` Drive kadang salah menampilkan emoji (jadi "ð") dan memotong akhir teks. Cek isi Google Doc pakai `download_file_content` (export `text/plain`), jangan upload ulang.
-- **Logo klub wajib logo resmi**, jangan lingkaran kode. Ambil dari CDN ESPN: `https://a.espncdn.com/i/teamlogos/soccer/500/<id>.png` (PNG transparan 500px; id klub ada di URL logo pada halaman laga ESPN). Simpan di `bahan/football/crest/`, pakai lewat `teams: {KODE: {name, crest}}`. **Klub Indonesia:** logo ESPN banyak versi lama (Borneo, PSM, Arema, Persib) → pakai logo terbaru dari grafik resmi liga/klub, simpan di `bahan/football/crest/id/`.
-- **Caption football tanpa hashtag.**
-- **Posting ke Instagram @knowbyhours.football** lewat konektor Windsor.ai (connector `instagram`, akun `17841413804917319`, aksi `create_carousel_post` / `create_image_post` / `create_video_post`). Posting hanya kalau user bilang "post"/"posting" untuk konten itu. Alurnya:
-  1. Preview dulu di chat.
-  2. Konversi slide IG-FB ke JPEG (`IG_post_slide-XX.jpg`, Instagram wajib JPEG, maks 8 MB).
-  3. Upload JPEG ke subfolder konten di Drive, lalu share "anyone with link" (reader).
-  4. Posting dengan URL `https://drive.google.com/uc?export=download&id=<ID>`.
-     Reels: upload `Reels_1080x1920.mp4` + `Reels_COVER.jpg` (thumbnail 9:16, JPEG), share dua-duanya, lalu `create_video_post` dengan `video_url`, `cover_url`, `share_to_feed: true`.
-  5. Cek permalink lewat `get_data` (field `media_id`, `media_permalink`), lalu arsipkan PNG + doc caption (tandai "SUDAH DIPOSTING" + link).
-
+- Render: Node + Playwright (Chromium sudah terpasang di sesi cloud) lalu ffmpeg.
+- Font: Google Fonts berlisensi OFL, bisa didapat lewat npm `@fontsource/<nama-font>`. Simpan beserta lisensinya di `byteinsight/fonts/`.
+- Transkripsi: `knowbyhours/tools/sttw.py` (faster-whisper `medium`, `pip install faster-whisper`, model di-download ke scratchpad, pakai `HF_HUB_DISABLE_XET=1`).
+- Banyak situs berita lokal diblokir proxy. Pakai sumber lain yang bisa diakses, dan jangan minta tambah allowlist untuk megapolitan.kompas.com dan detik.com.
+- Bahan dari user taruh di scratchpad atau `byteinsight/bahan/` (masukkan ke `.gitignore`). Hasil render jangan di-commit.
+- Repo ini publik. Jangan commit data pribadi atau kontak.
+- Simpan skrip, template, font, dan logo ke branch `byteinsight-konten`, lalu commit dan push.
