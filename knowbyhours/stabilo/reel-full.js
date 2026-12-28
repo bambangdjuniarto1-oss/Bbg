@@ -23,7 +23,7 @@ const bub = cfg.bubble, TOP = bub.top || 230;
   if (bub.style === 'box') await png('bubble.png', 1080, 1920, `<div style="position:absolute;left:0;right:0;top:${TOP}px;display:flex;flex-direction:column;align-items:center;gap:14px">
     <div style="min-width:${bub.minW || 0}px;max-width:900px;box-sizing:border-box;background:${bub.bg || K};border:3px solid ${Y};border-radius:22px;padding:22px 36px;box-shadow:0 12px 40px rgba(0,0,0,.35)">
       <p style="margin:0;font:700 ${bub.size || 40}px/1.3 Archivo;color:${W};text-align:center;--hlb:transparent;--hlt:${Y}">${bub.text}</p></div>
-    ${bub.credit ? `<div style="font:600 20px/1 Archivo;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.7)">${bub.credit}</div>` : ''}</div>`);
+    ${bub.credit ? `<div style="font:600 20px/1 Archivo;color:#fff;background:rgba(11,11,12,.6);padding:7px 12px;border-radius:10px">${bub.credit}</div>` : ''}</div>`);
   else await png('bubble.png', 1080, 1920, `<div style="position:absolute;left:60px;right:60px;top:${TOP}px">
     <div style="position:relative;background:${W};border-radius:34px;padding:34px 40px 40px;box-shadow:0 24px 70px rgba(0,0,0,.45);border:6px solid ${K}">
       ${bub.kick ? `<div style="display:inline-block;background:${K};color:${Y};font:800 22px/1 Archivo;letter-spacing:.14em;padding:10px 14px;margin-bottom:22px;text-transform:uppercase">${bub.kick}</div>` : ''}
