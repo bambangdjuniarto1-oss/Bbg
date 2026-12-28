@@ -35,20 +35,14 @@ module.exports = {
         'Jadi kalau prompt-nya menggiring ("pakai logika murni, lupakan dunia"), jawabannya gampang terdengar dalam padahal cuma mengikuti arah.'],
       src: 'Sharma dkk., arXiv 2310.13548 (Anthropic) · OpenAI, "Sycophancy in GPT-4o" · TechCrunch' },
   ],
-  caption: `Kami tanya Claude: Tuhan itu ada atau nggak? Jawabannya beda jauh sama versi yang lagi viral.
+  caption: `Kami tanya Claude: Tuhan itu ada atau nggak?
 
-Kami pakai prompt yang hampir sama: "lupakan apa kata dunia, pakai logika murni". Claude nggak mengaku menemukan bukti. Ia menjabarkan argumen dari dua sisi, lalu bilang logika saja nggak cukup buat jawaban final.
+Jawabannya nggak kayak versi yang viral. Nggak ada "logika murni" yang tiba-tiba membuktikan apa pun. Geser sampai slide terakhir, ada alasan kenapa AI suka kedengeran yakin.
 
-Kenapa ini penting? AI punya kecenderungan ngiyain penanya. Istilahnya sycophancy. Riset Anthropic menemukan hal ini di 5 asisten AI populer, dan OpenAI sempat menarik update GPT-4o di April 2025 karena terlalu mengiyakan pengguna. Prompt yang menggiring gampang menghasilkan jawaban yang terdengar dalam.
+Menurut lo, AI sebaiknya jawab soal iman atau nolak? Ketik JAWAB atau NOLAK 👇
 
-Catatan: tampilan chat dibuat ulang oleh Byte Insight. Isi jawaban adalah jawaban Claude.
-
-Menurut lo, AI sebaiknya jawab soal iman atau nolak? Jawab: JAWAB / NOLAK 👇
-
-Sumber:
-• Sharma dkk., "Towards Understanding Sycophancy in Language Models", arXiv 2310.13548 (Anthropic, 2023)
-• OpenAI, "Sycophancy in GPT-4o: what happened and what we're doing about it" (April 2025)
-• TechCrunch, "OpenAI explains why ChatGPT became too sycophantic" (29 April 2025)
+Tampilan chat dibuat ulang, isinya jawaban Claude.
+Sumber: Anthropic, arXiv 2310.13548 · OpenAI, "Sycophancy in GPT-4o" · TechCrunch
 
 #ByteInsight #AI #Claude #ChatGPT #TeknologiAI`,
 };
