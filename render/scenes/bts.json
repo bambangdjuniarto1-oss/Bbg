@@ -1,0 +1,881 @@
+{
+ "scenes": [
+  {
+   "id": "S01",
+   "bubble": "**3 malam** konser BTS di GBK",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S02",
+   "bubble": "**±180.000** penonton",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S03",
+   "bubble": "War tiket **hari pertama**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S04",
+   "bubble": "War **hari ketiga**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S05",
+   "bubble": "Habis dalam **menit**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S06",
+   "bubble": "Langka = **harga lari**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S07",
+   "bubble": "Harga di **tangan calo**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S08",
+   "bubble": "Yang untung: **pemenang war**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S09",
+   "bubble": "Pajak hiburan **10%**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S10",
+   "bubble": "**±Rp50 M** ke kas daerah",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S11",
+   "bubble": "Uangnya **muter**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S12",
+   "bubble": "Dampak **> Rp600 M**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S13",
+   "bubble": "Bukan cuma **7 orang**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S14",
+   "bubble": "Semua karena **ARMY**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S15",
+   "bubble": "Kamu nonton **hari ke berapa?**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S16",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [
+  {
+   "t0": 3.66,
+   "t1": 6.3,
+   "text": "**180.000**",
+   "sub": "penonton dalam 3 malam (perkiraan Kemenpar)",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 3.66,
+    "t1": 4.6,
+    "frm": 0,
+    "to": 180000,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 8.5,
+   "t1": 10.5,
+   "text": "**±Rp0,5 T**",
+   "sub": "potensi omzet tiket 3 malam",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true
+  },
+  {
+   "t0": 14.4,
+   "t1": 16.2,
+   "text": "**540.570**",
+   "sub": "orang antre war presale hari pertama (CNN Indonesia)",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 14.4,
+    "t1": 15.3,
+    "frm": 0,
+    "to": 540570,
+    "fmt": "{}"
+   }
+  },
+  {
+   "t0": 46.0,
+   "t1": 48.1,
+   "text": "**±Rp50 M**",
+   "sub": "10% pajak hiburan x ±Rp500 M omzet tiket",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 46.0,
+    "t1": 46.8,
+    "frm": 0,
+    "to": 50,
+    "fmt": "±Rp{} M"
+   }
+  },
+  {
+   "t0": 57.85,
+   "t1": 59.2,
+   "text": "**> Rp600 M**",
+   "sub": "perkiraan Pemprov DKI (Disway, 13/11/2026)",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 57.85,
+    "t1": 58.5,
+    "frm": 0,
+    "to": 600,
+    "fmt": "> Rp{} M"
+   }
+  },
+  {
+   "t0": 68.65,
+   "t1": 70.8,
+   "text": "**±30.000**",
+   "sub": "penonton dari luar negeri (Kemenpar: 30.700 wisman)",
+   "style": "gold",
+   "size": 110,
+   "y": 1300,
+   "stroke": true,
+   "count": {
+    "t0": 68.65,
+    "t1": 69.4,
+    "frm": 0,
+    "to": 30000,
+    "fmt": "±{}"
+   }
+  }
+ ],
+ "cards": [],
+ "comments": [
+  {
+   "t": 71.6,
+   "text": "Day 1, dari Bandung! 💜",
+   "y": 1180,
+   "cps": 40
+  },
+  {
+   "t": 72.2,
+   "text": "Day 3 dong, jauh-jauh dari Surabaya",
+   "y": 1330,
+   "cps": 40
+  },
+  {
+   "t": 72.8,
+   "text": "Day 2, terbang dari Medan ✈️",
+   "y": 1480,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "S15",
+ "bisubs": [
+  [
+   0,
+   3.218,
+   "**Tiga malam** konser BTS di **GBK.**",
+   ""
+  ],
+  [
+   3.218,
+   5.961,
+   "Sekitar **180.000 penonton**",
+   ""
+  ],
+  [
+   5.961,
+   8.075,
+   "dan potensi **omzet tiketnya**",
+   ""
+  ],
+  [
+   8.075,
+   10.562,
+   "sekitar **setengah triliun** rupiah.",
+   ""
+  ],
+  [
+   10.562,
+   12.962,
+   "Waktu **war tiket** hari pertama dibuka,",
+   ""
+  ],
+  [
+   12.962,
+   16.283,
+   "yang ngantre lebih dari **540.000 orang.**",
+   ""
+  ],
+  [
+   16.283,
+   17.94,
+   "Di war **hari ketiga,**",
+   ""
+  ],
+  [
+   17.94,
+   20.428,
+   "antreannya malah tembus **hampir 1 juta.**",
+   ""
+  ],
+  [
+   20.428,
+   23.19,
+   "Tiket **termurah 1,8 juta**",
+   ""
+  ],
+  [
+   23.19,
+   25.038,
+   "**habis** dalam **hitungan menit.**",
+   ""
+  ],
+  [
+   25.038,
+   26.648,
+   "Begitu barangnya **langka,**",
+   ""
+  ],
+  [
+   26.648,
+   27.773,
+   "harganya **ikut lari.**",
+   ""
+  ],
+  [
+   27.773,
+   29.297,
+   "Di tangan **calo,** tiket **VIP**",
+   ""
+  ],
+  [
+   29.297,
+   31.378,
+   "sempat ditawarkan sampai **30 juta,**",
+   ""
+  ],
+  [
+   31.378,
+   32.64,
+   "tapi **selisih** sebesar itu",
+   ""
+  ],
+  [
+   32.64,
+   35.256,
+   "sama sekali **nggak masuk** ke kas promotor.",
+   ""
+  ],
+  [
+   35.256,
+   37.381,
+   "Yang **menikmati** justru orang",
+   ""
+  ],
+  [
+   37.381,
+   39.063,
+   "yang cuma **menang war.**",
+   ""
+  ],
+  [
+   39.063,
+   40.496,
+   "Dari setiap **tiket resmi,**",
+   ""
+  ],
+  [
+   40.496,
+   42.725,
+   "**10%** masuk ke **kas Jakarta**",
+   ""
+  ],
+  [
+   42.725,
+   44.115,
+   "sebagai **pajak hiburan.**",
+   ""
+  ],
+  [
+   44.115,
+   45.182,
+   "Jadi dari tiga malam ini",
+   ""
+  ],
+  [
+   45.182,
+   46.999,
+   "ada sekitar **50 miliar**",
+   ""
+  ],
+  [
+   46.999,
+   49.177,
+   "yang masuk ke **kas daerah.**",
+   ""
+  ],
+  [
+   49.177,
+   50.959,
+   "Di luar stadion, uangnya **muter**",
+   ""
+  ],
+  [
+   50.959,
+   52.921,
+   "ke **hotel, ojol, jasa makeup,**",
+   ""
+  ],
+  [
+   52.921,
+   54.769,
+   "sampai **pedagang** di sekitar GBK,",
+   ""
+  ],
+  [
+   54.769,
+   56.188,
+   "dan **Pemprov** memperkirakan",
+   ""
+  ],
+  [
+   56.188,
+   57.102,
+   "**dampak ekonominya**",
+   ""
+  ],
+  [
+   57.102,
+   59.26,
+   "lebih dari **600 miliar.**",
+   ""
+  ],
+  [
+   59.26,
+   60.46,
+   "Semua itu terjadi bukan cuma",
+   ""
+  ],
+  [
+   60.46,
+   62.281,
+   "karena **7 orang** di atas panggung,",
+   ""
+  ],
+  [
+   62.281,
+   63.125,
+   "tapi karena **ARMY**",
+   ""
+  ],
+  [
+   63.125,
+   65.62,
+   "yang **rela antre,** **menabung** berbulan-bulan",
+   ""
+  ],
+  [
+   65.62,
+   67.501,
+   "dan datang dari **berbagai kota,**",
+   ""
+  ],
+  [
+   67.501,
+   69.825,
+   "termasuk sekitar **30.000**",
+   ""
+  ],
+  [
+   69.825,
+   70.878,
+   "dari **luar negeri.**",
+   ""
+  ],
+  [
+   70.878,
+   72.627,
+   "**ARMY,** kamu nonton **hari ke berapa**",
+   ""
+  ],
+  [
+   72.627,
+   73.905,
+   "dan datang dari **kota mana?**",
+   ""
+  ],
+  [
+   73.905,
+   76.074,
+   "**Follow** biar nggak ketinggalan, fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1700,
+ "sub_style": {
+  "en_size": 58,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    0.2,
+    1.3
+   ],
+   [
+    1.0,
+    0.9
+   ],
+   [
+    3.5,
+    1.3
+   ],
+   [
+    6.54,
+    1.3
+   ],
+   [
+    10.8,
+    0.9
+   ],
+   [
+    11.04,
+    1.3
+   ],
+   [
+    15.0,
+    0.9
+   ],
+   [
+    16.34,
+    1.3
+   ],
+   [
+    16.6,
+    0.9
+   ],
+   [
+    19.71,
+    1.3
+   ],
+   [
+    20.6,
+    0.9
+   ],
+   [
+    20.85,
+    1.3
+   ],
+   [
+    23.25,
+    1.3
+   ],
+   [
+    24.26,
+    1.3
+   ],
+   [
+    25.2,
+    1.3
+   ],
+   [
+    26.2,
+    0.9
+   ],
+   [
+    26.6,
+    1.3
+   ],
+   [
+    28.29,
+    1.3
+   ],
+   [
+    30.54,
+    1.3
+   ],
+   [
+    34.13,
+    1.3
+   ],
+   [
+    35.5,
+    0.9
+   ],
+   [
+    35.6,
+    0.9
+   ],
+   [
+    37.86,
+    1.3
+   ],
+   [
+    39.3,
+    1.3
+   ],
+   [
+    40.56,
+    0.9
+   ],
+   [
+    42.0,
+    1.3
+   ],
+   [
+    44.3,
+    0.9
+   ],
+   [
+    48.22,
+    1.3
+   ],
+   [
+    49.5,
+    1.3
+   ],
+   [
+    51.21,
+    1.3
+   ],
+   [
+    51.3,
+    1.3
+   ],
+   [
+    51.82,
+    0.9
+   ],
+   [
+    52.1,
+    0.9
+   ],
+   [
+    53.11,
+    0.9
+   ],
+   [
+    55.0,
+    0.9
+   ],
+   [
+    56.25,
+    1.3
+   ],
+   [
+    60.79,
+    1.3
+   ],
+   [
+    62.78,
+    1.3
+   ],
+   [
+    63.51,
+    0.9
+   ],
+   [
+    64.54,
+    0.9
+   ],
+   [
+    66.61,
+    0.9
+   ],
+   [
+    66.9,
+    0.9
+   ],
+   [
+    71.56,
+    1.3
+   ],
+   [
+    73.25,
+    1.3
+   ],
+   [
+    4.6,
+    1.6
+   ],
+   [
+    15.3,
+    1.6
+   ],
+   [
+    19.71,
+    1.6
+   ],
+   [
+    46.8,
+    1.6
+   ],
+   [
+    58.5,
+    1.6
+   ],
+   [
+    62.78,
+    1.6
+   ]
+  ],
+  "flash": [
+   [
+    0.2,
+    0.2,
+    "w"
+   ],
+   [
+    3.5,
+    0.2,
+    "w"
+   ],
+   [
+    6.54,
+    0.2,
+    "w"
+   ],
+   [
+    11.04,
+    0.2,
+    "w"
+   ],
+   [
+    16.34,
+    0.2,
+    "w"
+   ],
+   [
+    19.71,
+    0.2,
+    "r"
+   ],
+   [
+    20.85,
+    0.2,
+    "w"
+   ],
+   [
+    23.25,
+    0.2,
+    "r"
+   ],
+   [
+    24.26,
+    0.2,
+    "w"
+   ],
+   [
+    25.2,
+    0.2,
+    "w"
+   ],
+   [
+    26.6,
+    0.2,
+    "r"
+   ],
+   [
+    28.29,
+    0.2,
+    "r"
+   ],
+   [
+    30.54,
+    0.2,
+    "w"
+   ],
+   [
+    34.13,
+    0.2,
+    "w"
+   ],
+   [
+    37.86,
+    0.2,
+    "r"
+   ],
+   [
+    39.3,
+    0.2,
+    "w"
+   ],
+   [
+    42.0,
+    0.2,
+    "w"
+   ],
+   [
+    48.22,
+    0.2,
+    "w"
+   ],
+   [
+    49.5,
+    0.2,
+    "w"
+   ],
+   [
+    51.21,
+    0.2,
+    "w"
+   ],
+   [
+    51.3,
+    0.2,
+    "w"
+   ],
+   [
+    56.25,
+    0.2,
+    "w"
+   ],
+   [
+    60.79,
+    0.2,
+    "w"
+   ],
+   [
+    62.78,
+    0.2,
+    "w"
+   ],
+   [
+    71.56,
+    0.2,
+    "w"
+   ],
+   [
+    73.25,
+    0.2,
+    "w"
+   ],
+   [
+    4.6,
+    0.22,
+    "w"
+   ],
+   [
+    15.3,
+    0.22,
+    "w"
+   ],
+   [
+    46.8,
+    0.22,
+    "w"
+   ],
+   [
+    58.5,
+    0.25,
+    "w"
+   ],
+   [
+    69.4,
+    0.22,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    11.04,
+    0.25
+   ],
+   [
+    19.71,
+    0.3
+   ],
+   [
+    23.25,
+    0.3
+   ],
+   [
+    28.29,
+    0.3
+   ],
+   [
+    37.86,
+    0.25
+   ],
+   [
+    60.79,
+    0.25
+   ],
+   [
+    62.78,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}

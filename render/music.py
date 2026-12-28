@@ -182,7 +182,7 @@ CHORDS_F = [
 MOTIF_F = [(0, 74), (.5, 77), (1, 81), (2, 79), (2.5, 77), (3, 76),
            (4, 74), (4.5, 72), (5, 74), (6, 77), (6.5, 76), (7, 72)]
 # variasi G (video bisnis media): gaya beda total, groove hip-hop/business ~94 BPM, lihat render_biz()
-VARIANTS = {"P": "kuasa", "O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
+VARIANTS = {"Q": "kpop", "P": "kuasa", "O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
             "E": (CHORDS_E, MOTIF_E), "F": (CHORDS_F, MOTIF_F)}
 
 
@@ -1751,6 +1751,147 @@ def render_kuasa(dur, bpm=100.0, marks=(11.15, 23.80, 36.05, 42.45, 50.20, 58.15
     return buf
 
 
+# ------------------------------------------------------------------ varian Q "kpop": arena K-pop/EDM-pop ~124 BPM
+# Komposisi orisinal (bukan lagu siapa pun): progresi A minor anthem Am-F-C-G, intro filter + teriakan "hey",
+# verse four-on-the-floor tipis, build war tiket (hat 16-an, detak jam, snare roll), DROP "sold out" (supersaw +
+# brass stab + clap), bagian calo gelap setengah-tempo (808 meluncur, trap hat), lift cerah (uang muter), DROP besar
+# ARMY (penonton bernyanyi "oh-oh", clap massal), outro CTA (pad + bel + hantaman akhir).
+KP_PROG = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]       # Am F C G
+KP_DARK = [(45, [57, 60, 64]), (41, [57, 60, 65]), (38, [57, 62, 65]), (40, [56, 59, 64])]       # Am F Dm E
+KP_HOOK = [(0, 76), (.5, 76), (1, 79), (1.5, 76), (2, 74), (2.75, 72), (3, 74),
+           (4, 72), (4.5, 72), (5, 76), (5.5, 72), (6, 71), (6.75, 69), (7, 71)]
+KP_SING = [(0, 69, 1.5), (1.5, 72, .5), (2, 71, 1.0), (3, 67, 1.0), (4, 69, 1.5), (5.5, 72, .5), (6, 74, 1.0),
+           (7, 71, 1.0)]
+
+
+def render_kpop(dur, bpm=124.0, marks=(3.28, 10.62, 20.49, 27.83, 39.12, 59.32, 70.94), kinds=None):
+    beat = 60.0 / bpm
+    s16 = beat / 4
+    L = int((dur + 5) * SR)
+    dry = np.zeros((2, L))
+    syn = np.zeros((2, L))
+    kinds = list(kinds or ["intro", "verse", "build", "drop", "dark", "lift", "anthem", "outro"])
+    assert len(kinds) == len(marks) + 1
+    bounds = [0.0] + list(marks) + [dur]
+    K, SN, CL, H, HO, RM = kick(), snare(), clap(), hat(), hat(True), rim()
+    kick_times = []
+    for si, kind in enumerate(kinds):
+        s0, s1 = bounds[si], bounds[si + 1]
+        prog = KP_DARK if kind == "dark" else KP_PROG
+        nbeats = int(np.ceil((s1 - s0) / beat))
+        if kind in ("drop", "anthem", "verse", "lift", "dark"):
+            add(dry, s0, impact(2.0 if kind in ("drop", "anthem") else 1.2), .9 if kind in ("drop", "anthem") else .5)
+        if kind in ("drop", "anthem"):
+            add(dry, s0, shout("e", .5, 220, 420), 1.0)
+            add(dry, s0, crowd(3.0), .9)
+        for bt in range(nbeats):
+            t0 = s0 + bt * beat
+            if t0 >= s1 - .02:
+                break
+            barn, bib = bt // 4, bt % 4
+            root, notes = prog[barn % 4]
+            last_bar = t0 + 4 * beat > s1 - .05 and bib == 0
+            # pad: tiap awal bar
+            if bib == 0:
+                pg = {"intro": 1.0, "verse": .55, "build": .7, "drop": .5, "dark": .8, "lift": .55, "anthem": .5,
+                      "outro": 1.0}[kind]
+                for i, nt in enumerate(notes):
+                    add(syn, t0, saw_pad(nt, 4 * beat + .1), pg, -.4 + .4 * i)
+            if kind == "intro":
+                if bt == 0:
+                    add(dry, t0, swell(s1 - s0), 1.2)
+                for k in range(2):
+                    add(syn, t0 + k * beat / 2, pluck(notes[(bt * 2 + k) % 3] + 12, .3), .3, .3 if k else -.3)
+                continue
+            if kind == "outro":
+                if bib == 0:
+                    add(syn, t0, bell(notes[0] + 24, 2.0), .22, .2)
+                    add(dry, t0, sub808(root - 12, 4 * beat * .9), .5)
+                add(dry, t0, K, .55)
+                kick_times.append(t0)
+                continue
+            if kind == "dark":                                   # setengah tempo: kick 1 & 3+, snare 3
+                if bib == 0:
+                    add(dry, t0, K, 1.0)
+                    kick_times.append(t0)
+                    add(dry, t0, glide808(root - 12 + 12, root - 12, 4 * beat * .95), .9)
+                if bib == 2:
+                    add(dry, t0, SN, .7)
+                    add(dry, t0, CL, .5)
+                if bib == 3 and barn % 2:
+                    add(dry, t0 + beat / 2, K, .8)
+                for k in range(3):
+                    add(dry, t0 + k * beat / 3, H, .16 if k else .22, -.2)
+                if bib == 1:
+                    add(syn, t0, brass_stab(notes, .5), .8)
+                continue
+            # four-on-the-floor
+            kg = {"verse": .8, "build": .85, "drop": 1.0, "lift": .9, "anthem": 1.0}[kind]
+            add(dry, t0, K, kg)
+            kick_times.append(t0)
+            if bib in (1, 3):
+                add(dry, t0, CL, .85 if kind in ("drop", "anthem") else .6, -.05)
+                if kind == "anthem":
+                    add(dry, t0, clap_crowd(), 1.2, .1)
+            add(dry, t0 + beat / 2, HO, .3, .25)
+            if kind in ("build", "drop", "anthem", "lift"):
+                for k in (1, 3):
+                    add(dry, t0 + k * s16, H, .16, -.25)
+            if kind == "build":
+                add(dry, t0, tick_clock(), .35, .4)
+                if last_bar:
+                    add(dry, t0, swell(4 * beat), 1.3)
+                    for r in range(16):
+                        add(dry, t0 + r * s16, SN, .07 + .035 * r, .05)
+            # bass offbeat
+            add(dry, t0 + beat / 2, pulse_bass(root - 12, beat * .45, 900 if kind == "verse" else 1400), .9)
+            # arp pluck 8-an
+            for k in range(2):
+                nt = notes[(bt * 2 + k) % 3] + 12
+                add(syn, t0 + k * beat / 2, pluck(nt, .3), .4 if kind in ("verse", "lift", "build") else .3,
+                    .35 if k else -.35)
+            if kind in ("drop", "anthem"):                       # supersaw offbeat (dipompa)
+                for i, nt in enumerate(notes):
+                    add(syn, t0 + beat / 2, supersaw(nt, beat * .48), .45, -.5 + .5 * i)
+                if bib == 0 and barn % 2 == 0:
+                    add(syn, t0, brass_stab([n + 12 for n in notes], .45), .9)
+            if kind in ("drop", "lift"):                         # hook lead (2 bar)
+                rel = (bt % 8)
+                for hb, nt in KP_HOOK:
+                    if rel <= hb < rel + 1:
+                        add(syn, t0 + (hb - rel) * beat, pluck(nt, .45), .55, .15)
+                        add(syn, t0 + (hb - rel) * beat, bell(nt + 12, .7), .1, -.2)
+            if kind == "anthem":                                 # penonton bernyanyi "oh-oh"
+                rel = bt % 8
+                for hb, nt, ln in KP_SING:
+                    if rel <= hb < rel + 1:
+                        add(dry, t0 + (hb - rel) * beat, crowd_sing(nt - 12, ln * beat * .95, "o"), 1.1)
+                if bib == 0 and barn % 4 == 3:
+                    add(dry, t0 + 3 * beat, shout("e", .4, 220, 420), .8)
+    pump = np.ones(L)
+    rel_n = int(beat * .8 * SR)
+    curve = 1 - .65 * np.exp(-np.arange(rel_n) / (rel_n * .25))
+    for kt in kick_times:
+        i = int(kt * SR)
+        n = min(rel_n, L - i)
+        if n > 0:
+            pump[i:i + n] = np.minimum(pump[i:i + n], curve[:n])
+    syn *= pump
+    ni = int(marks[0] * SR)
+    for ch in range(2):
+        syn[ch, :ni] = lp(syn[ch, :ni], 900)
+    buf = dry + reverb(syn, 1.6, .25)
+    tend = marks[-1] + (dur - marks[-1]) * .4
+    add(buf, tend, impact(3.0), .8)
+    add(buf, tend, crowd(3.0), .9)
+    buf = buf[:, : int(dur * SR)]
+    fade = int(.6 * SR)
+    buf[:, -fade:] *= np.linspace(1, 0, fade)
+    buf = np.tanh(buf * 1.1) / np.tanh(1.1)
+    buf /= np.abs(buf).max() / .89
+    return buf
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -1765,6 +1906,11 @@ def main():
         mk = tuple(float(x) for x in os.environ.get("DOC_MARKS", "7.05,20.31,24.65,46.53,60.52,68.31").split(","))
         kd = os.environ.get("DOC_KINDS")
         sf.write(a.out, render_doc(a.dur, a.bpm, mk, kd.split(",") if kd else None).T, SR, subtype="PCM_16")
+        print("wrote", a.out)
+        return
+    if VARIANTS[a.variant] == "kpop":
+        mk = tuple(float(x) for x in os.environ.get("KP_MARKS", "3.28,10.62,20.49,27.83,39.12,59.32,70.94").split(","))
+        sf.write(a.out, render_kpop(a.dur, a.bpm, mk).T, SR, subtype="PCM_16")
         print("wrote", a.out)
         return
     if VARIANTS[a.variant] == "kuasa":
