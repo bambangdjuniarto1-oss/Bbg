@@ -24,6 +24,9 @@ const FONTCSS = [
   face('Plex', 'IBMPlexSans-400.woff2', 400), face('Plex', 'IBMPlexSans-400i.woff2', 400, 'italic'), face('Plex', 'IBMPlexSans-500.woff2', 500),
   face('Plex', 'IBMPlexSans-600.woff2', 600), face('Plex', 'IBMPlexSans-700.woff2', 700),
   face('Plex Mono', 'IBMPlexMono-500.woff2', 500), face('Plex Mono', 'IBMPlexMono-600.woff2', 600),
+  // dipakai layout chat (tiruan tampilan aplikasi chat AI)
+  face('Inter', 'Inter-400.woff2', 400), face('Inter', 'Inter-500.woff2', 500), face('Inter', 'Inter-600.woff2', 600),
+  face('SSerif', 'SourceSerif4-400.woff2', 400), face('SSerif', 'SourceSerif4-400i.woff2', 400, 'italic'), face('SSerif', 'SourceSerif4-600.woff2', 600),
 ].join('');
 const BASE = `*{margin:0;padding:0;box-sizing:border-box}body{background:transparent;-webkit-font-smoothing:antialiased}
 .h{font-family:Bricolage;font-weight:800;letter-spacing:-.025em;line-height:1.02}

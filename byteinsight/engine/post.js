@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { doc } = require('./brand.js');
 const { L } = require('./templates.js');
+require('./chat.js'); // nambah layout chat & chatcover ke L
 
 async function render(cfg, out) {
   fs.mkdirSync(out, { recursive: true });
@@ -18,7 +19,7 @@ async function render(cfg, out) {
   for (const s of slides) {
     if (!L[s.layout]) throw new Error('layout tidak dikenal: ' + s.layout);
     const idx = s.file ? null : ++n;
-    const c = { ...s }; if (idx && c.no === undefined && !['cover', 'cta', 'berita', 'reelcover'].includes(s.layout)) c.no = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    const c = { ...s }; if (idx && c.no === undefined && !['cover', 'cta', 'berita', 'reelcover', 'chatcover'].includes(s.layout)) c.no = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
     if (idx === total) c.last = true;
     for (const z of (s.layout === 'reelcover' ? ['tall'] : sizes)) {
       const w = 1080, h = z === 'feed' ? 1350 : 1920;
