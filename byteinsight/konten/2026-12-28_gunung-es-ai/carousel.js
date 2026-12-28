@@ -51,13 +51,11 @@ module.exports = {
         { k: 'KENAPA INI DASARNYA', text: '<b style="color:#fff">Datanya nggak keluar ke mana-mana.</b> Contoh: semua catatan klien ada di laptop, lo tinggal nanya "klien mana yang belum gue follow up minggu ini?". Nggak perlu upload apa-apa.' }],
       callout: { a: 'Pakai ini kalau', b: 'data lo sensitif' } },
   ],
-  caption: `Lo ada di level mana?
+  caption: `Kebanyakan orang berhenti di ChatGPT. Padahal, itu baru pucuk gunung esnya.
 
-Kebanyakan orang berhenti di ChatGPT dan ngira AI cuma segitu. Padahal di bawahnya ada tools buat riset, ngoding, bikin video, sampai AI yang jalan di laptop lo sendiri.
+Dari riset, coding, sampai bikin video, ada tools AI yang lebih spesifik untuk tiap pekerjaan. Di level paling dasar: AI yang berjalan di perangkatmu sendiri.
 
-Simpan dulu biar nggak lupa. Terus komen level lo: 1, 2, 3, atau DASAR 👇
+Kamu ada di level mana? Tulis 1, 2, 3, atau DASAR di kolom komentar.
 
-Logo milik masing-masing perusahaan.
-
-#ByteInsight #AI #AITools #ProduktifPakaiAI #TeknologiAI`,
+Logo merupakan merek dagang masing-masing perusahaan.`,
 };
