@@ -55,6 +55,8 @@ node stabilo/reel-full.js konten/reel/reel-full-jokowi.js hasil/reel-jokowi.mp4
 
 Atur `bubble.until` (detik), `bubble.top` (posisi), `bubble.size`, dan `bubble.tail: 'up'` + `tailX` kalau bubble ditaruh di bawah wajah. Pakai `endText: null` untuk menghapus end card.
 
+Gaya simpel ala kotak caption (watermark kecil di tengah atas, kotak caption tetap sepanjang video, cocok buat nutup teks bawaan video): pakai `look: 'simple'` dan `bubble: {style: 'box', until: 'all', top, minW}`. Contoh: `konten/reel/reel-box-jungkook.js`.
+
 **Football (@knowbyhours.football)** — gaya Feature, logo pakai tag FOOTBALL, CTA ke @knowbyhours.football. Teks default bahasa Inggris (SWIPE, P/W/D/L/GD/PTS, RUMOUR → OFFICIAL, CTA "NOW YOU KNOW."). Konten tim Indonesia pakai `lang:'id'` (GESER, M/MN/S/K/SG/POIN, RUMOR → RESMI, CTA "UDAH TAHU?"); tema `indo` otomatis `id`. Zona waktu jadwal default WIB, ganti dengan `tz`:
 
 ```bash
