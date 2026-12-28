@@ -301,8 +301,9 @@ def s02(n, A_):
     beams_sweep(n)
     fans_bounce(n)
     dance(n)
-    camera(sid, [(3.28, (0.0, 0.0, 8.0), -96, 36, 70.0), (6.5, (0.0, 0.0, 9.0), -80, 22, 44.0),
-                 (10.62, (0.0, 0.0, 10.0), -64, 16, 36.0)])
+    # turun lewat bukaan atap (tepi dalam atap y≈33, z≈27), bukan menembus cincin atap
+    camera(sid, [(3.28, (0.0, 0.0, 8.0), -96, 36, 70.0), (5.6, (0.0, 0.0, 9.0), -88, 46, 40.0),
+                 (6.9, (0.0, 0.0, 9.0), -80, 23, 28.0), (10.62, (0.0, 0.0, 10.0), -64, 16, 36.0)])
     plate(purp, "p0", "PENONTON", 0, .52, sid, 3.5, .05, t_out=6.3)
     plate(gold, "p1", "POTENSI OMZET TIKET", 0, .52, sid, 6.54, .046)
 
@@ -318,7 +319,7 @@ def s03(n, A_):
     pop_in(ph, fr(sid, 10.8), 1.0, 10)
     snake_queue("qu", 0, py - 6.0, rows=6, per=26)
     camera(sid, [(10.62, (0.0, py, 9.0), -90, 10, 46.0), (13.8, (0.0, py, 10.0), -96, 14, 54.0),
-                 (16.34, (0.0, py, 11.0), -100, 18, 60.0)])
+                 (16.34, (0.0, py, 11.0), -100, 20, 44.0)])   # jangan mundur masuk gedung selatan (y≈-124)
     plate(purp, "p0", "WAR TIKET HARI 1", 0, .52, sid, 11.04, .05)
     card("nw", "nw_cnn540", 0, -.1, .3, sid, 15.0)
 
