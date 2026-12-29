@@ -12,6 +12,7 @@ L.kover = (w, h, c) => {
   let s = `<div style="position:absolute;inset:0;background:${C.ink}">`;
   s += ab(`left:0;top:0;width:${w}px;height:${PH}px;background:url('${img64(c.img)}') ${c.pos || 'center'}/cover;filter:contrast(1.08) saturate(1.12)`, '');
   s += ab(`left:0;top:0;width:${w}px;height:${PH}px;background:linear-gradient(180deg,rgba(14,14,16,.8) 0%,rgba(14,14,16,0) 26%,rgba(14,14,16,0) 50%,rgba(14,14,16,.85) 82%,${C.ink} 100%)`, '');
+  (c.labels || []).forEach(l => { s += ab(`left:${l.x * w}px;top:${(tall ? l.yt || l.y : l.y) * PH}px`, `<span class="mono" style="font-size:${18 * u}px;letter-spacing:.12em;color:#fff;background:rgba(14,14,16,.78);padding:${8 * u}px ${12 * u}px;text-transform:uppercase">${l.t}</span>`); });
   // atas: logo + tag
   const top = tall ? 300 * u : 52 * u;
   s += ab(`left:${m}px;right:${m}px;top:${top}px;display:flex;justify-content:space-between;align-items:center`,

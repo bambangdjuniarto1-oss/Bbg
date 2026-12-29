@@ -4,7 +4,7 @@
 //        look:'top' (logo kiri atas + kredit kanan atas, default) | 'simple' (watermark kecil tengah atas), wmTop,
 //        bubble:{ style:'bubble'|'box', kick, text, size, until:5|'all', top, minW, credit, tail:'down'|'up', tailX },
 //        endText (null = tanpa end card), crf (default 32), bright,
-//        frame:{y} (video utuh 16:9 di tengah + latar blur), head:{kick,text,top,size} (judul tetap di atas),
+//        frame:{y,w} (video utuh 16:9 di tengah + latar blur), head:{kick,text,top,size} (judul tetap di atas),
 //        notes:[{t0,t1,kick,text,top,size}] (kotak caption bergantian sesuai waktu) }
 // Hasil wajib ≤ 3 MB: naikkan crf atau potong segmen kalau lebih.
 const { chromium } = require('playwright');
@@ -67,7 +67,7 @@ async function build(cfg, OUT) {
   segs.forEach((s, k) => {
     if (cfg.frame) f.push(`[${k}:v]fps=30,${s.crop ? `crop=${s.crop},` : ''}eq=brightness=${cfg.bright || 0.02}:saturation=1.06,split[a${k}][b${k}]`,
       `[a${k}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=28:4,eq=brightness=-0.28:saturation=1.2[bg${k}]`,
-      `[b${k}]scale=1080:-2:flags=lanczos[fg${k}]`, `[bg${k}][fg${k}]overlay=0:${cfg.frame.y || 620},setsar=1[v${k}]`);
+      `[b${k}]scale=${cfg.frame.w || 1080}:-2:flags=lanczos[fg${k}]`, `[bg${k}][fg${k}]overlay=${Math.round((1080 - (cfg.frame.w || 1080)) / 2)}:${cfg.frame.y || 620},setsar=1[v${k}]`);
     else f.push(`[${k}:v]fps=30,${s.crop ? `crop=${s.crop},` : ''}scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,eq=brightness=${cfg.bright || 0.02}:saturation=1.04[v${k}]`);
     f.push(`[${k}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS,apad,atrim=0:${s.d},afade=t=in:d=0.06,afade=t=out:st=${Math.max(0, s.d - 0.12)}:d=0.12[sa${k}]`);
   });
