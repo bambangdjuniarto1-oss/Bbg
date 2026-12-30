@@ -48,7 +48,7 @@ module.exports = {
       headline: 'Kalau AI lebih pintar dari manusia, <span class="hl">dunia jadi apa?</span>', hs: 88,
       dek: 'Profesor MIT Max Tegmark memetakan 12 kemungkinannya di buku <i>Life 3.0</i>. Ada yang mirip surga, ada yang kiamat.',
       thumbs: ids.map(i => B + 't_' + i + '.jpg'), credit: 'Lukisan: The Met (CC0) · Böcklin, Island of the Dead' },
-    ...S.map(([title, en, id, credit, p1, p2, k, mn, hs], i) => ({ layout: 'skenario', n: i + 1, title, en, img: B + id + '.jpg', pos: id === '436483' ? 'center 12%' : 'center', credit, p1, p2,
-      kendali: [k[0], !!k[1]], manusia: [mn[0], !!mn[1]], hs })),
+    ...[0, 2, 4, 6, 8, 10].map(k => ({ layout: 'skenario2', items: S.slice(k, k + 2).map(([title, en, id, credit, p1, p2, kk, mn, hs], j) => ({ n: k + j + 1, title, en,
+      img: B + id + '.jpg', pos: id === '436483' ? 'center 0%' : 'center', credit, p1, p2, kendali: [kk[0], !!kk[1]], manusia: [mn[0], !!mn[1]], hs2: hs ? 40 : 46 })) })),
   ],
 };

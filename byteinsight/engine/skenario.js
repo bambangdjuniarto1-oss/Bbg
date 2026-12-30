@@ -41,3 +41,25 @@ L.skencover = (w, h, c) => {
       + foot(u, false)) + '</div>';
 };
 module.exports = { L };
+
+// 'skenario2': 2 skenario per slide (buat batas carousel 10 slide). c = { total, items:[{n,title,en,img,pos,credit,p1,p2,kendali,manusia}] }
+L.skenario2 = (w, h, c) => {
+  const { u, tall, m, mt, mb } = G(w, h);
+  const two = n => String(n).padStart(2, '0');
+  const meter = (k, [v, bad]) => `<div style="background:${C.ink2};border-left:${5 * u}px solid ${bad ? C.signal : C.blue};padding:${8 * u}px ${12 * u}px;display:flex;justify-content:space-between;gap:${10 * u}px;align-items:baseline">
+    ${mono(k, 13 * u, C.fog)}<span style="font:700 ${21 * u}px/1.15 Plex;color:#fff;text-align:right">${v}</span></div>`;
+  const row = it => `<div style="flex:1;min-height:0;display:flex;gap:${24 * u}px">
+    <div style="width:${(tall ? 380 : 390) * u}px;flex:none;position:relative;background:url('${img64(it.img)}') ${it.pos || 'center'}/cover;border-radius:${4 * u}px">
+      <div class="h" style="position:absolute;left:0;top:0;background:${C.blue};color:#fff;font-size:${46 * u}px;line-height:1;padding:${10 * u}px ${14 * u}px">${two(it.n)}</div>
+      <div style="position:absolute;left:${10 * u}px;right:${10 * u}px;bottom:${10 * u}px"><span style="background:rgba(14,14,16,.8);padding:${5 * u}px ${8 * u}px;display:inline-block">${mono(it.credit, 11.5 * u, '#fff', 'letter-spacing:.04em')}</span></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:${10 * u}px;min-width:0">
+      <div><h2 class="h" style="font-size:${(it.hs2 || 46) * u}px;line-height:1;color:#fff">${it.title}</h2><div style="margin-top:${6 * u}px">${mono(it.en, 15 * u, C.fog)}</div></div>
+      <div style="font:400 ${(tall ? 26 : 24.5) * u}px/1.38 Plex;color:rgba(255,255,255,.86)">${it.p1} <b style="color:#fff">${it.p2}</b></div>
+      <div style="flex:1"></div>
+      <div style="display:flex;flex-direction:column;gap:${6 * u}px">${meter('Kendali', it.kendali)}${meter('Manusia', it.manusia)}</div></div></div>`;
+  const a = c.items[0].n, b = c.items[c.items.length - 1].n;
+  return `<div style="position:absolute;inset:0;background:${C.ink}">` + ab(`left:${m}px;right:${m}px;top:${mt}px;bottom:${mb}px;display:flex;flex-direction:column;gap:${(tall ? 30 : 24) * u}px`,
+    `<div style="display:flex;justify-content:space-between;align-items:center">${mono(`Skenario ${two(a)}–${two(b)} / ${two(c.total || 12)}`, 19 * u, C.signal)}${lockup(26 * u, S.white)}</div>`
+    + c.items.map(row).join(`<div style="height:1px;background:rgba(255,255,255,.14);flex:none"></div>`)
+    + foot(u)) + '</div>';
+};
