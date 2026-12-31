@@ -203,12 +203,14 @@ def goyang(t,a): return V((noise.noise(V((t*.9,1.3,0)))+.4*noise.noise(V((t*3.1,
 def akar(o):
     while o.parent: o=o.parent
     return o
+STAS=[o for o in bpy.data.objects if akar(o)==ST]
 BAGIAN=sorted([o for o in bpy.data.objects if o.type in('MESH','CURVE') and akar(o)==A],key=lambda o:('dada' not in o.name,'helm' not in o.name))
 # ---------- koreografi ----------
 def pose(t,w,bx,by,sk,jr,ph,lu):       # melayang: lengan dan kaki berayun pelan
     for a in'LR': q=1 if a=='L' else -1; sd('bahu'+a,bx+12*sin(w*t+q),-q*(by+9*sin(w*.85*t+q))); sd('siku'+a,sk-12*sin(w*.95*t+q)); jari(a,jr+.1*sin(t+q),t); sd('pha'+a,ph+q*13*sin(w*.9*t),-q*11); sd('lut'+a,lu+q*12*sin(w*.9*t+1)); sd('tlp'+a,20)
 def atur(f):
     t=f/FPS; g=goyang(t,1); bumi.rotation_quaternion=Quaternion((1,0,0),rad(-.10*t))@Quaternion((0,1,0),rad(.12*t))@QB0; A.rotation_mode='XYZ'; cd.dof.use_dof=False; fi.energy=.42
+    for o in STAS: o.hide_render=f>=CUT[4]
     if f<CUT[1]:                                   # 1. menggantung, lalu lepas
         s=t; lp_=2.55; L=max(0,s-lp_); k=ss(lp_-.12,lp_+.25,s); tinggi(120)
         A.location=V((.62,-1.86,.22))+V((.50*L+.06*L*L,-.40*L-.03*L*L,-.30*L-.10*L*L))+goyang(t,.02)
@@ -229,7 +231,7 @@ def atur(f):
         z=ss(-.6,7,s); q=rad(-58+44*z); lihat(V((3.2,-5.4,.0))+V((3.9*sin(-q),-3.9*cos(q),1.05-.2*z))+g*.03,V((2.95,-5.4,-.18))+g*.02,rad(4-6*z)); cd.lens=36; matahari((-.30,-.55,.72))
     else:                                          # 5. meluncur ke arah kamera, matahari terbit
         s=t-CUT[4]/FPS; tinggi(110); A.location=(-40,-60,0); A.rotation_euler=(rad(38+3*sin(s)),rad(8*sin(s*.8)),rad(-14+6*s)); K.rotation_euler=(rad(-28+4*sin(s*1.1)),0,rad(5*sin(s))); pose(s,1.2,-14,80,-16,.12,-40,62); fi.energy=1.5
-        z=ss(0,5,s); lihat(V((-39.3-.5*z,-63.3+.35*z,.95-.05*z))+g*.03,V((-39.95,-60,-.02+.1*z))+g*.02,rad(-5+7*z)); cd.lens=33; matahari((-.82,-.12,lp(.16,.36,z)))
+        z=ss(0,5,s); lihat(V((-39.3-.5*z,-63.3+.35*z,.95-.05*z))+g*.03,V((-39.95,-60,-.02+.1*z))+g*.02,rad(-5+7*z)); cd.lens=33; matahari((-.62,-.62,lp(.34,.52,z)))
     if MODE=='kerangka':                           # adegan 3: model hilang, disusun satu per satu, lalu mulai bergerak
         dlm=CUT[2]<=f<CUT[3] and t>13.55
         for i,o in enumerate(BAGIAN): m=1. if not dlm else max(1-ss(13.55,13.8,t),ss(0,.26,t-15.75-i*1.35/len(BAGIAN))); o.hide_render=m<=.01; o.delta_scale=(m,m,m)

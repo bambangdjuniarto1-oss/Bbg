@@ -15,8 +15,8 @@ def baca(d,k):
     p=f'{rd}/{d}/{k:05d}.jpg'; a=cv2.imread(p)
     if a is not None: return a
     a,b=(cv2.imread(f'{rd}/{d}/{q:05d}.jpg') for q in(k-1,k+1))
-    if b is None: return a
-    if a is None: return b
+    if b is None or k+1 in CUT: return a    # jangan campur dua adegan
+    if a is None or k in CUT: return b
     g=[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in(a,b)]; F=DIS.calc(*g,None); h,w=g[0].shape; X,Y=np.meshgrid(np.arange(w,dtype='f4'),np.arange(h,dtype='f4'))
     return cv2.addWeighted(cv2.remap(a,X-F[...,0]/2,Y-F[...,1]/2,1,borderMode=1),.5,cv2.remap(b,X+F[...,0]/2,Y+F[...,1]/2,1,borderMode=1),.5,0)
 def atas(d,k):
@@ -49,8 +49,8 @@ def frame(k):
         on=0 if t<17.45 else 1 if t<18.2 else 2
         for i in range(3):
             a=13.6+i*.55; ada=t>=16.72 and i==on
-            if t>=a: tempel(f,f'k{i}'+('on' if ada or t<a+.55 and t<15.4 else ''),1372+i*84,ss(19.1,18.95,t),1,min((t-a)/.5,1))
-    if t>=24.6: tempel(f,'kredit',1470,min((t-24.6)/.2,1))
+            if t>=a: tempel(f,f'k{i}'+('on' if ada or t<a+.55 and t<15.4 else ''),1112+i*75,ss(19.1,18.95,t),1,min((t-a)/.5,1))
+    if t>=24.6: tempel(f,'kredit',1112,min((t-24.6)/.2,1))
     for i,q in enumerate(V):
         a,b=q[1:3]
         if a<=t<b: e=min((t-a)/.14,1); tempel(f,f'c{i}',ATAS-(158 if len(q)>3 else 128),e,1+.10*(1-e)**2)
@@ -59,4 +59,4 @@ if __name__=='__main__':
     if sys.argv[3]=='--still': cv2.imwrite(sys.argv[5],np.hstack([cv2.resize(frame(round(float(t)*30)),(400,711),interpolation=cv2.INTER_AREA) for t in sys.argv[4].split(',')]))
     else:
         o,i,n=sys.argv[3],int(sys.argv[4]),int(sys.argv[5]); os.makedirs(o,exist_ok=True)
-        for k in range(i,N,n): cv2.imwrite(f'{o}/{k:05d}.jpg',frame(k),[cv2.IMWRITE_JPEG_QUALITY,96])
+        for k in range(i,N,n): os.path.exists(f'{o}/{k:05d}.jpg') or cv2.imwrite(f'{o}/{k:05d}.jpg',frame(k),[cv2.IMWRITE_JPEG_QUALITY,96])
