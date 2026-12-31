@@ -28,7 +28,10 @@ def hud(o, u, v, d=3., tilt=(0, 0, 0), s=1.):
     """kunci benda ke kamera: u,v -1..1, d = jarak"""
     hh = d * 12 / CAM["lens"]; o.parent = CAM["c"]; o.location = (u * hh * 9 / 16, v * hh, -d); o.rotation_euler = (R(-90 + tilt[0]), R(tilt[1]), R(tilt[2])); o.scale = (s,) * 3; return o
 def hsize(frac, d=3.): return frac * 2 * d * 12 / CAM["lens"]
+EV = set()                                                   # frame kejutan: wajib dirender asli (tidak diinterpolasi)
+def ev(t, a=-1, b=4): f = fr(t); EV.update(range(f + a, f + b + 1))
 def pop(o, t, dur=10, t_out=None, spin=0.):
+    ev(t); t_out and ev(t_out, 0, 7)
     s = tuple(o.scale); f = fr(t); pop_in(o, f, s, dur); o.hide_render = True; o.keyframe_insert("hide_render", frame=0); o.keyframe_insert("hide_render", frame=max(0, f - 1)); o.hide_render = False; o.keyframe_insert("hide_render", frame=f)
     for c in o.children_recursive: _vis(c, f)
     if spin: r = o.rotation_euler.z; anim(o, "rotation_euler", f, f + dur + 4, (o.rotation_euler.x, o.rotation_euler.y, r + spin), (o.rotation_euler.x, o.rotation_euler.y, r), "out")
@@ -49,17 +52,17 @@ def sparks(n, c, r, k=70, col="bohlam2", size=.011, seed=0, up=.5):
         p = Vector(c) + Vector((rnd.uniform(-r, r), rnd.uniform(-r, r), rnd.uniform(-r * .5, r))); o = WF.inst(me, p, rnd.uniform(.5, 1.6)); q = p + Vector((rnd.uniform(-.4, .4), rnd.uniform(-.4, .4), up * rnd.uniform(.5, 1.6))) * n / 30
         for f, v in ((1, p), (n + TAIL, q)): o.location = v; o.keyframe_insert("location", frame=f)
 def confetti(n, t, c, k=140, seed=0, v=5., col=("#FF2E8C", "#FFC22E", "#38E4FF", "#F4F2EE", "#7A102C"), g=5.5, size=.05):
-    rnd = random.Random(seed); f0 = fr(t); ms = []
+    ev(t, 0, 5); rnd = random.Random(seed); f0 = fr(t); ms = []
     for h in col: m = bpy.data.meshes.new("cf"); s = size; m.from_pydata([(-s, -s * .6, 0), (s, -s * .6, 0), (s, s * .6, .01), (-s, s * .6, .01)], [], [(0, 1, 2, 3)]); m.materials.append(FM.solid("cf" + h.strip("#"), h, .3, coat=.4, em=.35)); ms.append(m)
     for i in range(k):
         o = WF.inst(rnd.choice(ms), c); a = rnd.uniform(0, TAU); e = rnd.uniform(.4, 1.4); vv = v * rnd.uniform(.4, 1.1); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))) * vv; _vis(o, f0)
         for f in range(f0, n + TAIL + 4, 4):
             u = (f - f0) / 30; dr = (1 - math.exp(-1.6 * u)) / 1.6; o.location = Vector(c) + Vector((d.x * dr, d.y * dr, d.z * dr * 1.5 - g * .22 * u * u)); o.rotation_euler = (u * 7 + i, u * 5 + i * 2, u * 3); o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
 def shake(t, amp=.05, dur=9):
-    c = CAM["c"]; f0 = fr(t); rnd = random.Random(int(t * 100))
+    ev(t, 0, 7); c = CAM["c"]; f0 = fr(t); rnd = random.Random(int(t * 100))
     for f in range(f0, f0 + dur + 1): k = (1 - (f - f0) / dur) ** 2 * amp; c.delta_location = (rnd.uniform(-k, k), 0, rnd.uniform(-k, k)); c.keyframe_insert("delta_location", frame=f)
 def flash(t, loc, e=600, col=(1, .8, .5), size=1.):
-    l = bpy.data.lights.new("fl", "POINT"); l.color = col; l.shadow_soft_size = size; o = WF.link(bpy.data.objects.new("fl", l)); o.location = loc; f = fr(t)
+    ev(t, -1, 1); l = bpy.data.lights.new("fl", "POINT"); l.color = col; l.shadow_soft_size = size; o = WF.link(bpy.data.objects.new("fl", l)); o.location = loc; f = fr(t)
     for g, v in ((1, 0), (f - 1, 0), (f, e), (f + 10, 0)): l.energy = v; l.keyframe_insert("energy", frame=max(1, g))
 
 # ---------------------------------------------------------------- dunia
@@ -173,19 +176,19 @@ def s02(n):
 def s03(n):
     world(n, 0); AVOID[:] = [(3.5, STR - 4, 2.4), (3.6, STR - 7.5, 2.2)]; street(n, 22, 8); a = Actor("mas", "talk1", (2.9, STR - 4.4, .13), R(12), 40); a.hold_phone("ph_shop"); Actor("ibu", "laugh1", (4.3, STR - 3.8, .13), R(-30), 60)
     cam("S03", [(5.36, (3.6, STR - 4, 1.25), -88, 4, 4.6), (8.46, (3.6, STR - 4, 1.32), -93, 3, 3.7)], 30, focus=2.6, fstop=5.6)
-    c = hud(pic("nw", "nw_duit", hsize(.34, 2.0), em=.85), 0, .30, 2.0, (0, 0, -3)); pop(c, 5.42, 10); bob(c, n, 1, .008)
+    c = hud(pic("nw", "nw_duit", hsize(.34, 2.0), em=.85), 0, .21, 2.0, (0, 0, -3)); pop(c, 5.42, 10); bob(c, n, 1, .008)
     z = hud(text("rp0", "Rp0", hsize(.17, 1.9), P("gold"), P("gold")), 0, -.42, 1.9); pop(z, 7.62, 9, None, 2.6); flash(7.64, (3.6, STR - 7, 2), 500)
 def s04(n):
     studio(n); Actor("mas", "talk1", (.35, -.45, .22), R(14), 80); Actor("neng", "laugh1", (-1.35, -.35, .22), R(28), 30); Actor("bapak", "talk2", (1.45, 1.5, .22), R(-10), 120); Actor("cewek", "talk2", (-.5, -.6, .22), R(5), 210); crowd([(-1.9 + i * .62, -4.3 - (i % 2) * .6, math.pi) for i in range(7)], n + TAIL, 4, False)
     cam("S04", [(8.46, (0, .6, 2.1), -100, 8, 11), (11.1, (0, .8, 1.9), -92, 5, 8.2), (13.4, (0, .8, 1.85), -84, 4, 7.2), (15.04, (0, .8, 1.85), -80, 4, 6.8)], 24, fill=2.2)
-    k = hud(pic("asli", "asli", hsize(.36, 2.4), em=.9), 0, .30, 2.4, (0, 0, -4)); pop(k, 8.52, 11); bob(k, n, 1, .01); y = hud(text("th", "2019", hsize(.13, 2.2), P("yellow"), P("dark")), 0, -.40, 2.2); pop(y, 13.5, 9, None, 1.5)
+    k = hud(pic("asli", "asli", hsize(.33, 2.4), em=.9), 0, .16, 2.4, (0, 0, -4)); pop(k, 8.52, 11); bob(k, n, 1, .01); y = hud(text("th", "2019", hsize(.13, 2.2), P("yellow"), P("dark")), 0, -.40, 2.2); pop(y, 13.5, 9, None, 1.5)
     for i in range(4): flash(8.6 + i * .11, (-2 + i * 1.4, -4, 2.4), 260, (1, 1, 1))
 def s05(n):
     world(n, 0); street(n, 20, 11); model("round_wooden_table_01", (3.6, STR - 6, .13), .8); lp = model("classic_laptop", (3.6, STR - 6, .94), 1., 0)
     cam("S05", [(15.04, (3.6, STR - 6, 1.5), -84, 5, 3.4), (18.6, (3.6, STR - 6, 1.5), -95, 3, 2.9)], 28, focus=2.2, fstop=2.2)
-    e = hud(pic("ui", "edit_ui", hsize(.36, 2.2), em=1.0, thick=.05), 0, .16, 2.2, (0, 0, 0)); pop(e, 15.06, 9)
-    for i, (im, u, v) in enumerate((("st_meme", -.58, -.36), ("st_scarf", .0, -.46), ("st_real", .58, -.36), ("st_scarf", -.60, .66), ("st_meme", .60, .66))): s = hud(pic(f"e{i}", im, hsize(.17, 2.0), em=.9, alpha=True), u, v, 2.0, (0, 0, (-1) ** i * 8)); pop(s, 15.7 + i * .28, 8); sway(s, n, 6, 3, i)
-    a = hud(text("ai", "PAKAI AI", hsize(.075, 1.9), P("cyan"), P("dark")), 0, -.40 + .0, 1.8); pop(a, 17.24, 8); sparks(n, (3.6, STR - 7, 1.6), 2.2, 60, "pink")
+    e = hud(pic("ui", "edit_ui", hsize(.36, 2.2), em=1.0, thick=.05), 0, .17, 2.2, (0, 0, 0)); pop(e, 15.06, 9)
+    for i, (im, u, v) in enumerate((("st_scarf", -.62, -.44), ("st_real", .62, -.44), ("st_meme", .0, -.42))): s = hud(pic(f"e{i}", im, hsize(.17, 2.0), em=.9, alpha=True), u, v, 2.0, (0, 0, (-1) ** i * 8)); pop(s, 15.7 + i * .28, 8); sway(s, n, 6, 3, i)
+    a = hud(text("ai", "PAKAI AI", hsize(.075, 1.9), P("cyan"), P("dark")), 0, .02, 1.8); pop(a, 17.24, 8); sparks(n, (3.6, STR - 7, 1.6), 2.2, 60, "pink")
 def s06(n):
     world(n, 30); X, Y = 3.5, -66.; m, sd = P("pink"), P("chrome"); f = text("free", "FREE", 5.2, P("yellow"), P("maroon"), loc=(X, Y, .2)); q = text("prik", "PRIKITIW", 3.1, m, P("maroon"), loc=(X, Y - .2, .2)); z = text("gab", "FREE\nKITIW", 5.0, m, P("maroon"), loc=(X, Y, 6.2)); g = pic("mm", "st_meme", 6.6, (X, Y + 1.5, 13.4), 0, .85, alpha=True)
     CAM["sid"] = "S06"; cam("S06", [(18.6, (X, Y, 7.0), -97, 2, 34), (20.4, (X, Y, 7.6), -88, 1.5, 30), (21.92, (X, Y, 8.4), -84, 2, 33)], 26, fill=0)
@@ -195,7 +198,7 @@ def s07(n):
     world(n, 130, fog=(260, 3600, .93, (.95, .50, .36)), seed=7); hi_leds(); cam("S07", [(21.92, (-4, 0, 34), -70, 14, 190), (24.8, (-4, 0, 34), -108, 11, 165)], 24, fill=.5)
     a = hud(phone("th", "threads", hsize(.56, 2.4), em=1.1), 0, -.36, 2.4, (0, 0, 6)); pop(a, 21.94, 10); bob(a, n, 1, .01); d = hud(text("tg", "10 DES", hsize(.10, 2.2), P("yellow"), P("dark")), 0, -.56, 2.2); pop(d, 23.4, 8, None, 1.6)
 def s08(n):
-    world(n, 0); street(n, 46, 21); Actor("neng", "walk1", (3.2, STR + 24, .13), 0, 4).walk(n + TAIL); Actor("mas", "walk4", (4.4, STR + 24.6, .13), 0, 18).walk(n + TAIL); Actor("mbak", "walk2", (5.6, STR + 22, .13), 0, 9).walk(n + TAIL); Actor("ojol", "walk3", (2.2, STR + 3, .13), math.pi, 2).walk(n + TAIL)
+    EV.update(range(1, n + TAIL + 1));    world(n, 0); street(n, 46, 21); Actor("neng", "walk1", (3.2, STR + 24, .13), 0, 4).walk(n + TAIL); Actor("mas", "walk4", (4.4, STR + 24.6, .13), 0, 18).walk(n + TAIL); Actor("mbak", "walk2", (5.6, STR + 22, .13), 0, 9).walk(n + TAIL); Actor("ojol", "walk3", (2.2, STR + 3, .13), math.pi, 2).walk(n + TAIL)
     cam("S08", [(24.8, (6.4, STR + 12, 2.3), -124, 12, 12), (26.7, (6.0, STR + 18, 2.1), -112, 6, 9.5), (28.72, (2.4, STR + 24, 2.0), -66, 5, 9.5)], 24, fill=.6); sparks(n, (4, STR + 14, 3), 6, 60)
 def s09(n):
     world(n, 0); AVOID[:] = [(5.5, STR - .5, 4.6)]; street(n, 18, 31); y = STR - .5; Actor("ibu", "talk2", (7.6, y + .5, .13), R(-60), 20); Actor("cewek", "talk1", (6.5, y - .9, .13), R(125), 90); Actor("abang", "laugh2", (6.3, y + 1.3, .13), R(60), 140); Actor("mbak", "wave1", (7.4, y + 2.6, .13), R(-50), 30)
@@ -261,7 +264,7 @@ def palu(loc):
 def cap(loc):
     bm = WF.bmesh.new(); WF.box(bm, (0, 0, .03), (.34, .2, .06), 0, 0, .02); WF.limb(bm, (0, 0, .06), (0, 0, .3), .035, .05, 1); WF.ball(bm, (0, 0, .33), .065, 1); return WF.fin(bm, "cap", [P("red"), FM.solid("mahoni", "#5A2412", .22, coat=1.)], loc)
 def s18(n):
-    X, Y = tower(n); Actor("ibu", "wave1", (X - .95, Y - 14.75, .13), R(12), 15); Actor("bapak", "laugh1", (X + .5, Y - 14.6, .13), R(-6), 60); b1 = Actor("bos", "talk2", (X - .4, Y - 5.2, .13), 0, 260); Actor("kantor", "talk1", (X + 1.3, Y - 4.8, .13), R(-14), 90)
+    ev(75.2, -1, 1);    X, Y = tower(n); Actor("ibu", "wave1", (X - .95, Y - 14.75, .13), R(12), 15); Actor("bapak", "laugh1", (X + .5, Y - 14.6, .13), R(-6), 60); b1 = Actor("bos", "talk2", (X - .4, Y - 5.2, .13), 0, 260); Actor("kantor", "talk1", (X + 1.3, Y - 4.8, .13), R(-14), 90)
     for i in range(4): model("concrete_road_barrier", (X - 3.3 + i * 2.2, Y - 7.2, .13), 1.2, 0)
     w = led("izin", "bg_izin", 4.2, (X, Y - 7.0, 1.55), 0, 1.5); pop(w, 77.0, 10); st = stall("lpx", "sp_bakso", (X - 2.7, Y - 12.6, .12), R(20), TENDA[1], seed=3); pop(st, 69, 1, 74.98); g = quad("gg", 2.6, .585, FM.image("led_bg_gratis", Q.tx("bg_gratis"), 1.2), (X + 1.75, Y - 12.2, 1.9), R(-12), .06); pop(g, 69, 1, 74.98)
     cam("S18", [(70.68, (X - .2, Y - 14.4, 1.7), -98, 4, 6.0), (75.18, (X, Y - 14.2, 1.7), -84, 4, 5.4), (75.21, (X, Y - 6.2, 2.6), -99, 9, 7.9), (79.54, (X, Y - 6.2, 2.3), -86, 4, 6.9)], 24, fill=1.4)
@@ -273,16 +276,26 @@ def s20(n):
     world(n, 130, fog=(300, 4200, .92, (.95, .50, .36)), seed=9); hi_leds(); z = text("fk", "FREEKITIW", 11, P("pink"), P("maroon"), loc=(-4, -58, 13)); cam("S20", [(82.68, (-4, -30, 26), -97, 9, 120), (84.4, (-4, 20, 30), -88, 17, 215), (86.6, (-4, 160, 0), -80, 27, 560)], 24, fill=0); pop(z, 82.74, 10)
     for i in range(3): confetti(n, 83.2 + i * .5, (-40 + i * 36, -50, 34), 70, i, 60, size=.8, g=40)
 
+def crisp():
+    """alfa rambut & baju dibuat tegas supaya tidak berbintik di sampel rendah"""
+    for m in bpy.data.materials:
+        k = m.name.split(".")[1] if m.name.startswith("Human.") else ""
+        if not k or k.startswith(("eye", "high-poly")): continue
+        nt = m.node_tree; b = next((x for x in nt.nodes if x.type == "BSDF_PRINCIPLED"), None); hair = k.startswith(("short", "long", "ponytail", "toigo_curled"))
+        if b and b.inputs["Alpha"].is_linked:
+            g = nt.nodes.new("ShaderNodeMath"); g.operation = "GREATER_THAN"; g.inputs[1].default_value = .28 if hair else .5; nt.links.new(b.inputs["Alpha"].links[0].from_socket, g.inputs[0]); nt.links.new(g.outputs[0], b.inputs["Alpha"])
+        if hair and b: b.inputs["Roughness"].default_value = .6; b.inputs["Specular IOR Level"].default_value = .18
+
 SC = {f"S{i:02d}": globals()[f"s{i:02d}"] for i in range(1, 21)}
 RES, SMP = (864, 1536), 4
 def main():
     global RES, SMP
-    ap = argparse.ArgumentParser(); ap.add_argument("--scene", required=True); ap.add_argument("--out", required=True); ap.add_argument("--res", default="864x1536"); ap.add_argument("--samples", type=int, default=4); ap.add_argument("--frames"); a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    RES, SMP = tuple(map(int, a.res.split("x"))), a.samples; t0, t1, gf, n = K.scene_range(a.scene); CAM["sid"] = a.scene; SC[a.scene](n); sc = bpy.context.scene; sc.cycles.use_light_tree = False; nt = n + TAIL;
+    ap = argparse.ArgumentParser(); ap.add_argument("--scene", required=True); ap.add_argument("--out", required=True); ap.add_argument("--res", default="864x1536"); ap.add_argument("--samples", type=int, default=4); ap.add_argument("--frames"); ap.add_argument("--sparse", action="store_true"); a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    RES, SMP = tuple(map(int, a.res.split("x"))), a.samples; t0, t1, gf, n = K.scene_range(a.scene); CAM["sid"] = a.scene; SC[a.scene](n); sc = bpy.context.scene; sc.cycles.use_light_tree = False; nt = n + TAIL; crisp();
     for m in bpy.data.materials: m.cycles.emission_sampling = "NONE"                 # cahaya datang dari HDRI/matahari/lampu area, bukan tiap jendela
     sc.frame_start, sc.frame_end = 1, nt; os.makedirs(f"{a.out}/frames", exist_ok=True)
     json.dump({"scene": a.scene, "t0": t0, "t1": t1, "global_f0": gf, "n": n, "tail": TAIL, "fps": 30, "res": list(RES), "frames": {f: {} for f in range(1, nt + 1)}}, open(f"{a.out}/anchors.json", "w"))
-    todo = [f for q in a.frames.split(",") for f in range(int(q.split("-")[0]), int(q.split("-")[-1]) + 1) if f <= nt] if a.frames else range(1, nt + 1); import time
+    todo = [f for q in a.frames.split(",") for f in range(int(q.split("-")[0]), int(q.split("-")[-1]) + 1) if f <= nt] if a.frames else [f for f in range(1, nt + 1) if not a.sparse or f % 2 or f == nt or f in EV]; import time; todo = list(todo); print("TODO", a.scene, len(todo), "/", nt, flush=True)
     for f in todo:
         p = f"{a.out}/frames/{f:04d}.png"
         if os.path.exists(p) and not a.frames: continue

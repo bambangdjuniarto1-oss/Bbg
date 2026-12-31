@@ -1,0 +1,933 @@
+{
+ "scenes": [
+  {
+   "id": "S01",
+   "bubble": "Wajah **Sule** di mana-mana",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S02",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S03",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S04",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S05",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S06",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S07",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S08",
+   "bubble": "**UMKM** langsung gerak",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S09",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S10",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S11",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S12",
+   "bubble": "Yang ketiban rezeki **orang lain**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S13",
+   "bubble": "Orderan **Ozy** naik",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S14",
+   "bubble": "Sule cuma **menirukan Ozy**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S15",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S16",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S17",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S18",
+   "bubble": "Kebaikan, **bukan celah hukum**",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S19",
+   "bubble": "",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city"
+  },
+  {
+   "id": "S20",
+   "bubble": "**Follow** biar nggak ketinggalan",
+   "labels": [],
+   "tilt": 0,
+   "theme": "city",
+   "cta": 0.3
+  }
+ ],
+ "hero": [],
+ "cards": [],
+ "comments": [
+  {
+   "t": 80.3,
+   "text": "Beli 2 Freekitiw es teh 😂",
+   "y": 1240,
+   "cps": 40
+  },
+  {
+   "t": 81.2,
+   "text": "Laundry 3 kilo, Freekitiw wangi",
+   "y": 1390,
+   "cps": 40
+  }
+ ],
+ "comment_scene": "S19",
+ "bisubs": [
+  [
+   0,
+   1.48,
+   "**Wajah Sule** sekarang ada **di mana-mana.**",
+   ""
+  ],
+  [
+   1.48,
+   3.0,
+   "dari **stiker WhatsApp,**",
+   ""
+  ],
+  [
+   3.0,
+   3.88,
+   "**promosi jualan,**",
+   ""
+  ],
+  [
+   3.88,
+   5.3,
+   "sampai **logo usaha,**",
+   ""
+  ],
+  [
+   5.3,
+   6.56,
+   "tapi Sule sendiri **ngaku**",
+   ""
+  ],
+  [
+   6.56,
+   8.4,
+   "nggak dapat duit **sepeser pun.**",
+   ""
+  ],
+  [
+   8.4,
+   11.18,
+   "Fotonya diambil dari acara",
+   ""
+  ],
+  [
+   11.18,
+   14.98,
+   "**Ini Talkshow** tahun **2019,**",
+   ""
+  ],
+  [
+   14.98,
+   17.16,
+   "lalu **diedit netizen,**",
+   ""
+  ],
+  [
+   17.16,
+   18.54,
+   "sebagian **pakai AI,**",
+   ""
+  ],
+  [
+   18.54,
+   19.66,
+   "jadi meme **Freekitiw,**",
+   ""
+  ],
+  [
+   19.66,
+   21.86,
+   "pelesetan dari jargon **prikitiw.**",
+   ""
+  ],
+  [
+   21.86,
+   22.92,
+   "Mulai ramai di **Threads**",
+   ""
+  ],
+  [
+   22.92,
+   24.74,
+   "sejak **10 Desember.**",
+   ""
+  ],
+  [
+   24.74,
+   26.0,
+   "Dan dalam **beberapa minggu,**",
+   ""
+  ],
+  [
+   26.0,
+   27.4,
+   "pelaku **UMKM** ramai-ramai",
+   ""
+  ],
+  [
+   27.4,
+   28.66,
+   "memakainya **buat jualan.**",
+   ""
+  ],
+  [
+   28.66,
+   31.08,
+   "Buat UMKM, ini iklan",
+   ""
+  ],
+  [
+   31.08,
+   33.5,
+   "**paling murah** sepanjang tahun.",
+   ""
+  ],
+  [
+   33.5,
+   35.12,
+   "Nggak perlu **bayar endorse,**",
+   ""
+  ],
+  [
+   35.12,
+   37.38,
+   "cukup pakai **wajah** yang semua orang",
+   ""
+  ],
+  [
+   37.38,
+   38.44,
+   "sudah kenal,",
+   ""
+  ],
+  [
+   38.44,
+   40.42,
+   "dan orang langsung **berhenti scroll.**",
+   ""
+  ],
+  [
+   40.42,
+   42.08,
+   "Yang lucu, yang **ketiban rezeki,**",
+   ""
+  ],
+  [
+   42.08,
+   43.46,
+   "justru **orang lain.**",
+   ""
+  ],
+  [
+   43.46,
+   45.1,
+   "**Ozy Syahputra** bilang,",
+   ""
+  ],
+  [
+   45.1,
+   46.3,
+   "orderan manggungnya **naik**",
+   ""
+  ],
+  [
+   46.3,
+   47.58,
+   "gara-gara **meme ini,**",
+   ""
+  ],
+  [
+   47.58,
+   49.3,
+   "padahal kabarnya di foto itu",
+   ""
+  ],
+  [
+   49.3,
+   50.48,
+   "Sule memang lagi",
+   ""
+  ],
+  [
+   50.48,
+   52.18,
+   "**menirukan gaya Ozy,**",
+   ""
+  ],
+  [
+   52.18,
+   53.7,
+   "Sule sendiri **santai.**",
+   ""
+  ],
+  [
+   53.7,
+   56.98,
+   "Katanya **UMKM** boleh pakai **gratis,**",
+   ""
+  ],
+  [
+   56.98,
+   58.26,
+   "tapi kalau **perusahaan besar**",
+   ""
+  ],
+  [
+   58.26,
+   60.24,
+   "masa iya **nggak mikir.**",
+   ""
+  ],
+  [
+   60.24,
+   62.04,
+   "Dan Sule **ada benarnya**",
+   ""
+  ],
+  [
+   62.04,
+   64.44,
+   "karena menurut **Undang-Undang Hak Cipta,**",
+   ""
+  ],
+  [
+   64.44,
+   65.58,
+   "memakai **potret orang**",
+   ""
+  ],
+  [
+   65.58,
+   67.24,
+   "untuk **iklan komersial,**",
+   ""
+  ],
+  [
+   67.24,
+   69.44,
+   "butuh **persetujuan tertulis**",
+   ""
+  ],
+  [
+   69.44,
+   70.62,
+   "dari **orangnya.**",
+   ""
+  ],
+  [
+   70.62,
+   72.94,
+   "Artinya, **restu Sule** ke UMKM",
+   ""
+  ],
+  [
+   72.94,
+   74.28,
+   "itu bentuk **kebaikan,**",
+   ""
+  ],
+  [
+   74.28,
+   75.44,
+   "**bukan celah hukum**",
+   ""
+  ],
+  [
+   75.44,
+   76.98,
+   "dan **brand besar** jelas",
+   ""
+  ],
+  [
+   76.98,
+   79.48,
+   "nggak bisa numpang **tanpa izin.**",
+   ""
+  ],
+  [
+   79.48,
+   81.56,
+   "Kalau **jualanmu** dikasih meme Freekitiw,",
+   ""
+  ],
+  [
+   81.56,
+   82.62,
+   "**captionnya apa?**",
+   ""
+  ],
+  [
+   82.62,
+   83.16,
+   "Tulis di **komen.**",
+   ""
+  ],
+  [
+   83.16,
+   86.22,
+   "**Follow** biar nggak ketinggalan fren.",
+   ""
+  ]
+ ],
+ "sub_y": 1700,
+ "sub_style": {
+  "en_size": 58,
+  "id_size": 34,
+  "max_w": 860
+ },
+ "fx": {
+  "punch": [
+   [
+    1.56,
+    0.8
+   ],
+   [
+    3.04,
+    0.8
+   ],
+   [
+    3.92,
+    0.8
+   ],
+   [
+    5.42,
+    0.8
+   ],
+   [
+    7.62,
+    1.3
+   ],
+   [
+    7.64,
+    1.3
+   ],
+   [
+    8.52,
+    1.3
+   ],
+   [
+    8.6,
+    1.3
+   ],
+   [
+    13.5,
+    1.3
+   ],
+   [
+    15.06,
+    1.3
+   ],
+   [
+    15.7,
+    0.8
+   ],
+   [
+    17.24,
+    1.3
+   ],
+   [
+    18.62,
+    1.3
+   ],
+   [
+    18.9,
+    0.8
+   ],
+   [
+    19.74,
+    0.8
+   ],
+   [
+    20.94,
+    0.8
+   ],
+   [
+    20.95,
+    0.8
+   ],
+   [
+    21.94,
+    0.8
+   ],
+   [
+    23.4,
+    1.3
+   ],
+   [
+    28.8,
+    0.8
+   ],
+   [
+    30.5,
+    0.8
+   ],
+   [
+    30.72,
+    1.3
+   ],
+   [
+    33.6,
+    0.8
+   ],
+   [
+    34.3,
+    1.3
+   ],
+   [
+    34.32,
+    1.3
+   ],
+   [
+    35.6,
+    1.3
+   ],
+   [
+    38.44,
+    0.8
+   ],
+   [
+    39.38,
+    1.3
+   ],
+   [
+    39.42,
+    1.3
+   ],
+   [
+    41.7,
+    0.8
+   ],
+   [
+    45.9,
+    0.8
+   ],
+   [
+    47.7,
+    1.3
+   ],
+   [
+    48.9,
+    0.8
+   ],
+   [
+    49.9,
+    0.8
+   ],
+   [
+    52.4,
+    0.8
+   ],
+   [
+    57.9,
+    1.3
+   ],
+   [
+    60.34,
+    0.8
+   ],
+   [
+    62.62,
+    1.3
+   ],
+   [
+    66.9,
+    0.8
+   ],
+   [
+    67.5,
+    1.3
+   ],
+   [
+    67.52,
+    1.3
+   ],
+   [
+    72.6,
+    1.3
+   ],
+   [
+    74.4,
+    1.3
+   ],
+   [
+    77.0,
+    1.3
+   ],
+   [
+    77.02,
+    1.3
+   ],
+   [
+    79.6,
+    0.8
+   ],
+   [
+    81.64,
+    1.3
+   ],
+   [
+    82.74,
+    1.3
+   ]
+  ],
+  "flash": [
+   [
+    7.62,
+    0.18,
+    "w"
+   ],
+   [
+    7.64,
+    0.18,
+    "w"
+   ],
+   [
+    8.52,
+    0.18,
+    "w"
+   ],
+   [
+    8.6,
+    0.18,
+    "w"
+   ],
+   [
+    13.5,
+    0.18,
+    "w"
+   ],
+   [
+    15.06,
+    0.18,
+    "w"
+   ],
+   [
+    17.24,
+    0.18,
+    "w"
+   ],
+   [
+    18.62,
+    0.18,
+    "w"
+   ],
+   [
+    23.4,
+    0.18,
+    "w"
+   ],
+   [
+    30.72,
+    0.18,
+    "w"
+   ],
+   [
+    34.3,
+    0.18,
+    "r"
+   ],
+   [
+    34.32,
+    0.18,
+    "r"
+   ],
+   [
+    35.6,
+    0.18,
+    "w"
+   ],
+   [
+    39.38,
+    0.18,
+    "w"
+   ],
+   [
+    39.42,
+    0.18,
+    "w"
+   ],
+   [
+    47.7,
+    0.18,
+    "w"
+   ],
+   [
+    57.9,
+    0.18,
+    "w"
+   ],
+   [
+    62.62,
+    0.18,
+    "r"
+   ],
+   [
+    67.5,
+    0.18,
+    "r"
+   ],
+   [
+    67.52,
+    0.18,
+    "r"
+   ],
+   [
+    72.6,
+    0.18,
+    "w"
+   ],
+   [
+    74.4,
+    0.18,
+    "r"
+   ],
+   [
+    77.0,
+    0.18,
+    "r"
+   ],
+   [
+    77.02,
+    0.18,
+    "r"
+   ],
+   [
+    81.64,
+    0.18,
+    "w"
+   ],
+   [
+    82.74,
+    0.18,
+    "w"
+   ],
+   [
+    1.54,
+    0.16,
+    "w"
+   ],
+   [
+    5.36,
+    0.16,
+    "w"
+   ],
+   [
+    8.46,
+    0.16,
+    "w"
+   ],
+   [
+    15.04,
+    0.16,
+    "w"
+   ],
+   [
+    18.6,
+    0.16,
+    "w"
+   ],
+   [
+    21.92,
+    0.16,
+    "w"
+   ],
+   [
+    24.8,
+    0.16,
+    "w"
+   ],
+   [
+    28.72,
+    0.16,
+    "w"
+   ],
+   [
+    33.56,
+    0.16,
+    "w"
+   ],
+   [
+    38.5,
+    0.16,
+    "w"
+   ],
+   [
+    40.48,
+    0.16,
+    "w"
+   ],
+   [
+    43.52,
+    0.16,
+    "w"
+   ],
+   [
+    47.64,
+    0.16,
+    "w"
+   ],
+   [
+    52.24,
+    0.16,
+    "w"
+   ],
+   [
+    57.04,
+    0.16,
+    "w"
+   ],
+   [
+    60.3,
+    0.16,
+    "w"
+   ],
+   [
+    70.68,
+    0.16,
+    "w"
+   ],
+   [
+    79.54,
+    0.16,
+    "w"
+   ],
+   [
+    82.68,
+    0.16,
+    "w"
+   ]
+  ],
+  "chroma": [
+   [
+    7.62,
+    0.25
+   ],
+   [
+    17.24,
+    0.3
+   ],
+   [
+    18.6,
+    0.25
+   ],
+   [
+    34.3,
+    0.3
+   ],
+   [
+    39.4,
+    0.3
+   ],
+   [
+    62.62,
+    0.3
+   ],
+   [
+    77.0,
+    0.25
+   ],
+   [
+    82.74,
+    0.3
+   ]
+  ],
+  "pale": [
+   0,
+   0,
+   "NONE"
+  ]
+ },
+ "keywords": []
+}

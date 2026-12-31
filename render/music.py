@@ -182,7 +182,7 @@ CHORDS_F = [
 MOTIF_F = [(0, 74), (.5, 77), (1, 81), (2, 79), (2.5, 77), (3, 76),
            (4, 74), (4.5, 72), (5, 74), (6, 77), (6.5, 76), (7, 72)]
 # variasi G (video bisnis media): gaya beda total, groove hip-hop/business ~94 BPM, lihat render_biz()
-VARIANTS = {"Q": "kpop", "P": "kuasa", "O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
+VARIANTS = {"R": "koplo", "Q": "kpop", "P": "kuasa", "O": "cafe", "N": "anthem", "M": "doc", "L": "sakura", "K": "vice", "J": "neon", "I": "street", "H": "fest", "G": "biz", "A": None, "B": (CHORDS_B, MOTIF_B), "C": (CHORDS_C, MOTIF_C), "D": (CHORDS_D, MOTIF_D),
             "E": (CHORDS_E, MOTIF_E), "F": (CHORDS_F, MOTIF_F)}
 
 
@@ -1892,6 +1892,109 @@ def render_kpop(dur, bpm=124.0, marks=(3.28, 10.62, 20.49, 27.83, 39.12, 59.32, 
     return buf
 
 
+# ------------------------------------------------------------------ varian R "koplo": koplo-funk jenaka ~136 BPM
+# Komposisi orisinal: kendang koplo + bas melompat + organ tunggal + siulan suling jenaka (motif "tu-tu-wiiw"),
+# berhenti mendadak saat punchline Rp0, bagian hukum gelap (pizzicato mengendap + jam), penutup joget.
+KO_PROG = [(45, [57, 60, 64]), (43, [55, 59, 62]), (41, [57, 60, 65]), (40, [56, 59, 64])]          # Am G F E
+KO_WARM = [(48, [55, 60, 64]), (43, [55, 59, 62]), (45, [57, 60, 64]), (41, [57, 60, 65])]          # C G Am F
+KO_HOOK = [(0, 76, .5), (.5, 76, .5), (1, 81, 1.2), (2.5, 79, .5), (3, 76, .9), (4, 74, .5), (4.5, 74, .5), (5, 79, 1.2), (6.5, 77, .5), (7, 76, .9)]
+KO_KEN = [(0, "dhe", 1.), (.5, "tak", .5), (.75, "tak", .4), (1, "tung", .8), (1.5, "tak", .6), (1.75, "dhe", .7), (2, "dhe", .9), (2.5, "tak", .6),
+          (2.75, "tung", .6), (3, "tung", .9), (3.25, "tak", .5), (3.5, "dhe", .9), (3.75, "tung", .7)]
+
+
+def suling(note, dur=.4, slide=0.0):
+    """suling bambu: sinus + napas, vibrato, bisa meluncur naik (wiiw)."""
+    t = np.arange(int(dur * SR)) / SR
+    f = midi(note) * 2 ** (slide / 12 * np.clip(t / dur, 0, 1) ** 1.5) * (1 + .006 * np.sin(2 * np.pi * 5.6 * t) * np.clip(t / .15, 0, 1))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + .22 * np.sin(2 * ph) + .08 * np.sin(3 * ph) + bp(RNG.standard_normal(len(t)), 2500, 7000) * .10
+    return x * np.minimum(1, t / .018) * np.minimum(1, (dur - t) / .05) * .5
+
+
+def organ(note, dur=.22):
+    f, t = midi(note), np.arange(int(dur * SR)) / SR
+    x = sum(a * np.sin(2 * np.pi * f * h * t) for h, a in ((1, 1), (2, .6), (3, .35), (4, .22), (6, .1)))
+    return x * np.minimum(1, t / .006) * np.minimum(1, (dur - t) / .03) * .22
+
+
+def render_koplo(dur, bpm=136.0, marks=(5.36, 8.46, 18.60, 21.92, 28.72, 40.48, 43.52, 52.24, 57.04, 70.68, 79.54), kinds=None):
+    beat = 60.0 / bpm
+    L = int((dur + 5) * SR)
+    dry, syn = np.zeros((2, L)), np.zeros((2, L))
+    kinds = list(kinds or ["joget", "stop", "santai", "drop", "santai", "joget", "endap", "drop", "santai", "hukum", "joget", "drop"])
+    assert len(kinds) == len(marks) + 1
+    bounds = [0.0] + list(marks) + [dur]
+    K, SN, CL, H, HO = kick(), snare(), clap(), hat(), hat(True)
+    KEN = {k: kendang(k) for k in ("dhe", "tak", "tung")}
+    for si, kind in enumerate(kinds):
+        s0, s1 = bounds[si], bounds[si + 1]
+        prog = KO_WARM if kind == "santai" else KO_PROG
+        if kind in ("drop", "joget"):
+            add(dry, s0, impact(1.4), .8)
+            add(dry, s0, crowd(1.6), .5 if kind == "drop" else .2)
+        for bt in range(int(np.ceil((s1 - s0) / beat))):
+            t0 = s0 + bt * beat
+            if t0 >= s1 - .02:
+                break
+            bib = bt % 4
+            root, notes = prog[(bt // 4) % 4]
+            if kind == "stop":                                   # hening jenaka: nada turun + bas "dum"
+                if bt < 4:
+                    add(syn, t0, pluck(notes[2] - 2 * bt, .5), .7, -.2)
+                    add(dry, t0, bass_note(33 - bt, beat * .8), .5)
+                elif bt % 2 == 0:
+                    add(dry, t0, tick_clock(), .4, .3)
+                continue
+            if kind in ("hukum", "endap"):                       # mengendap-endap: pizzicato + jam + bas pendek
+                add(syn, t0, pluck(notes[bt % 3], .3), .6, -.3 if bt % 2 else .3)
+                add(syn, t0 + beat / 2, pluck(notes[(bt + 1) % 3] + 12, .25), .3, .3)
+                add(dry, t0, tick_clock(), .3, .4 if bt % 2 else -.4)
+                if bib in (0, 2):
+                    add(dry, t0, bass_note(root - 12, beat * .7), .6)
+                if bib == 0:
+                    add(syn, t0, string_ens(notes[0], 4 * beat, 900), .30)
+                    add(dry, t0, KEN["dhe"], .55)
+                if bib == 3 and kind == "endap":
+                    add(syn, t0, suling(81, .35, -5), .35, .2)
+                continue
+            full = kind in ("joget", "drop")
+            for hb, kd, g in KO_KEN:                             # kendang koplo
+                if bib <= hb < bib + 1:
+                    add(dry, t0 + (hb - bib) * beat, KEN[kd], g * (.75 if full else .42), .18 if kd == "tak" else -.12)
+            add(dry, t0, K, .85 if full else .5)
+            if bib in (1, 3):
+                add(dry, t0, CL, .55 if full else .28)
+            add(dry, t0 + beat / 2, HO if full else H, .24, .25)
+            for k in (1, 3):
+                add(dry, t0 + k * beat / 4, H, .13, -.25)
+            add(dry, t0, bass_note(root - (0 if bib % 2 else 12), beat * .42), .62)
+            add(dry, t0 + beat / 2, bass_note(root - 12 + (7 if bib == 3 else 12), beat * .36), .5)
+            for i, nt in enumerate(notes):                       # organ offbeat
+                add(syn, t0 + beat / 2, organ(nt + 12, beat * .34), .55 if full else .38, -.4 + .4 * i)
+            if kind == "drop":
+                if bib == 0:
+                    add(syn, t0, brass_stab([n + 12 for n in notes], .4), .7)
+                if bib == 2:
+                    add(syn, t0 + beat / 2, brass_stab([n + 12 for n in notes], .25), .5)
+            rel = bt % 8                                         # siulan suling
+            for hb, nt, ln in KO_HOOK:
+                if rel <= hb < rel + 1 and (full or (bt // 8) % 2):
+                    add(syn, t0 + (hb - rel) * beat, suling(nt, ln * beat, 5 if ln > 1 else 0), .55 if full else .3, .12)
+        if si + 1 < len(kinds) and kinds[si + 1] in ("drop", "joget"):      # isian tom menuju bagian ramai
+            b = bounds[si + 1]
+            for r in range(6):
+                add(dry, b - (6 - r) * beat / 4, tom(150 - 14 * r, .7), .5, -.4 + .16 * r)
+    buf = dry + reverb(syn, 1.1, .18)
+    tend = dur - .85
+    add(buf, tend, impact(2.0), .7)
+    add(buf, tend, suling(81, .5, 7), .7)
+    buf = buf[:, : int(dur * SR)]
+    fade = int(.4 * SR)
+    buf[:, -fade:] *= np.linspace(1, 0, fade)
+    buf = np.tanh(buf * 1.1) / np.tanh(1.1)
+    return buf / np.abs(buf).max() * .89
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -1906,6 +2009,11 @@ def main():
         mk = tuple(float(x) for x in os.environ.get("DOC_MARKS", "7.05,20.31,24.65,46.53,60.52,68.31").split(","))
         kd = os.environ.get("DOC_KINDS")
         sf.write(a.out, render_doc(a.dur, a.bpm, mk, kd.split(",") if kd else None).T, SR, subtype="PCM_16")
+        print("wrote", a.out)
+        return
+    if VARIANTS[a.variant] == "koplo":
+        mk = os.environ.get("KO_MARKS")
+        sf.write(a.out, render_koplo(a.dur, a.bpm, *([tuple(float(x) for x in mk.split(","))] if mk else [])).T, SR, subtype="PCM_16")
         print("wrote", a.out)
         return
     if VARIANTS[a.variant] == "kpop":

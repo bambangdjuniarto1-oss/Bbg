@@ -3,11 +3,11 @@ import bpy, math, os
 from mathutils import Vector
 LIB = os.environ.get("FRK_LIB", "")
 
-def setup(rx, ry, samples=2, hdri="the_sky_is_on_fire", sky_rot=270., sky=1.25, sun=(262, 24, 6.5, (1, .70, .44)), fog=(110, 3400, .93, (.95, .50, .36)), bloom=(.55, 1.15), exposure=.35, sat=1.10, interior=False, transp=20):
+def setup(rx, ry, samples=2, hdri="the_sky_is_on_fire", sky_rot=270., sky=1.25, sun=(262, 24, 6.5, (1, .70, .44)), fog=(110, 3400, .93, (.95, .50, .36)), bloom=(.55, 1.15), exposure=.35, sat=1.10, interior=False, transp=10):
     sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage = rx, ry, 100; r.fps = 30; r.use_persistent_data = True
     r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"; r.image_settings.compression = 40; r.threads_mode = "AUTO"; r.compositor_device = "CPU"; r.use_compositing = True; r.use_sequencer = False
     c = sc.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_prefilter = "FAST"; c.denoising_quality = "HIGH"
-    c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 2; c.transmission_bounces = 3; c.transparent_max_bounces = transp; c.volume_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12; c.blur_glossy = 1.; c.use_light_tree = True
+    c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 3; c.transparent_max_bounces = transp; c.volume_bounces = 0; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12; c.blur_glossy = 1.; c.use_light_tree = True
     c.use_fast_gi = True; c.fast_gi_method = "ADD"; c.seed = 0
     w = bpy.data.worlds.new("langit"); sc.world = w; w.use_nodes = True; nt = w.node_tree; N, L = nt.nodes, nt.links; bg = next(n for n in N if n.type == "BACKGROUND")
     w.light_settings.ao_factor = .10; w.light_settings.distance = 6 if not interior else 2
