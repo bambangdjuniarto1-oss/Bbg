@@ -153,7 +153,7 @@ PALE = [0, 0, "NONE"]
 
 scenes = []
 for sid, bub in S:
-    scenes.append(dict(id=sid, bubble=bub, labels=[], tilt=0, theme="city"))
+    scenes.append(dict(id=sid, bubble=bub, labels=[], tilt=0, theme="city", bloom=.08, header={"S01": .3, "S08": .3, "S12": .25, "S13": .15, "S14": .15, "S18": .25, "S20": .3}.get(sid, 0)))
 scenes[-1]["cta"] = .3
 
 cfg = dict(scenes=scenes, hero=HERO, cards=CARDS, comments=COMMENTS, comment_scene="S19", bisubs=SUBS, sub_y=SUB_Y,

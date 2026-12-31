@@ -5,133 +5,171 @@
    "bubble": "Wajah **Sule** di mana-mana",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.3
   },
   {
    "id": "S02",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S03",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S04",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S05",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S06",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S07",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S08",
    "bubble": "**UMKM** langsung gerak",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.3
   },
   {
    "id": "S09",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S10",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S11",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S12",
    "bubble": "Yang ketiban rezeki **orang lain**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.25
   },
   {
    "id": "S13",
    "bubble": "Orderan **Ozy** naik",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.15
   },
   {
    "id": "S14",
    "bubble": "Sule cuma **menirukan Ozy**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.15
   },
   {
    "id": "S15",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S16",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S17",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S18",
    "bubble": "Kebaikan, **bukan celah hukum**",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0.25
   },
   {
    "id": "S19",
    "bubble": "",
    "labels": [],
    "tilt": 0,
-   "theme": "city"
+   "theme": "city",
+   "bloom": 0.08,
+   "header": 0
   },
   {
    "id": "S20",
@@ -139,6 +177,8 @@
    "labels": [],
    "tilt": 0,
    "theme": "city",
+   "bloom": 0.08,
+   "header": 0.3,
    "cta": 0.3
   }
  ],

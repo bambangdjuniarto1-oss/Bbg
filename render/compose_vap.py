@@ -151,12 +151,15 @@ def fx_state(tg, fx):
 
 
 # ------------------------------------------------------------------ overlay
-def draw_dark_header(img):
+def draw_dark_header(img, k=1.0):
+    """k = kekuatan 0..1 (0 = tanpa lapisan gelap)"""
+    if k <= .01:
+        return
     ov = np.zeros((640, W_, 4), np.uint8)
     ov[..., :3] = (10, 5, 20)
     y = np.arange(640, dtype=np.float32)
     a = np.where(y < 300, 205, 205 * np.clip(1 - (y - 300) / 340, 0, 1) ** 1.5)
-    ov[..., 3] = a[:, None].astype(np.uint8)
+    ov[..., 3] = (a * k)[:, None].astype(np.uint8)
     img.alpha_composite(Image.fromarray(ov, "RGBA"), (0, 0))
 
 

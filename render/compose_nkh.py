@@ -118,7 +118,7 @@ def grade(img, sc, st, tg=0.0):
     if sc.get("look") == "doc":
         arr = CV.bloom(arr, .28) * (CV.VIGNETTE * .8 + .2)
         return doc_look(arr, tg)
-    arr = CV.bloom(arr, .18 if city else .5) * (CV.VIGNETTE * .6 + .4 if city else CV.VIGNETTE)
+    arr = CV.bloom(arr, sc.get("bloom", .18 if city else .5)) * (CV.VIGNETTE * .6 + .4 if city else CV.VIGNETTE)
     return pale(arr, st["pale"])
 
 
@@ -222,7 +222,11 @@ def do_scene(job):
         if st["chroma"] > 0:
             arr = chroma(arr, st["chroma"])
         img = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
-        CV.draw_dark_header(img)
+        hk = sc.get("header", 1.0)                      # adegan dengan kartu/plate di atas: lapisan gelap bisa dikurangi
+        if tail_prev and k <= tail_prev[2]:
+            u = k / (tail_prev[2] + 1)
+            hk = prev_sc.get("header", 1.0) * (1 - u) + hk * u
+        CV.draw_dark_header(img, hk)
         pos = anch["frames"][str(k)]
         if sc.get("hud"):
             hud = sc["hud"]
