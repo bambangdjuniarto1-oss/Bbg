@@ -69,7 +69,7 @@ void benda(vec3 p){
  U(rbox(q,vec3(.74,.035,.48),.03),5.); q-=vec3(0,.02,.47); q.yz=rot(LP)*q.yz; U(rbox(q-vec3(0,.44,0),vec3(.74,.45,.022),.02),6.);}else U(length(p-vec3(0,.4,.6))-1.3,5.);
  vec3 g=p-MG; U(gelas(g,.62),7.); U(max(cyl(g-vec3(0,.4,0),.215,.01,.005),0.),8.);
 #else
- vec3 g=p-MG; U(gelas(g,1.),7.); U(cyl(g-vec3(0,.66,0),.35,.012,.005),8.);
+ vec3 g=p-MG; if(MS>.05){U(gelas(g,MS),7.); U(cyl(g-vec3(0,.66*MS,0),.35*max(MS,.02),.012*MS,.001),8.);}
  vec3 k=p-vec3(.62,0,.62); float d=cyl(k-vec3(0,.05,0),.62,.05,.045); d=max(d,-cyl(k-vec3(0,.12,0),.5,.06,.05)); U(d,9.);
  if(length(k)<1.1){float w=.005*sin(k.x*38.)*sin(k.y*41.)*sin(k.z*37.); U(length(k-vec3(-.22,.27,.1))-.225+w,10.);U(length(k-vec3(.25,.27,.12))-.225+w,10.);U(length(k-vec3(.02,.27,-.28))-.225+w,10.);U(length(k-vec3(.02,.6,-.0))-.22+w,10.);}
  vec3 c=p-vec3(-.70,.2,.98); c.xz=rot(.5)*c.xz; U(rbox(c,vec3(.19),.035),11.);
@@ -251,7 +251,7 @@ vec4 tembak(vec2 fc,out float id){vec2 u=(2.*fc-R)/R.y;vec3 f=normalize(CT-CP),r
  if(RF){vec3 o=rO,d=rD;float w=rW,a,b;c+=min(sinar(o,d,true,a,b),vec3(6.))*w;}
 #ifdef UAP
  // uap: noise yang naik pelan
- {float z=MG.z,k=(z-CP.z)/rd.z;vec3 p=CP+rd*k;vec2 h=vec2(p.x-MG.x,p.y-MG.y-UAP);if(k>0.&&k<t+1.&&h.y>0.&&h.y<1.9){h.x+=.16*(ns(vec3(h.y*1.6-T*.7,T*.25,3.))-.5)*h.y*2.;float a=fb(vec3(h.x*4.5,h.y*2.2-T*1.1,T*.3));a=smoothstep(.36,.8,a)*exp(-pow(h.x/(.13+.17*h.y),2.))*smoothstep(0.,.18,h.y)*smoothstep(1.9,.5,h.y);c+=a*UAPC*FX[0];}}
+ {float z=MG.z,k=(z-CP.z)/rd.z;vec3 p=CP+rd*k;vec2 h=vec2(p.x-MG.x,p.y-MG.y-UAP);if(k>0.&&k<t+1.&&h.y>0.&&h.y<1.9){h.x+=.16*(ns(vec3(h.y*1.6-T*.7,T*.25,3.))-.5)*h.y*2.;float a=fb(vec3(h.x*4.5,h.y*2.2-T*1.1,T*.3));a=smoothstep(.36,.8,a)*exp(-pow(h.x/(.13+.17*h.y),2.))*smoothstep(0.,.18,h.y)*smoothstep(1.9,.5,h.y);c+=a*UAPC*FX[0]*MS;}}
 #endif
 #ifndef JALAN
  if(GB>.5){float a=0.;for(int i=0;i<10;i++){vec3 p=CP+rd*(min(t,11.)*(float(i)+.5)/10.);a+=gobo(p)*smoothstep(-.3,.6,p.y);}c+=SC*a/10.*.011*FX[10]*FX[7];}
