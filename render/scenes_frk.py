@@ -269,7 +269,7 @@ def cap(loc):
 def s18(n):
     ev(75.2, -1, 1);    X, Y = tower(n); Actor("ibu", "wave1", (X - .95, Y - 14.75, .13), R(12), 15); Actor("bapak", "laugh1", (X + .5, Y - 14.6, .13), R(-6), 60); b1 = Actor("bos", "talk2", (X - .4, Y - 5.2, .13), 0, 260); Actor("kantor", "talk1", (X + 1.3, Y - 4.8, .13), R(-14), 90)
     for i in range(4): model("concrete_road_barrier", (X - 3.3 + i * 2.2, Y - 7.2, .13), 1.2, 0)
-    w = led("izin", "bg_izin", 4.2, (X, Y - 7.0, 1.55), 0, 1.5); pop(w, 77.0, 10); st = stall("lpx", "sp_bakso", (X - 2.7, Y - 12.6, .12), R(20), TENDA[1], seed=3); pop(st, 69, 1, 74.98); g = quad("gg", 2.6, .585, FM.image("led_bg_gratis", Q.tx("bg_gratis"), 1.2), (X + 1.75, Y - 12.2, 1.9), R(-12), .06); pop(g, 69, 1, 74.98)
+    w = led("izin", "bg_izin", 2.9, (X, Y - 7.85, .95), 0, 1.5); pop(w, 77.0, 10); st = stall("lpx", "sp_bakso", (X - 2.7, Y - 12.6, .12), R(20), TENDA[1], seed=3); pop(st, 69, 1, 74.98); g = quad("gg", 2.6, .585, FM.image("led_bg_gratis", Q.tx("bg_gratis"), 1.2), (X + 1.75, Y - 12.2, 1.9), R(-12), .06); pop(g, 69, 1, 74.98)
     cam("S18", [(70.68, (X - .2, Y - 14.4, 1.7), -98, 4, 6.0), (75.18, (X, Y - 14.2, 1.7), -84, 4, 5.4), (75.21, (X, Y - 6.2, 2.6), -99, 9, 7.9), (79.54, (X, Y - 6.2, 2.3), -86, 4, 6.9)], 24, fill=1.4)
     h = hud(text("hati", "KEBAIKAN", hsize(.066, 3.), P("yellow"), P("maroon")), 0, .40, 3.); pop(h, 72.6, 9, 74.2); q = hud(text("clh", "BUKAN CELAH HUKUM", hsize(.045, 3.), P("red"), P("white")), 0, .40, 2.9, (0, 0, 4)); pop(q, 74.4, 8, 76.3); shake(77.02, .06); confetti(n, 72.6, (X, Y - 15, 2.4), 70, 3, 4)
 def s19(n):
