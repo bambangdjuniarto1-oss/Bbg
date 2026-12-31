@@ -189,10 +189,10 @@ SPEC = {
     "bts_id": dict(label="BTS \u2022 GBK JAKARTA", hero="Rp0,5 T", card_imgs=["bts/tex/ph_army.jpg", "bts/tex/ph_queue.jpg"],
                    tile_glob=["bts/full/S0[1-9]/frames/00[4-6]0.png", "bts/full/S1[0-6]/frames/00[4-6]0.png"],
                    title="Tiga Malam, Setengah Triliun.", foot="Bedah Bisnis", accent="#8A5CF6", bg="#120A22"),
-    "frk": dict(label="FREEKITIW \u2022 SULE", hero="Rp0", hero_size=250, card_imgs=["frk/tex/meme.png", "frk/tex/asli.png"],
+    "frk": dict(label="FREEKITIW \u2022 SULE", hero="Rp0", hero_size=250, card_imgs=["frk/tex/tn_meme.png", "frk/tex/tn_asli.png"],
                 tile_glob=["frk/full/S0[1-9]/frames/00[4-6]0.png", "frk/full/S1[0-9]/frames/00[4-6]0.png"],
-                title="His Face Is Everywhere. He Got Nothing.", accent="#FF2E8C", bg="#1C0714"),
-    "frk_id": dict(label="FREEKITIW \u2022 SULE", hero="Rp0", hero_size=250, card_imgs=["frk/tex/meme.png", "frk/tex/asli.png"],
+                title="Sule's Face Is Everywhere. Payout: Zero.", accent="#FF2E8C", bg="#1C0714"),
+    "frk_id": dict(label="FREEKITIW \u2022 SULE", hero="Rp0", hero_size=250, card_imgs=["frk/tex/tn_meme.png", "frk/tex/tn_asli.png"],
                    tile_glob=["frk/full/S0[1-9]/frames/00[4-6]0.png", "frk/full/S1[0-9]/frames/00[4-6]0.png"],
                    title="Wajahnya di Mana-mana, Duitnya Rp0.", foot="Bedah Bisnis", accent="#FF2E8C", bg="#1C0714"),
 }
