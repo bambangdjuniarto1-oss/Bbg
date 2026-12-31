@@ -4,15 +4,15 @@ from supertonic import TTS
 out=sys.argv[1]; voice=sys.argv[2] if len(sys.argv)>2 else 'M1'
 # [scene, teks yang dibaca, potongan caption di layar, jeda sesudahnya]
 L=[
- ['meja','Tiap dua menit, ada aja yang ganggu.',['Tiap 2 menit,','ada aja yang ganggu.'],.3],
- ['meja','Chat masuk. Email masuk. Rapat dadakan.',['Chat masuk.','Email masuk.','Rapat dadakan.'],.5],
- ['longsor','Riset Maikrosoft: pekerja yang paling sibuk, diganggu dua ratus tujuh puluh lima kali sehari.',['Riset Microsoft:','pekerja yang paling sibuk','diganggu 275 kali sehari.'],.25],
- ['longsor','Yang biasa aja, tetap nerima seratus tujuh belas email, dan seratus lima puluh tiga chat.',['Yang biasa aja,','tetap nerima 117 email','dan 153 chat.'],.6],
- ['jalan','Pantesan, badan udah di jalan pulang. Kepala, masih di kantor.',['Pantesan, badan udah','di jalan pulang.','Kepala, masih di kantor.'],.6],
- ['pagi','Terus, A I bisa bantu apa? Survei di Amerika: pemakainya hemat sekitar dua koma dua jam seminggu.',['Terus, AI bisa bantu apa?','Survei di Amerika:','pemakainya hemat','sekitar 2,2 jam seminggu.'],.4],
- ['pagi','Itu kira-kira dua puluh enam menit tiap hari kerja. Cukup buat ngopi, tanpa buka laptop.',['Itu kira-kira 26 menit','tiap hari kerja.','Cukup buat ngopi,','tanpa buka laptop.'],.6],
- ['bongkar','Oh ya. Kopi ini nggak nyata. Semua gambar di video ini rumus matematika, ditulis Klod Opus lima koma enam.',['Oh ya, kopi ini nggak nyata.','Semua gambar di video ini','rumus matematika,','ditulis Claude Opus 5.6.'],.55],
- ['akhir','Jadi, kerjaan apa yang paling pengen kamu lempar ke A I? Email, laporan, atau rapat?',['Jadi, kerjaan apa yang','paling pengen kamu lempar ke AI?','Email, laporan, atau rapat?'],2.2],
+ ['meja','Setiap dua menit, pekerja tersibuk diganggu notifikasi.',['Setiap dua menit, pekerja tersibuk','diganggu notifikasi.'],.3],
+ ['meja','Mulai dari pesan, email, hingga undangan rapat.',['Mulai dari pesan,','email,','hingga undangan rapat.'],.4],
+ ['longsor','Riset Maikrosoft mencatat, gangguan itu mencapai dua ratus tujuh puluh lima kali sehari.',['Riset Microsoft mencatat,','gangguan itu mencapai','275 kali sehari.'],.3],
+ ['longsor','Pekerja rata-rata menerima seratus tujuh belas email, dan seratus lima puluh tiga pesan per hari.',['Pekerja rata-rata menerima','117 email','dan 153 pesan per hari.'],.55],
+ ['jalan','Rapat di atas jam delapan malam juga naik enam belas persen dalam setahun.',['Rapat di atas jam 8 malam','juga naik 16 persen','dalam setahun.'],.6],
+ ['pagi','Lalu, seberapa besar bantuan A I? Survei bank sentral Amerika menemukan, penggunanya menghemat sekitar dua koma dua jam per minggu.',['Lalu, seberapa besar bantuan AI?','Survei bank sentral Amerika menemukan,','penggunanya menghemat','sekitar 2,2 jam per minggu.'],.4],
+ ['pagi','Itu setara dua puluh enam menit per hari kerja. Cukup untuk secangkir kopi.',['Itu setara 26 menit','per hari kerja.','Cukup untuk secangkir kopi.'],.6],
+ ['bongkar','Seluruh gambar dalam laporan ini bukan rekaman kamera, melainkan rumus matematika, yang ditulis Klod Opus lima koma enam.',['Seluruh gambar dalam laporan ini','bukan rekaman kamera,','melainkan rumus matematika','yang ditulis Claude Opus 5.6.'],.55],
+ ['akhir','Menurut Anda, tugas mana yang paling layak diserahkan ke A I? Email, laporan, atau rapat?',['Menurut Anda, tugas mana yang','paling layak diserahkan ke AI?','Email, laporan, atau rapat?'],2.2],
 ]
 tts=TTS(); st=tts.get_voice_style(voice); sr=tts.sample_rate
 t=.35; buf=[np.zeros(int(t*sr))]; J=[]

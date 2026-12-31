@@ -2,7 +2,7 @@
 import numpy as np, json, sys, os
 from numpy import sin, cos, pi, exp
 from dunia import nm, ss
-CUT=dict(meja=0,longsor=4.95,jalan=15.78,pagi=19.75,bongkar=31.66,akhir=38.92,tutup=45.3); DUR=47.8
+CUT=dict(meja=0,longsor=6.38,jalan=17.4,pagi=21.8,bongkar=34.6,akhir=41.98,tutup=48.5); DUR=51.0
 def ey(y,p,r=0):   # matriks kepala: dunia -> kepala
     Y=np.array([[cos(y),0,sin(y)],[0,1,0],[-sin(y),0,cos(y)]]); X=np.array([[1,0,0],[0,cos(p),-sin(p)],[0,sin(p),cos(p)]]); Z=np.array([[cos(r),-sin(r),0],[sin(r),cos(r),0],[0,0,1]]); return (Y@X@Z).T
 def qe(y,p,r):
@@ -34,28 +34,30 @@ def adegan(t):
 def par(t):
     n=adegan(t); s=t-CUT[n]; u=dict(D,T=t); 
     if n=='meja':
-        u.update(MALAM,lok='malam'); z=s/4.95
+        u.update(MALAM,lok='malam'); z=s/6.38; w=np.interp(t,[0,2.05,2.3,3.95,4.44,5.36,5.6,6.38],[0,1.9,2.0,2.4,3.12,3.78,4.18,4.95])
         u.update(CP=(.35-.5*z,2.35,7.5-.9*z),CT=(0,1.72,-.6),CLK=2*pi*(s*.5)); tk=.02*sin(t*21)
         u.update(HL=(-.33,.19+max(tk,0),1.05),HR=(.33,.19+max(-tk,0),1.05))
-        look=kf(t,[(0,(0,.22)),(.12,(0,.3)),(.32,(.0,-.22)),(.9,(.0,.05)),(1.7,(0,.2)),(2.45,(0,.2)),(2.7,(-.5,-.02)),(3.05,(-.5,-.02)),(3.25,(.5,-.02)),(3.65,(.5,0)),(3.9,(0,-.34)),(4.5,(0,-.3)),(4.9,(0,-.05))])
+        look=kf(w,[(0,(0,.22)),(.12,(0,.3)),(.32,(.0,-.22)),(.9,(.0,.05)),(1.75,(0,.18)),(2.02,(0,-.2)),(2.2,(0,.12)),(2.45,(0,.2)),(2.7,(-.5,-.02)),(3.05,(-.5,-.02)),(3.25,(.5,-.02)),(3.65,(.5,0)),(3.9,(0,-.34)),(4.5,(0,-.3)),(4.9,(0,-.05))])
         u['HM']=ey(look[0],look[1],.06*sin(t*1.3)); u['BL']=kedip(t+1.2); u['BR']=1. if t>.3 else 0; u['MO']=-1. if t>.35 else .6
-        if 4.05<t: u['MO']=-2.
+        if 4.05<w: u['MO']=-2.
         I=[]
-        # bubble pertama mantul di kepala
-        a=[(0,(-.55,3.55,-.35)),(.16,(-.12,2.72,-.6))]
-        if t<.16: p=np.array([-.2,3.5-4.6*t,-.55])
-        else: q=t-.16; p=np.array([-.2+1.25*q*.9,2.78+2.6*q-3.6*q*q,-.55+.7*q])
-        if t<1.4: I.append((p,qe(.1,.0,-.25-5*max(t-.16,0)),0,1.25*(1-ss(1.0,1.4,t))))
+        # notifikasi mantul di kepala
+        for t0,sd,k in((0,1,0),(2.05,-1,1)):
+            if t0<=t<t0+1.4:
+                e=t-t0
+                if e<.16: p=np.array([-.2*sd,3.5-4.6*e,-.55]); a=0
+                else: q=e-.16; a=q; p=np.array([sd*(-.2+1.12*q),2.78+2.6*q-3.6*q*q,-.55+.7*q])
+                I.append((p,qe(.1,.0,sd*(-.25-5*a)),k,1.25*(1-ss(1.0,1.4,e))*(1 if t0==0 else min(e/.05,1))))
         for k,t0,p in((0,2.5,(-1.12,2.55,-.35)),(1,3.12,(1.12,2.5,-.35)),(2,3.78,(.0,3.12,-.75))):
-            I.append((np.array(p)+[0,.05*sin(t*2.2+k*2),0],qe(.22*(-1 if p[0]>0 else 1)*(p[0]!=0),0,.07*sin(t*1.7+k)),k,1.12*pop(t,t0)))
+            I.append((np.array(p)+[0,.05*sin(t*2.2+k*2),0],qe(.22*(-1 if p[0]>0 else 1)*(p[0]!=0),0,.07*sin(t*1.7+k)),k,1.12*pop(w,t0)))
         rng=np.random.default_rng(3)
         for i,p in enumerate([(-1.3,3.35,-.8),(1.35,3.3,-.8),(-1.35,1.75,-.2),(1.4,1.72,-.3),(-.62,3.9,-1.1),(.7,3.95,-1.1),(-.75,2.95,.2),(.8,2.9,.3)]):
-            I.append((np.array(p,float),qe(-.25*np.sign(p[0]),0,rng.uniform(-.25,.25)),[1,0,0,2,2,1,0,1][i],1.05*pop(t,4.18+i*.085,.4)))
+            I.append((np.array(p,float),qe(-.25*np.sign(p[0]),0,rng.uniform(-.25,.25)),[1,0,0,2,2,1,0,1][i],1.05*pop(w,4.18+i*.085,.4)))
         u['ins']=I; u['post']=dict(FZ=7.6-.6*z,DF=.085,EX=1.12,BLM=.42)
     elif n=='longsor':
         S=sim(); f=min(s*30,len(S['p'])-1); i=int(f); u.update(MALAM,lok='malam'); z=ss(0,10.6,s)
         p=S['p'][i]; q=S['q'][i]; u['ins']=[(p[j],q[j],S['k'][j],S['s'][j]) for j in range(p.shape[1-1]) if p[j][1]<5.4]
-        u.update(CP=(.6*sin(s*.16)-.1,2.45+.35*z,6.6+.7*z),CT=(0,1.66+.08*z,-.6),CLK=2*pi*(2.5+s*.8),MG=(1.28,-9,.55))
+        u.update(CP=(.6*sin(s*.16)-.1,2.45+.35*z,6.6+.7*z),CT=(0,1.66+.08*z,-.6),CLK=2*pi*(3.2+s*.8),MG=(1.28,-9,.55))
         lk=.35*sin(s*2.1)*(1-ss(6,8,s)); u['HM']=ey(lk,-.12+.10*z,.1*sin(s*1.4)); u['BL']=max(kedip(t),.42*ss(5.7,6.6,s)); u['BR']=1.; u['MO']=-2. if s<3.2 else -1.
         u.update(HL=(-.62,.35+.25*sin(s*7)*(s<4),.95),HR=(.62,.35+.25*cos(s*7)*(s<4),.95)); u['post']=dict(FZ=7.2+.7*z,DF=.06,EX=1.12,BLM=.38)
     elif n=='jalan':
@@ -68,7 +70,7 @@ def par(t):
             an=j/9*2*pi+t*.95; r=1.32+.12*sin(j*2.1); y=3.75+.26*sin(j*1.7+t*1.6)+.12*(j%2); I.append((np.array([r*cos(an),y,-.45+r*.75*sin(an)]),qe(.55+.3*sin(j+t),.1*sin(t*2+j),.2*sin(t*1.4+j*2)),[0,1,2][j%3],.74*pop(s,1.55+j*.09,.45) if j else .74*pop(s,.1)))
         u['ins']=I; u['post']=dict(FZ=8.4-1.1*z,DF=.07,EX=1.12,BLM=.42)
     elif n=='pagi':
-        u.update(PAGI,lok='pagi'); z=s/11.9; hot=ss(-.0,.0001,s)
+        u.update(PAGI,lok='pagi'); s=np.interp(s,[0,4.35,5.9,7.4,8.4,11.3,12.8],[0,4.35,5.2,5.9,6.9,8.95,10.2]); z=s/11.9; hot=ss(-.0,.0001,s)
         u.update(CP=kf(s,[(0,(-.55,2.5,7.0)),(6.2,(.25,2.35,6.7)),(11.9,(.55,2.2,5.7))]),CT=kf(s,[(0,(0,1.75,-.5)),(6.2,(0,1.6,-.5)),(11.9,(.1,1.55,-.6))]))
         cl=ss(5.9,6.7,s); u['LP']=.28-1.84*cl; u['SCR']=1-ss(6.2,6.6,s); u['CLK']=2*pi*(.1+s*.02) if s<6.6 else 2*pi*(.232+.4333*ss(6.8,8.6,s))
         # kubus AI menyedot notifikasi (kubus = notif kecil bercahaya)
@@ -95,10 +97,10 @@ def par(t):
         u.update(SORE,lok='sore',LP=-1.56,SCR=0.,MG=(9,0,.3),CLK=2*pi*.6); z=ss(0,8,s)
         u.update(CP=(.35-.55*z,2.35,7.7-.3*z),CT=(0,1.62,-.4))
         a=2.95; I=[]
-        for j,(k,t0,x) in enumerate(((1,2.85,-1.02),(3,3.42,0),(2,4.1,1.02))):
+        for j,(k,t0,x) in enumerate(((1,3.7,-1.02),(3,4.3,0),(2,5.02,1.02))):
             h=.42*max(0,sin(np.clip((s-t0)/.42,0,1)*pi)); I.append((np.array([x,.43+h+(.03 if k==3 else 0),1.02+(.12 if k==3 else 0)]),qe(-.16*np.sign(x)+.35*h,-.12,.10*sin(t*3+j)*h*3),k,1.16*pop(s,.12+j*.12)))
-        u['ins']=I; lk=kf(s,[(0,(0,.05)),(2.7,(0,.02)),(2.95,(-.42,.16)),(3.35,(-.42,.16)),(3.55,(0,.24)),(4.0,(0,.24)),(4.2,(.42,.16)),(4.8,(.42,.16)),(5.2,(0,.0)),(9,(0,0))])
-        u['HM']=ey(lk[0],lk[1],.10*sin(t*1.5)); u['BL']=kedip(t); u['BR']=1.; u['MO']=1. if s<2.6 or s>4.9 else 0.
+        u['ins']=I; lk=kf(s,[(0,(0,.05)),(3.55,(0,.02)),(3.8,(-.42,.16)),(4.2,(-.42,.16)),(4.4,(0,.24)),(4.9,(0,.24)),(5.1,(.42,.16)),(5.7,(.42,.16)),(6.1,(0,.0)),(9,(0,0))])
+        u['HM']=ey(lk[0],lk[1],.10*sin(t*1.5)); u['BL']=kedip(t); u['BR']=1.; u['MO']=1. if s<3.5 or s>5.8 else 0.
         u.update(HL=(-.62,.17,1.0),HR=(.62,.17,1.0)); u['post']=dict(FZ=6.6,DF=.05,EX=.95,BLM=.16)
     ku=u.pop('ku',None)
     if ku is not None: L=ku[2]; u['ins'].append((ku[0]+np.array([0,.04*sin(t*2)*(1-L)-.09*L,0]),qe(t*1.1*(1-L)+.5*L,.5*(1-L),.4*(1-L)),4,ku[1]))
