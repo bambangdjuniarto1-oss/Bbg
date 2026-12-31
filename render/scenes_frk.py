@@ -200,6 +200,9 @@ def s07(n):
 def s08(n):
     EV.update(range(1, n + TAIL + 1));    world(n, 0); street(n, 46, 21); Actor("neng", "walk1", (3.2, STR + 24, .13), 0, 4).walk(n + TAIL); Actor("mas", "walk4", (4.4, STR + 24.6, .13), 0, 18).walk(n + TAIL); Actor("mbak", "walk2", (5.6, STR + 22, .13), 0, 9).walk(n + TAIL); Actor("ojol", "walk3", (2.2, STR + 3, .13), math.pi, 2).walk(n + TAIL)
     cam("S08", [(24.8, (6.4, STR + 12, 2.3), -124, 12, 12), (26.7, (6.0, STR + 18, 2.1), -112, 6, 9.5), (28.72, (2.4, STR + 24, 2.0), -66, 5, 9.5)], 24, fill=.6); sparks(n, (4, STR + 14, 3), 6, 60)
+    sc = bpy.context.scene; ys = []                                            # buang untaian lampu yang ditembus kamera di detik pertama
+    for f in range(1, 31): sc.frame_set(f); ys.append(sc.camera.matrix_world.translation.y)
+    for o in [o for o in bpy.data.objects if o.data and o.data.name == "lampu_gantung" and min(ys) - .3 < o.location.y < max(ys) + .3]: print("DONE buang", o.name, round(o.location.y, 1)); bpy.data.objects.remove(o)
 def s09(n):
     world(n, 0); AVOID[:] = [(5.5, STR - .5, 4.6)]; street(n, 18, 31); y = STR - .5; Actor("ibu", "talk2", (7.6, y + .5, .13), R(-60), 20); Actor("cewek", "talk1", (6.5, y - .9, .13), R(125), 90); Actor("abang", "laugh2", (6.3, y + 1.3, .13), R(60), 140); Actor("mbak", "wave1", (7.4, y + 2.6, .13), R(-50), 30)
     cam("S09", [(28.72, (7.6, y + .6, 1.9), 206, 8, 7.8), (31.2, (7.8, y + .5, 1.9), 192, 6, 6.6), (33.56, (7.9, y + .4, 1.9), 180, 5, 6.2)], 24, focus=5., fstop=4.5, fill=1.3)
