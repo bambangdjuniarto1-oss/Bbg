@@ -137,7 +137,7 @@ S = [
 
 HERO = []
 CARDS = []
-COMMENTS = [dict(t=80.3, text="Beli 2 Freekitiw es teh \U0001f602", y=1240, cps=40),
+COMMENTS = [dict(t=80.3, text="Beli 2 Freekitiw es teh", y=1240, cps=40),
             dict(t=81.2, text="Laundry 3 kilo, Freekitiw wangi", y=1390, cps=40)]
 
 KEYS = sorted({float(x) for x in re.findall(r"\bpop\(\w+, ([\d.]+)", src) if 0 < float(x) < END and float(x) != 69} |
