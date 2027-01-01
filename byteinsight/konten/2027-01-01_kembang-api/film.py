@@ -52,7 +52,7 @@ RNG=np.random.default_rng(27); SH=180000; PER=.18    # Rp180.000 tiap tembakan, 
 BUTIR=[]
 for k in range(int(DUR/PER)+1):
     j=k%5; BUTIR.append((k*PER,'+Rp180.000',RNG.uniform(-20,50),RNG.uniform(60,200),(90,620,330,840,480)[j]+RNG.uniform(-70,70),(-420,-250,-330,-60,-20)[(j*2+k//5)%5]+RNG.uniform(-40,40),(44,60,50,68,46)[(k*3)%5],1.5))
-SLOT=[(790,540),(270,690),(800,720),(250,880),(790,900),(280,540),(800,610),(270,1030)]
+SLOT=[(790,540),(270,700),(800,850),(260,540),(790,690),(280,860),(800,540),(270,700)]
 for m in range(8): BUTIR.append((D+Q['m0']+m*Q['md'],'+Rp60 juta',*SLOT[m],0,0,104,1.25))
 BUTIR.append((E+Q['e0'],'+Rp480 juta',40,120,420,-60,158,1.9))
 def butir(f,t,P,i,al0):
