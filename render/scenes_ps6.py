@@ -190,7 +190,7 @@ def s17(n):                                                  # posisi 4, terting
 def s18(n):                                                  # tim yang sama jadi klub terbaik Asia Tenggara versi AFC
     arena(n, jump=.28); key(1300); peta([]);
     cam("S18", [(58.74, (0, 1, 3.8), -74, 12, 16), (60.4, (0, 1, 3.9), -88, 6, 13), (62.86, (0, .5, 3.7), -101, 4, 12.4)], 24, fill=1)
-    led("jd", "a_judul", 6.2, (0, 2.9, 5.9), 0, 1.1); board([("r7", 60.5, 1), ("r11", 59.2, -1), ("r17", 59.45, 1), ("r26", 59.7, -1)], 2.9); t = W.trophy("tj", 1.95, (0, -1.9, .55)); pop(t, 61.02, 11, None, 3.); confetti(n, 61.04, (0, -1, 4), 130, 9, 8, CF); shake(61.04, .12); flash(61.04, (0, -4, 4), 1500, (1, .8, .4)); lab("tb", "TERBAIK DI ASIA TENGGARA", .038, "gold", "navy", 0, .60, 61.3, 2.9, (0, 0, 0))
+    led("jd", "a_judul", 6.2, (0, 2.9, 5.9), 0, 1.1); board([("r7", 60.5, 1), ("r11", 59.2, -1), ("r17", 59.45, 1), ("r26", 59.7, -1)], 2.9); t = W.trophy("tj", 1.12, (0, -2.5, .55)); pop(t, 61.02, 11, None, 3.); confetti(n, 61.04, (0, -1, 4), 130, 9, 8, CF); shake(61.04, .12); flash(61.04, (0, -4, 4), 1500, (1, .8, .4)); lab("tb", "TERBAIK DI ASIA TENGGARA", .038, "gold", "navy", 0, .60, 61.3, 2.9, (0, 0, 0))
     for i, (at, x, c) in enumerate(((60.9, -24, "#FFD15A"), (61.4, 22, "#7FC4FF"), (62.0, 0, "#FFD15A"), (62.4, -18, "#5C93FF"))): fw(at, n, (x, 78, 64), 21, c, 75, 20 + i, .6)
 def s19(n):                                                  # 2027 masih terbuka lebar
     arena(n, disc=False, jump=.25); bm = WF.bmesh.new(); Y = -44.; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name.startswith("gawang") and o.location.y < 0]; E.area("lrg", (0, Y - 11, 6.8), (0, Y, 2), 4, 520, (.55, .72, 1)).visible_camera = False

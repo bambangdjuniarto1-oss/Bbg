@@ -88,7 +88,7 @@ for c in CUES:
 CUES = _cs
 assert _i == len(WORDS)
 SUB_Y = 1700
-SUBY = []
+SUBY = [(42.6, 46.5, 1370)]  # adegan bobotoh: di atas spanduk
 SUBS = []
 i = 0
 for k, (nw, txt) in enumerate(CUES):
