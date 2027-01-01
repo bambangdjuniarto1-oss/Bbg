@@ -195,8 +195,12 @@ SPEC = {
     "frk_id": dict(label="FREEKITIW \u2022 SULE", hero="Rp0", hero_size=250, card_imgs=["frk/tex/tn_meme.png", "frk/tex/tn_asli.png"],
                    tile_glob=["frk/full/S0[1-9]/frames/00[4-6]0.png", "frk/full/S1[0-9]/frames/00[4-6]0.png"],
                    title="Wajahnya di Mana-mana, Duitnya Rp0.", foot="Bedah Bisnis", accent="#FF2E8C", bg="#1C0714"),
+    "ps6": dict(logo="ps6/tex/tn_logo.png", card_imgs=["ps6/tex/tn_juara.png", "ps6/tex/tn_seoul.png"],
+                tile_glob=["ps6/full/S0[1-9]/frames/00[4-6]0.png", "ps6/full/S1[0-9]/frames/00[4-6]0.png"], title="Ranked Above Ronaldo's Club.", accent="#2563EB", bg="#06122E"),
+    "ps6_id": dict(logo="ps6/tex/tn_logo.png", card_imgs=["ps6/tex/tn_juara.png", "ps6/tex/tn_seoul.png"],
+                tile_glob=["ps6/full/S0[1-9]/frames/00[4-6]0.png", "ps6/full/S1[0-9]/frames/00[4-6]0.png"], title="Di Atas Klubnya Ronaldo.", foot="Bedah Bisnis", accent="#2563EB", bg="#06122E"),
 }
-ORDER = [k for k in SPEC if k not in ("ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id", "bpt", "bpt_id", "rok", "rok_id", "jbt", "jbt_id", "ps3", "ps3_id", "ps4", "ps4_id", "ps5", "ps5_id", "ptl", "ptl_id", "mun", "mun_id", "bts", "bts_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id", "bpt", "bpt_id", "rok", "rok_id", "jbt", "jbt_id", "ps3", "ps3_id", "ps4", "ps4_id", "ps5", "ps5_id", "ptl", "ptl_id", "mun", "mun_id", "bts", "bts_id"]
+ORDER = [k for k in SPEC if k not in ("ps6", "ps6_id", "ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id", "bpt", "bpt_id", "rok", "rok_id", "jbt", "jbt_id", "ps3", "ps3_id", "ps4", "ps4_id", "ps5", "ps5_id", "ptl", "ptl_id", "mun", "mun_id", "bts", "bts_id")] + ["ps2", "fom", "kpr", "ojl", "ojl_id", "bbt", "bbt_id", "hdh", "hdh_id", "qrs", "qrs_id", "ggm", "ggm_id", "gok", "gok_id", "ekp", "ekp_id", "idm", "idm_id", "rki", "rki_id", "kcf", "kcf_id", "tpg", "tpg_id", "bpt", "bpt_id", "rok", "rok_id", "jbt", "jbt_id", "ps3", "ps3_id", "ps4", "ps4_id", "ps5", "ps5_id", "ptl", "ptl_id", "mun", "mun_id", "bts", "bts_id"]
 
 
 def hexrgb(h):
