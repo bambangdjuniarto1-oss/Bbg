@@ -1,7 +1,7 @@
 # video asli + angka rupiah yang keluar dari letusan. python3 film.py <src png> <sprite> <out> <i> <n>  |  --still t1,t2 out.jpg
 import sys,os,json,cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
-H=os.path.dirname(os.path.abspath(__file__)); src,sd=sys.argv[1:3]; cv2.setNumThreads(1); Q=json.load(open(H+'/waktu.json')); V=json.load(open(H+'/takarir.json')); DUR=Q['DUR']; B,C,D,E,F,G=[Q[k] for k in'BCDEFG']; TR=np.load(src+'/lacak.npy'); NS=len(TR)
+H=os.path.dirname(os.path.abspath(__file__)); src,sd=sys.argv[1:3]; cv2.setNumThreads(1); Q=json.load(open(H+'/waktu.json')); V=json.load(open(H+'/takarir.json')); DUR=Q['DUR']; B,C,D,E,F=[Q[k] for k in'BCDEF']; TR=np.load(H+'/lacak.npy')*1.5; DT=json.load(open(H+'/dentum.json')); UL=17.64; NS=len(TR)
 def ss(a,b,x): u=min(max((x-a)/(b-a),0),1); return u*u*(3-2*u)
 SP={}
 def sp(k):
@@ -24,46 +24,40 @@ def gl(ch,z):
     return GL[ch,z]
 def tulis(s,z,rapat=-.045):   # teks angka lebar tetap -> alpha
     adv=[(font(z).getlength('0') if c.isdigit() else font(z).getlength(c))+z*rapat for c in s]; m=np.zeros((int(z*1.3),int(sum(adv)+z*.5)),'f4'); x=0
-    for c,a in zip(s,adv): g=gl(c,z); d=(a-z*rapat-font(z).getlength(c))/2; X=int(round(x+d)); m[:,X:X+g.shape[1]]=np.maximum(m[:,X:X+g.shape[1]],g[:,:m.shape[1]-X]); x+=a
+    for c,a in zip(s,adv): g=gl(c,z); d=(a-z*rapat-font(z).getlength(c))/2; X=max(int(round(x+d)),0); m[:,X:X+g.shape[1]]=np.maximum(m[:,X:X+g.shape[1]],g[:,:m.shape[1]-X]); x+=a
     return m
 rp=lambda n:'Rp'+f'{int(n):,}'.replace(',','.')
 def angka(f,s,z,x,y,al=1,kol=(1,1,1),kanan=False,sc=1):
     m=tulis(s,z); 
     if abs(sc-1)>.003: m=cv2.resize(m,None,fx=sc,fy=sc)
     b=cv2.GaussianBlur(np.pad(m,24),(0,0),9)[...,None]; X=x-(m.shape[1] if kanan else 0); taruh(f,np.zeros((*b.shape[:2],3),'f4'),np.clip(b*.75,0,1),X-24,y-24+3,al); m=m[...,None]; taruh(f,m*np.array(kol[::-1],'f4'),m,X,y,al)
-# ---------- kamera: (awal, akhir, frame video awal, laju, zoom awal, zoom akhir, fokus y)
-CUT=[(0,C,0,1.,1.0,1.10,.38),(C,D,180,.8,1.22,1.34,.30),(D,E,300,.62,1.0,1.06,.42),(E,F,405,.75,1.10,1.20,.40),(F,G,60,.6,1.5,1.62,.62),(G,DUR+1,0,1.,1.12,1.0,.38)]
+# ---------- kamera: video 1080p penuh, putaran kedua menyambung di detik UL
+CUT=[(0,C,1.,1.03),(C,D,1.,1.03),(D,E,1.05,1.0),(E,F,1.05,1.08),(F,DUR+1,1.04,1.0)]
 IM={}
 def asli(x):
     i=int(x); a=min(max(i,0),NS-1); w=x-i
     def b(k):
         if k not in IM:
             if len(IM)>4: IM.clear()
-            IM[k]=cv2.imread(f'{src}/{k+1:04d}.png').astype('f4')/255
+            IM[k]=cv2.imread(f'{src}/{k+1:04d}.jpg').astype('f4')/255
         return IM[k]
     return b(a) if w<.05 or a+1>=NS else b(a)*(1-w)+b(a+1)*w
 def kamera(t):
-    a,b,f0,l,z0,z1,fy=[c for c in CUT if c[0]<=t][-1]; fi=min(f0+(t-a)*30*l,NS-1.01); u=(t-a)/(b-a); z=z0+(z1-z0)*u; z+=.16*(1-ss(0,.3,t-a)) if a>0 else 0; i=int(fi); x,y=TR[i,:2]*(1-fi+i)+TR[i+1,:2]*(fi-i); s=1.5*z
-    cx=min(max(360+(x+90-360)*min(1,(z-1)*3.2),540/s),720-540/s); cy=min(max(1280*fy,960/s),1280-960/s); return fi,s,cx,cy,((x-cx)*s+540,(y-cy)*s+960),i
+    a,b,z0,z1=[c for c in CUT if c[0]<=t][-1]; fi=min((t if t<UL+.2 else t-UL)*30,NS-1.01); s=z0+(z1-z0)*(t-a)/(b-a); i=int(fi); x,y=TR[i,:2]*(1-fi+i)+TR[i+1,:2]*(fi-i); cx=min(max(x+120,540/s),1080-540/s); cy=min(max(730,960/s),1920-960/s); return fi,s,cx,cy,((x-cx)*s+540,(y-cy)*s+960),i
 def dasar(t):
-    fi,s,cx,cy,P,i=kamera(t); im=cv2.warpAffine(asli(fi),np.float32([[s,0,540-cx*s],[0,s,960-cy*s]]),(1080,1920),flags=cv2.INTER_CUBIC); im=im+.5*(im-cv2.GaussianBlur(im,(0,0),2.2)); return np.clip(im,0,1),P,s,i
+    fi,s,cx,cy,P,i=kamera(t); im=asli(fi); im=im.copy() if s<1.0005 else cv2.warpAffine(im,np.float32([[s,0,540-cx*s],[0,s,960-cy*s]]),(1080,1920),flags=cv2.INTER_LANCZOS4); return np.clip(im,0,1),P,s,i
 # ---------- angka yang keluar dari letusan
-RNG=np.random.default_rng(27); SH=180000; PER=.18    # Rp180.000 tiap tembakan, 5,56 tembakan per detik = Rp1 juta per detik
-BUTIR=[]
-for k in range(int(DUR/PER)+1):
-    j=k%5; BUTIR.append((k*PER,'+Rp180.000',RNG.uniform(-20,50),RNG.uniform(60,200),(90,620,330,840,480)[j]+RNG.uniform(-70,70),(-420,-250,-330,-60,-20)[(j*2+k//5)%5]+RNG.uniform(-40,40),(44,60,50,68,46)[(k*3)%5],1.5))
-SLOT=[(790,540),(270,700),(800,850),(260,540),(790,690),(280,860),(800,540),(270,700)]
-for m in range(8): BUTIR.append((D+Q['m0']+m*Q['md'],'+Rp60 juta',*SLOT[m],0,0,104,1.25))
-BUTIR.append((E+Q['e0'],'+Rp480 juta',40,120,420,-60,158,1.9))
+RNG=np.random.default_rng(27); SH=17800; BUTIR=[]   # satu angka untuk tiap dentuman yang terdeteksi di suara video
+for k,T in enumerate(DT+[x+UL for x in DT if x>.25]):
+    j=(k*5)%12; BUTIR.append((T,'+Rp17.800',(195,540,880)[j%3]+RNG.uniform(-22,22),(508,600,690,778)[j//3]+RNG.uniform(-12,12),0,0,(56,68,60)[(j%3+j//3)%3],1.3))
 def butir(f,t,P,i,al0):
     for T,s,dx,h,vx,vy,z,L in BUTIR:
         d=t-T
         if not 0<=d<L: continue
-        kecil=z<70
-        if kecil and not (T<D-.3 or T>G): continue
-        e=1-np.exp(-2.4*d); x=P[0]+dx+vx*e/1.35; y=P[1]-h*min(P[1]/700,1)+vy*e/1.5+70*d*d; pop=1+.55*np.exp(-9*d)-1.1*np.exp(-26*d); al=min(d/.05,1)*ss(L,L-.5,d)*al0
-        m=tulis(s,int(z)); m=cv2.resize(m,None,fx=pop,fy=pop) if abs(pop-1)>.02 else m; h_,w=m.shape; x=min(max(x,w*.42+46),1040-w*.44); y=max(y,472+z*.35)
-        if s=='+Rp60 juta': q=1-np.exp(-7*d); x=P[0]+(dx-P[0])*q; y=P[1]-120+(h-P[1]+120)*q
+        kecil=1
+        if E-.2<T<F: continue
+        q=1-np.exp(-8*d); x=P[0]+(dx-P[0])*q; y=P[1]-110+(h-P[1]+110)*q-14*d; pop=1+.55*np.exp(-9*d)-1.1*np.exp(-26*d); al=min(d/.05,1)*ss(L,L-.5,d)*al0
+        m=tulis(s,int(z)); m=cv2.resize(m,None,fx=pop,fy=pop) if abs(pop-1)>.02 else m; h_,w=m.shape; x=min(max(x,w*.42+46),1040-w*.44)
         k=min(d/.55,1); kol=np.array([1,1,.93])*(1-k)+np.array(((1,.80,.28),(1,.62,.25),(1,.93,.72))[int(T*100)%3])*k if kecil else np.array([1,.84,.30])
         g=cv2.GaussianBlur(np.pad(m,40),(0,0),11)[...,None]; X,Y=int(x-w/2)-40,int(y-h_/2)-40; G0=g*np.array([.10,.35,1.],'f4')*(1.5*np.exp(-2.2*d)+.25)
         x0,y0,x1,y1=max(X,0),max(Y,0),min(X+g.shape[1],1080),min(Y+g.shape[0],1920)
@@ -72,32 +66,25 @@ def butir(f,t,P,i,al0):
 def masuk(f,k,y,t,a,b,dy=36):
     if a<=t<b: e=1-(1-min((t-a)/.3,1))**4; tempel(f,k,y+dy*(1-e),min((t-a)/.1,1)*ss(b,b-.14,t))
 def frame(k):
-    t=k/30; f,P,s,i=dasar(t); gel=.52*ss(F,F+.3,t)*ss(G+.15,G-.1,t)+.25*ss(C,C+.3,t)*ss(D+.1,D-.1,t); f=f*(1-gel); g=np.linspace(1,0,420)[:,None,None]; f[:420]*=1-.55*g; g=np.linspace(0,1,520)[:,None,None]; f[1400:]*=1-.6*g
+    t=k/30; f,P,s,i=dasar(t); gel=.45*ss(E,E+.3,t)*ss(F+.15,F-.1,t)+.18*ss(C,C+.3,t)*ss(D+.1,D-.1,t); f=f*(1-gel); g=np.linspace(1,0,420)[:,None,None]; f[:420]*=1-.55*g; g=np.linspace(0,1,520)[:,None,None]; f[1400:]*=1-.6*g
     for c in CUT[1:]: d=t-c[0]; f=f+(.55*np.exp(-d*16) if 0<=d<.3 else 0)
-    butir(f,t,P,i,1 if t<C or t>G else .8); tempel(f,'head',150)
+    butir(f,t,P,i,1); tempel(f,'head',150)
     # papan angka berjalan
-    y=236
-    if t<D: n=int(t/PER+1e-6)*SH; lab='lab1'; p=1+.03*np.exp(-((t/PER)%1)*PER*18)
-    elif t<E: m=(t-D-Q['m0'])/Q['md']; q=int(np.clip(m+1,0,8)); n=60e6*q; lab='lab2'; p=1+.10*np.exp(-max((m%1)*Q['md'],0)*12)*(0<=m<8)
-    else: u=ss(0,.9,t-E-Q['e0']); n=480e6+480e6*u; lab='lab3'; p=1+.10*np.exp(-max(t-E-Q['e0']-.9,0)*8)*(t>E+Q['e0']+.9)
-    if t<G: tempel(f,lab,y); angka(f,rp(n),128,54,y+50,sc=p); tempel(f,'est',y)
-    else: tempel(f,'nonton',y); angka(f,rp(int(t/PER+1e-6)*SH),128,54,y+50); tempel(f,'est',y)
-    if t<B+1.0:
-        e=1-(1-min((t+.12)/.25,1))**3; tempel(f,'hook',800,ss(B+1.0,B+.84,t),1+.12*(1-e))
+    y=236; n=sum(x<=t for x in DT); d=t-DT[n-1] if n else 1
+    if t<D or t>=F: tempel(f,'lab1' if t<D else 'lab3',y); angka(f,rp(n*SH),116,54,y+56,sc=1+.035*np.exp(-d*18)*(t<D)); angka(f,f'{n} letusan',46,1028,y+112,kanan=True)
+    elif t<E: u=min(max((t-D-Q['m0'])/Q['md'],0),1); dt=18+42*(1-(1-u)**2); n=int(135+315*(dt-18)/42+.01); tempel(f,'lab2',y); angka(f,rp(n*SH),116,54,y+56); angka(f,f'{n} letusan',46,1028,y+112,kanan=True)
+    else: u=min(max((t-E-Q['e0'])/Q['ed'],0),1); dt=46*(1-(1-u)**2); tempel(f,'lab4',y); angka(f,rp(6136941*dt/46),116,54,y+56)
+    tempel(f,'est',y)
+    if t<B: e=1-(1-min((t+.12)/.25,1))**3; tempel(f,'hook',790,ss(B,B-.16,t),1+.12*(1-e))
+    masuk(f,'cara',1330,t,B+.2,C,10)
     for j,a in enumerate(Q['r']):
-        if a<=t<D: e=1-(1-min((t-a)/.3,1))**4; tempel(f,f'r{j}',(920 if j<5 else 1330),ss(D,D-.14,t)*min((t-a)/.08,1),1,max(e,.02))
-    if D+Q['m0']<=t<E:
-        m=int(np.clip((t-D-Q['m0'])/Q['md']+1,1,8))
-        for j in range(8): x=60+j*121; f[1290:1310,x:x+111]=np.array([.12,.35,1.]) if j<m else f[1290:1310,x:x+111]*.5+.15
-        angka(f,f'menit {m}/8',64,54,1196)
-    masuk(f,'dur',1326,t,D+.3,E,10); masuk(f,'dua',1326,t,E+.3,F,10)
-    if F<=t<G:
-        masuk(f,'ump',800,t,F+.1,G+1)
-        for j in range(13):
-            a=F+.55+j*.1; x=60+(j%7)*137; y2=1092+(j//7)*112
-            if t>=a: q=min((t-a)/.12,1); f[y2:y2+100,x:x+125]=f[y2:y2+100,x:x+125]*(1-q)+np.array([.12,.35,1.])*q; angka(f,str(j+1),60,x+(44 if j<9 else 26),y2+10,q,(.055,.055,.063))
-        masuk(f,'umpk',1326,t,F+.5,G+1,10)
-    if t>=G: masuk(f,'tanya',830,t,G+.05,99); masuk(f,'met',1180,t,G+.2,99,10)
+        if a<=t<D: e=1-(1-min((t-a)/.3,1))**4; tempel(f,f'r{j}',(960 if j<3 else 1330),ss(D,D-.14,t)*min((t-a)/.08,1),1,max(e,.02))
+    if D<=t<F:
+        L=60 if t<E else 46; al=min((t-(D if t<E else E))/.12,1)
+        if t<E: angka(f,f'{int(dt)} detik',150,50,1090,al); masuk(f,'tempo',1330,t,D+.3,E,10)
+        else: masuk(f,'ump',800,t,E,F); angka(f,f'{int(dt+.01)} detik',230,46,985,al,sc=1+.08*np.exp(-max(t-E-Q['e0']-Q['ed'],0)*9)*(u>=1)); masuk(f,'umpk',1330,t,E+.5,F,10)
+        for j in range(L): w=960/L; x0=int(60+j*w); x1=int(60+(j+1)*w)-4; f[1284:1308,x0:x1]=np.array([.12,.35,1.]) if j<int(dt+.01) else f[1284:1308,x0:x1]*.5+.15
+    if t>=F: masuk(f,'tanya',830,t,F+.05,99); masuk(f,'met',1180,t,F+.2,99,10)
     for j,q in enumerate(V):
         if q[1]<=t<q[2]: e=min((t-q[1])/.13,1); tempel(f,f'c{j}',1400,e,1+.08*(1-e)**2)
     return (np.clip(f,0,1)*255+.5).astype('u1')
@@ -105,4 +92,4 @@ if __name__=='__main__':
     if sys.argv[3]=='--still': cv2.imwrite(sys.argv[5],np.hstack([cv2.resize(frame(round(float(t)*30)),(400,711),interpolation=cv2.INTER_AREA) for t in sys.argv[4].split(',')]))
     else:
         o,i,n=sys.argv[3],int(sys.argv[4]),int(sys.argv[5]); os.makedirs(o,exist_ok=True)
-        for k in range(i,int(DUR*30),n): os.path.exists(f'{o}/{k:05d}.jpg') or cv2.imwrite(f'{o}/{k:05d}.jpg',frame(k),[cv2.IMWRITE_JPEG_QUALITY,95])
+        for k in range(i,int(DUR*30),n): os.path.exists(f'{o}/{k:05d}.jpg') or cv2.imwrite(f'{o}/{k:05d}.jpg',frame(k),[cv2.IMWRITE_JPEG_QUALITY,98])
