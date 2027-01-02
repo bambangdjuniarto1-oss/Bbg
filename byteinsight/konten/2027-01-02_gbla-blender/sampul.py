@@ -1,0 +1,3 @@
+# latar sampul: kiri versi kasar, kanan hasil akhir.  python3 sampul.py <data> <render> <sprite> <out.jpg>
+import sys; __file__='film.py'; OUT=sys.argv[4]; exec(open('film.py').read().split("if __name__")[0]); t=22.55
+b=akhir('akhir',t); a=akhir('kasar',23.6); f=akhir('akhir',23.6); X=int(W*.36); yy,xx=np.mgrid[:H,:W]; gl=1-.55*np.exp(-((xx-170)/330)**4-((yy-620)/110)**2); f[:,:X]=(a*.90*gl[...,None])[:,:X]; f[:,X-4:X+4]=1; g=300; f=np.concatenate([f[g:],f[-g:][::-1]*.3]); cv2.imwrite(OUT,(f[...,::-1]*255).astype('u1'),[1,96]); cv2.imwrite(OUT.replace('.jpg','_b.jpg'),(b[...,::-1]*255).astype('u1'),[1,96])

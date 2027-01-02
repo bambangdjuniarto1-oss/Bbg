@@ -21,17 +21,18 @@ def kunci(m,t):
     r=exr(f'{RD}/{m}_{t:05.2f}.exr'); h,w=r['A'].shape; k=w/W; Z=np.minimum(r['Z'],6e4).astype('f4'); return np.dstack([np.log1p(np.clip(r['C'],0,60)),r['A'][...,None]]).astype('f4'),Z,np.dstack([r['N'],r['D']]).astype('f4'),k,kam(t)
 U_,V_=np.meshgrid((np.arange(W)+.5-W/2)/FL,(H/2-np.arange(H)-.5)/FL); SINAR=np.dstack([U_,V_,-np.ones_like(U_)]).astype('f4')
 def warp(m,t):
-    ks=[k for k in KN[m] if (k>=100)==(t>=100)]; i=int(np.clip(np.searchsorted(ks,t)-1,0,max(len(ks)-2,0))); pr=[ks[i]]+([ks[i+1]] if len(ks)>1 else []); w=[1.] if len(pr)==1 else (lambda u:[1-u,u])(float(np.clip((t-pr[0])/(pr[1]-pr[0]),0,1))); p,R=kam(t); dr=(SINAR@R.T.astype('f4')); o=0; om=0; oz=None; ok=0
+    ks=[k for k in KN[m] if (k>=100)==(t>=100)]; i=int(np.clip(np.searchsorted(ks,t)-1,0,max(len(ks)-2,0))); pr=[ks[i]]+([ks[i+1]] if len(ks)>1 else []); w=[1.] if len(pr)==1 else (lambda u:[1-u,u])(float(np.clip((t-pr[0])/(pr[1]-pr[0]),0,1))); p,R=kam(t); dr=(SINAR@R.T.astype('f4')); o=0; om=0; oz=None; sw=0
     for kt,wi in zip(pr,w):
+        wb=wi
         if wi<.004: continue
         C,Z,M,k,(q,Q)=kunci(m,kt); z=cv2.resize(Z,(W,H),interpolation=0) if k!=1 else Z.copy(); dq=(p-q)@Q; B=(dr@Q.astype('f4'))
         for it in range(4):
             X=B*z[...,None]+dq.astype('f4'); zz=np.maximum(-X[...,2],1); mx=(X[...,0]/zz*FL+W/2)*k-.5; my=(H/2-X[...,1]/zz*FL)*k-.5; mx,my=mx.astype('f4'),my.astype('f4')
             if it==3: break
             za=cv2.remap(Z,mx,my,0,borderMode=1); z=np.maximum(z+(za-zz)*np.where(za>5e4,1,1.),5)
-        c=cv2.remap(C,mx,my,cv2.INTER_CUBIC,borderMode=1); o=o+c*wi; om=om+cv2.remap(M,mx,my,1,borderMode=1)*wi
+        h_,w_=Z.shape; wi=(wi*np.clip(np.minimum(np.minimum(mx,w_-1-mx),np.minimum(my,h_-1-my))/6,0,1)+1e-5)[...,None].astype('f4'); sw=sw+wi; c=cv2.remap(C,mx,my,cv2.INTER_CUBIC,borderMode=1); o=o+c*wi; om=om+cv2.remap(M,mx,my,1,borderMode=1)*wi; wi=wb
         if oz is None or wi>.5: oz=z
-    a=np.clip(o[...,3:],0,1); return np.expm1(np.maximum(o[...,:3],0)),a,oz,om,p,R,dr
+    o=o/sw; om=om/sw; a=np.clip(o[...,3:],0,1); return np.expm1(np.maximum(o[...,:3],0)),a,oz,om,p,R,dr
 # ---------- langit & kabut
 def fbm(n,seed,ok=6,sk=4):
     r=np.random.default_rng(seed); o=np.zeros((n,n),'f4'); a=1;s=0
@@ -91,9 +92,9 @@ def asap(f,t,t0,Z,K,kasar=False,lampu=()):
     if not Q: return f
     x,y,z=proj(np.array([q[0] for q in Q]),t,k=K)
     for i in np.argsort(-z):
-        P,u,a,j,s=Q[i]; R=(11+34*u**.7)*s*(.5 if kasar else 1); 
+        P,u,a,j,s=Q[i]; R=(11+34*u**.7)*s*(.36 if kasar else 1); 
         if kasar and i%2: continue
-        rp=R/z[i]*FL; al=min(u/.10,1)*(1-u)**1.15*.72; X0,Y0=x[i],y[i]
+        rp=R/z[i]*FL; al=min(u/.10,1)*(1-u)**1.15*.60; X0,Y0=x[i],y[i]
         if X0<-rp or X0>W+rp or rp<3: continue
         n=int(rp*2)|1; ix,iy=int(X0-n//2),int(Y0-n//2); l,r,tt,b=max(-ix,0),min(n,W-ix),max(-iy,0),min(n,H-iy)
         if r<=l or b<=tt: continue
@@ -170,7 +171,7 @@ def tampil(nm,t):
     if X:
         L2=[(q,c*1.) for q,c in L]; C=asap(C,t,-6. if t<5 else G[6]-2.6,Z,K,False,L2); titik(bu,AX,AC*1.0,t,Z*0+1e9,K)
         # kabut bercahaya di atas mangkuk stadion
-        x,y,z=proj(np.array([[-5,-10,42.]]),t,k=K); r=150/z[0]*FL; yy,xx=np.ogrid[:H,:W]; g=np.exp(-(((xx-x[0])/r)**2+((yy-y[0]+r*.12)/(r*.55))**2)*1.6).astype('f4'); C=C+g[...,None]*np.array([.034,.050,.085],'f4')
+        x,y,z=proj(np.array([[-5,-10,42.]]),t,k=K); r=150/z[0]*FL; yy,xx=np.ogrid[:H,:W]; g=np.exp(-(((xx-x[0])/r)**2+((yy-y[0]+r*.12)/(r*.55))**2)*1.6).astype('f4'); C=C+g[...,None]*np.array([.014,.022,.040],'f4')
         C=C+hujan(t)[...,None]*(np.array([.062,.071,.095],'f4')+kil*.02)
     if nm=='kasar':
         C=asap(C,t,-6 if t<5 else t-5,Z,K,True)
@@ -217,7 +218,7 @@ def teks(f,t):
         a,b=G[i]+(.12 if i else .2),G[i+1]+(.05 if i<7 else 0)
         if a<=t<b: tempel(f,f'dot{i}',262,1); e=min((t-a)/.22,1); tempel(f,f's{i}',(1470 if i==5 else 1395)+34*(1-e)**2,e*min(max((b-t)/.1,0),1))
     if E0<=t<Q0: e=min((t-E0)/.18,1); tempel(f,'jadi',300,M(E0,Q0,.12),1+.25*(1-e)**2); tempel(f,'kredit',1655,M(E0+.4,Q0,.3))
-    if t>=Q0+.1: tempel(f,'polling',1085,min((t-Q0-.1)/.25,1)); tempel(f,'cip2',300,min((t-Q0-.2)/.2,1))
+    if t>=Q0+.1: tempel(f,'polling',1180,min((t-Q0-.1)/.25,1)); tempel(f,'cip2',300,min((t-Q0-.2)/.2,1))
     return f
 if __name__=='__main__':
     sv=lambda a:(np.clip(a,0,1)*255+.5).astype('u1')
