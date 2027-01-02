@@ -52,6 +52,7 @@ Reels layar penuh dengan bubble hook di detik awal: `stabilo/reel-full.js` (liha
 
 - Render: Node + Playwright (Chromium sudah terpasang di sesi cloud) lalu ffmpeg. Jalankan dari folder `knowbyhours/`.
 - Bahan (foto/video sumber) taruh di `knowbyhours/bahan/` atau scratchpad. Hasil render jangan di-commit (sudah di `.gitignore`).
+- Link Instagram dari user: ambil kode post-nya (`curl -sIL` link `/share/`), lalu `yt-dlp --write-info-json "https://www.instagram.com/reel/<KODE>/"`. Pakai format `/reel/`; `/share/` dan `/p/` sering dialihkan ke login. Coba ulang beberapa kali sebelum minta file ke user.
 - Transkripsi: `tools/sttw.py` (faster-whisper `medium`). Model di-download sekali ke scratchpad; pakai `HF_HUB_DISABLE_XET=1`.
 - Banyak situs berita lokal diblokir proxy. Jangan minta tambah allowlist untuk megapolitan.kompas.com dan detik.com (sudah ditolak user). Pakai sumber lain yang bisa diakses.
 - Simpan perubahan skrip/template ke branch `knowbyhours-konten`, lalu commit dan push.

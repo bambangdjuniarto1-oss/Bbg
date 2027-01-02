@@ -127,3 +127,11 @@ Ambil og:image dan kandidat kredit foto dari sebuah artikel. Kalau perlu foto Wi
 ## Priden Blue (Persib)
 
 Brand kedua di mesin football: tambahkan `brand: 'priden', theme: 'priden'` di config (bahasa otomatis Indonesia). Komponen brand ada di `stabilo/brands.js`, contoh di `konten/priden/contoh-skor.js`, brief lengkap di `../PRIDEN.md`.
+
+### Reels panel (`stabilo/reel-panel.js`)
+
+Hook di panel atas, video di bawah, plus thumbnail. Cocok buat sumber 4:5 atau klip pendek yang di-loop.
+
+```bash
+node stabilo/reel-panel.js konten/reel/reel-panel-speed.js hasil/speed
+```
