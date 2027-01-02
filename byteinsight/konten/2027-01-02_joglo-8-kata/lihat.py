@@ -1,0 +1,3 @@
+# tempel render mentah jadi satu gambar. python3 lihat.py out.jpg a.exr b.exr ...
+import sys,numpy as np,cv2; from baca import exr
+aces=lambda x:np.clip((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0,1); I=[cv2.resize((aces(exr(p)['C']*float(__import__('os').environ.get('EV','1')))**(1/2.2)*255).astype('u1')[...,::-1],(432,768),interpolation=3) for p in sys.argv[2:]]; n=5; I+=[I[0]*0]*((-len(I))%n if len(I)>n else 0); cv2.imwrite(sys.argv[1],np.vstack([np.hstack(I[i:i+n]) for i in range(0,len(I),n)]))
