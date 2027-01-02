@@ -28,7 +28,7 @@ for c,q,n in L:
     d=np.linalg.norm(np.diff(q,axis=0),axis=1); s=np.r_[0,np.cumsum(d)]
     if s[-1]<60: continue
     sm=np.arange(0,s[-1],4.); x=np.c_[np.interp(sm,s,q[:,0]),np.interp(sm,s,q[:,1])]
-    for lj,(of,v,jr) in enumerate({'motorway':((-3.6,24,62),(0,27,80),(3.6,31,100)),'secondary':((-1.9,12,46),(1.9,14,60)) if n==1 else ((1.9,12,50),),'tertiary':((-1.9,11,44),(1.9,13,58)) if n==1 else ((1.9,11,58),)}[c]):
+    for lj,(of,v,jr) in enumerate({'motorway':((-3.6,24,40),(0,27,52),(3.6,31,70)),'secondary':((-1.9,12,26),(1.9,14,34)) if n==1 else ((1.9,12,28),),'tertiary':((-1.9,11,26),(1.9,13,36)) if n==1 else ((1.9,11,34),)}[c]):
         k=max(int(s[-1]/jr),1); pos=(np.arange(k)+rng.uniform(.15,.85,k))*s[-1]/k
         for a in pos: C.append((len(P),a,v,of,s[-1],rng.random(),1 if rng.random()<.1 else 0))
     P.append(x)

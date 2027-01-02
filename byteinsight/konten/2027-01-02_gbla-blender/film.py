@@ -21,7 +21,7 @@ def kunci(m,t):
     r=exr(f'{RD}/{m}_{t:05.2f}.exr'); h,w=r['A'].shape; k=w/W; Z=np.minimum(r['Z'],6e4).astype('f4'); return np.dstack([np.log1p(np.clip(r['C'],0,60)),r['A'][...,None]]).astype('f4'),Z,np.dstack([r['N'],r['D']]).astype('f4'),k,kam(t)
 U_,V_=np.meshgrid((np.arange(W)+.5-W/2)/FL,(H/2-np.arange(H)-.5)/FL); SINAR=np.dstack([U_,V_,-np.ones_like(U_)]).astype('f4')
 def warp(m,t):
-    ks=KN[m]; i=int(np.clip(np.searchsorted(ks,t)-1,0,max(len(ks)-2,0))); pr=[ks[i]]+([ks[i+1]] if len(ks)>1 else []); w=[1.] if len(pr)==1 else (lambda u:[1-u,u])(float(np.clip((t-pr[0])/(pr[1]-pr[0]),0,1))); p,R=kam(t); dr=(SINAR@R.T.astype('f4')); o=0; om=0; oz=None; ok=0
+    ks=[k for k in KN[m] if (k>=100)==(t>=100)]; i=int(np.clip(np.searchsorted(ks,t)-1,0,max(len(ks)-2,0))); pr=[ks[i]]+([ks[i+1]] if len(ks)>1 else []); w=[1.] if len(pr)==1 else (lambda u:[1-u,u])(float(np.clip((t-pr[0])/(pr[1]-pr[0]),0,1))); p,R=kam(t); dr=(SINAR@R.T.astype('f4')); o=0; om=0; oz=None; ok=0
     for kt,wi in zip(pr,w):
         if wi<.004: continue
         C,Z,M,k,(q,Q)=kunci(m,kt); z=cv2.resize(Z,(W,H),interpolation=0) if k!=1 else Z.copy(); dq=(p-q)@Q; B=(dr@Q.astype('f4'))
@@ -54,7 +54,7 @@ def langit(m,dr,t,kilat):
 rg=np.random.default_rng(21); WAR=np.array([[.18,.42,1.],[1.,.78,.32],[.85,.92,1.],[.10,.55,1.],[1.,.55,.18]])
 def jadwal(a,b,jr,seed):
     r=np.random.default_rng(seed); o=[]; t=a
-    while t<b: an=r.random()*6.28; ra=r.uniform(20,150); o.append((t,-5+ra*np.cos(an),-10+ra*np.sin(an),r.uniform(*((300,430) if t<5 else (270,385) if t<20.6 else (190,330))),int(r.integers(5)),r.uniform(52,86),int(r.integers(1e9)))); t+=r.uniform(*jr)
+    while t<b: an=r.random()*6.28; ra=r.uniform(20,150); o.append((t,-5+ra*np.cos(an),-10+ra*np.sin(an),r.uniform(*((300,430) if t<5 else (225,345) if t<20.6 else (190,330))),int(r.integers(5)),r.uniform(52,86),int(r.integers(1e9)))); t+=r.uniform(*jr)
     return o
 BUR=jadwal(-.8,4.7,(.22,.5),1)+jadwal(G[6]+.25,G[8]+.1,(.28,.6),2)+jadwal(G[8]-.1,DUR,(.15,.38),6)
 json.dump([[b[0],b[3]] for b in BUR],open(f'{H_}/letusan.json','w')) if os.access(H_,os.W_OK) and not os.path.exists(H_+'/letusan.json') else 0
@@ -154,7 +154,7 @@ def hujan(t):
     return o
 # ---------- satu tampilan utuh
 def tampil(nm,t):
-    m={'mobil':'malam','hujan':'malam','akhir':'malam'}.get(nm,nm); C,A,Z,M,p,R,dr=warp(m,t); K=(p,R); malam=m=='malam'; X=nm in('hujan','akhir'); bu=np.zeros((H,W,3),'f4'); L=[]; kil=np.zeros(3,'f4')
+    m={'mobil':'malam','hujan':'malam','akhir':'malam'}.get(nm,nm); C,A,Z,M,p,R,dr=warp(m,100+t-G[5] if nm=='mobil' else t); K=(p,R); malam=m=='malam'; X=nm in('hujan','akhir'); bu=np.zeros((H,W,3),'f4'); L=[]; kil=np.zeros(3,'f4')
     if X or nm=='kasar':
         AX,AC,L=api(t); kil=np.array(sum((c for _,c in L),np.zeros(3)),'f4')
     if X and L:   # kembang api menerangi kota: normal + warna asli
@@ -168,7 +168,7 @@ def tampil(nm,t):
     if malam: kab=kab*.85+kil*.006
     C=(C*(1-F)+kab*F*A)*1.+lg*(1-A)
     if X:
-        L2=[(q,c*1.) for q,c in L]; C=asap(C,t,-6. if t<5 else G[6]+.2,Z,K,False,L2); titik(bu,AX,AC*1.0,t,Z*0+1e9,K)
+        L2=[(q,c*1.) for q,c in L]; C=asap(C,t,-6. if t<5 else G[6]-2.6,Z,K,False,L2); titik(bu,AX,AC*1.0,t,Z*0+1e9,K)
         # kabut bercahaya di atas mangkuk stadion
         x,y,z=proj(np.array([[-5,-10,42.]]),t,k=K); r=150/z[0]*FL; yy,xx=np.ogrid[:H,:W]; g=np.exp(-(((xx-x[0])/r)**2+((yy-y[0]+r*.12)/(r*.55))**2)*1.6).astype('f4'); C=C+g[...,None]*np.array([.034,.050,.085],'f4')
         C=C+hujan(t)[...,None]*(np.array([.062,.071,.095],'f4')+kil*.02)
@@ -186,7 +186,7 @@ def akhir(nm,t):   # -> RGB layar 0..1
     C,bu,malam=tampil(nm,t); b1=cv2.GaussianBlur(bu,(0,0),.75)*2.6
     if nm=='akhir':
         x=C+b1+kembang(bu,5)*2.6+kembang(bu,16)*4.2; br=np.maximum(C+b1*.6-.75,0); br=br/(1+br*.12); x=x+kembang(br,7)*.16+kembang(br,26)*.14+kembang(br,80)*.10; x=x*VG*1.48; hj=np.clip((x[...,1]-np.maximum(x[...,0],x[...,2]))/(x[...,1]+.02),0,1)[...,None]; x=x*(1-hj*np.array([-.10,.34,-.16],'f4')); x=aces(x*.80); x=x**(1/2.2); l=x.mean(-1,keepdims=True); x=l+(x-l)*1.14; x=x+(1-l)**2*np.array([-.010,-.002,.022],'f4')+l**2*np.array([.018,.006,-.014],'f4'); s=(x-.5)*1.07+.495; r=np.random.default_rng(int(t*30)); g=r.normal(0,1,(H//2+1,W//2+1)).astype('f4'); g=cv2.resize(g,(W,H),interpolation=1); return np.clip(s+g[...,None]*.014,0,1)
-    x=C+b1*.75
+    x=C+b1*(1.7 if nm=='hujan' else .8)
     if malam: x=x*1.25; x=x/(1+x*.32)*1.12; return np.clip(x,0,1)**(1/2.2)
     if nm=='kasar': return np.clip(x,0,1)**(1/2.0)
     x=x*1.12; return np.clip(x/(1+x*.22)*1.08,0,1)**(1/2.2)
@@ -215,7 +215,7 @@ def teks(f,t):
     tempel(f,'head',150)
     for i in range(8):
         a,b=G[i]+(.12 if i else .2),G[i+1]+(.05 if i<7 else 0)
-        if a<=t<b: tempel(f,f'dot{i}',262,1); e=min((t-a)/.22,1); tempel(f,f's{i}',1395+34*(1-e)**2,e*min(max((b-t)/.1,0),1))
+        if a<=t<b: tempel(f,f'dot{i}',262,1); e=min((t-a)/.22,1); tempel(f,f's{i}',(1470 if i==5 else 1395)+34*(1-e)**2,e*min(max((b-t)/.1,0),1))
     if E0<=t<Q0: e=min((t-E0)/.18,1); tempel(f,'jadi',300,M(E0,Q0,.12),1+.25*(1-e)**2); tempel(f,'kredit',1655,M(E0+.4,Q0,.3))
     if t>=Q0+.1: tempel(f,'polling',1085,min((t-Q0-.1)/.25,1)); tempel(f,'cip2',300,min((t-Q0-.2)/.2,1))
     return f

@@ -218,7 +218,7 @@ def mdak():
     m=M('dak'); r=m.sep(m.n('UVMap',{'uv_map':'U2'}).outputs[0]); c=m.mix(r[0],(.30,.30,.31),(.55,.56,.57)) if TK!=2 else (.48,.48,.49); 
     if TK>=3 and not KASAR: c=m.mix(m.math('MULTIPLY',nz(m,.12,5),.6),c,(.14,.14,.14))
     return jadi('dak',c,.45,.1,m=m,kol=.9)
-DI,GE,DK=mdinding(),mgenteng(),mdak(); Bz=np.load(O+'/bang.npz'); q,h=Bz['q'],Bz['h']; c=q.mean(1); z0=tinggi(c[:,0],c[:,1])-.3
+DI,GE,DK=mdinding(),mgenteng(),mdak(); OB=O+'2' if TS[0]>=100 else O; Bz=np.load(OB+'/bang.npz'); q,h=Bz['q'],Bz['h']; c=q.mean(1); z0=tinggi(c[:,0],c[:,1])-.3
 if KASAR: s=np.hypot(c[:,0],c[:,1])<1900; q,h,c,z0=q[s],h[s],c[s],z0[s]
 n=len(q); ids=np.c_[(np.arange(n)*.6180339)%1,(np.arange(n)*.7548776)%1].astype('f4'); lb=np.linalg.norm(q[:,2]-q[:,1],axis=1); pj=np.linalg.norm(q[:,1]-q[:,0],axis=1); rh=np.minimum(lb*.28,3.2)
 if KASAR:
@@ -229,7 +229,7 @@ else:
     idx=np.array([0,1,5,4, 1,2,6,5, 2,3,7,6, 3,0,4,7, 8,9,13,12, 10,11,12,13, 9,10,13, 11,8,12]); tot=np.array([4,4,4,4,4,4,3,3]); I=(np.arange(n)[:,None]*14+idx).ravel(); zr=np.zeros(n); sl=np.hypot(lb/2,rh)
     U=np.stack([np.c_[zr,zr],np.c_[pj,zr],np.c_[pj,h],np.c_[zr,h],np.c_[zr,zr],np.c_[lb,zr],np.c_[lb,h],np.c_[zr,h],np.c_[zr,zr],np.c_[pj,zr],np.c_[pj,h],np.c_[zr,h],np.c_[zr,zr],np.c_[lb,zr],np.c_[lb,h],np.c_[zr,h],np.c_[zr,zr],np.c_[pj,zr],np.c_[pj,sl],np.c_[zr,sl],np.c_[zr,zr],np.c_[pj,zr],np.c_[pj,sl],np.c_[zr,sl],np.c_[zr,zr],np.c_[lb,zr],np.c_[lb/2,sl],np.c_[zr,zr],np.c_[lb,zr],np.c_[lb/2,sl]],1)
     mesh('rumah',V.reshape(-1,3),(I,np.tile(tot,n)),[DI,GE],uv=U.reshape(-1,2),uv2=np.repeat(ids,30,0),mi=np.tile([0,0,0,0,1,1,1,1],n))
-BS=pickle.load(open(O+'/besar.pkl','rb')); hb=Bz['hb']; V=[];I=[];Tt=[];U=[];U2=[];MI=[];k0=0
+BS=pickle.load(open(OB+'/besar.pkl','rb')); hb=Bz['hb']; V=[];I=[];Tt=[];U=[];U2=[];MI=[];k0=0
 for i,(p,h_) in enumerate(zip(BS,hb)):
     c=p.mean(0)
     if KASAR and np.hypot(*c)>1900: continue
