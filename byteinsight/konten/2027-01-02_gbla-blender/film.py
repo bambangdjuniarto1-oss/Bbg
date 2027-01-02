@@ -18,7 +18,18 @@ def tempel(f,k,y,al=1,sc=1,dx=0,x0c=0):
 KN={m:sorted(float(os.path.basename(p)[len(m)+1:-4]) for p in glob.glob(f'{RD}/{m}_*.exr')) for m in('kasar','bentuk','warna','tekstur','material','malam')}
 @lru_cache(7)
 def kunci(m,t):
-    r=exr(f'{RD}/{m}_{t:05.2f}.exr'); h,w=r['A'].shape; k=w/W; Z=np.minimum(r['Z'],6e4).astype('f4'); return np.dstack([np.log1p(np.clip(r['C'],0,60)),r['A'][...,None]]).astype('f4'),Z,np.dstack([r['N'],r['D']]).astype('f4'),k,kam(t)
+    r=exr(f'{RD}/{m}_{t:05.2f}.exr'); h,w=r['A'].shape; k=w/W; Z=np.minimum(r['Z'],6e4).astype('f4'); K=kam(t); C=np.dstack([np.log1p(np.clip(r['C'],0,60)),r['A'][...,None]]).astype('f4'); M=np.dstack([r['N'],r['D']]).astype('f4'); rapikan(C,M,Z,K,m=='malam'); return C,Z,M,k,K
+def rapikan(C,M,Z,K,mlm):   # buang dinding yang mengintip di atap ujung & kepala lampu (digambar ulang sebagai titik cahaya)
+    p,R=K; W_=(SINAR@R.T.astype('f4'))*Z[...,None]+p.astype('f4'); x,y=np.abs(W_[...,0]+6),np.abs(W_[...,1]+9); q=((x/103)**2.6+(y/139)**2.6)**(1/2.6); m=((np.abs(q-1)<.014)&(W_[...,2]>21.8)&(W_[...,2]<26)&(y>70)).astype('u1')
+    if mlm:
+        d=np.hypot(LXY[:,0],LXY[:,1])<1450; a,b,z=proj(np.c_[LXY,LZ][d],0,k=K); l=C[...,:3].max(-1); pk=l>cv2.blur(l,(25,25))*1.35+.10; t=np.zeros_like(m)
+        for i,j,zz in zip(a,b,z):
+            if zz>20 and -9<i<W+9 and -9<j<H+9: cv2.circle(t,(int(i),int(j)),int(1.1/zz*FL)+3,1,-1)
+        m|=t&pk.astype('u1')
+    m=cv2.dilate(m,np.ones((5,5),'u1')); v=1-m.astype('f4')
+    if m.any():
+        for A in(C,M):
+            n=sum(cv2.GaussianBlur(A*v[...,None],(0,0),s)*w for s,w in((3,1),(9,1e-3))); d=sum(cv2.GaussianBlur(v,(0,0),s)*w for s,w in((3,1),(9,1e-3))); k=m>0; A[k]=(n/np.maximum(d,1e-7)[...,None])[k]
 U_,V_=np.meshgrid((np.arange(W)+.5-W/2)/FL,(H/2-np.arange(H)-.5)/FL); SINAR=np.dstack([U_,V_,-np.ones_like(U_)]).astype('f4')
 def warp(m,t):
     ks=[k for k in KN[m] if (k>=100)==(t>=100)]; i=int(np.clip(np.searchsorted(ks,t)-1,0,max(len(ks)-2,0))); pr=[ks[i]]+([ks[i+1]] if len(ks)>1 else []); w=[1.] if len(pr)==1 else (lambda u:[1-u,u])(float(np.clip((t-pr[0])/(pr[1]-pr[0]),0,1))); p,R=kam(t); dr=(SINAR@R.T.astype('f4')); o=0; om=0; oz=None; sw=0
@@ -94,7 +105,7 @@ def asap(f,t,t0,Z,K,kasar=False,lampu=()):
     for i in np.argsort(-z):
         P,u,a,j,s=Q[i]; R=(11+34*u**.7)*s*(.36 if kasar else 1); 
         if kasar and i%2: continue
-        rp=R/z[i]*FL; al=min(u/.10,1)*(1-u)**1.15*.60; X0,Y0=x[i],y[i]
+        rp=R/z[i]*FL; al=min(u/.10,1)*(1-u)**1.15*.50; X0,Y0=x[i],y[i]
         if X0<-rp or X0>W+rp or rp<3: continue
         n=int(rp*2)|1; ix,iy=int(X0-n//2),int(Y0-n//2); l,r,tt,b=max(-ix,0),min(n,W-ix),max(-iy,0),min(n,H-iy)
         if r<=l or b<=tt: continue
@@ -158,6 +169,8 @@ def tampil(nm,t):
     m={'mobil':'malam','hujan':'malam','akhir':'malam'}.get(nm,nm); C,A,Z,M,p,R,dr=warp(m,100+t-G[5] if nm=='mobil' else t); K=(p,R); malam=m=='malam'; X=nm in('hujan','akhir'); bu=np.zeros((H,W,3),'f4'); L=[]; kil=np.zeros(3,'f4')
     if X or nm=='kasar':
         AX,AC,L=api(t); kil=np.array(sum((c for _,c in L),np.zeros(3)),'f4')
+    if malam:   # redam silau di dalam mangkuk
+        Wd=dr*Z[...,None]+p.astype('f4'); q=((np.abs(Wd[...,0]+6)/92)**2.5+(np.abs(Wd[...,1]+9)/129)**2.5)**.4; C=C*(1-.48*np.clip((1-q)*9,0,1)*np.clip((34-Wd[...,2])/5,0,1))[...,None]
     if X and L:   # kembang api menerangi kota: normal + warna asli
         s=2; Wd=(dr[::s,::s]*Z[::s,::s,None]+p.astype('f4')); Nn=M[::s,::s,:3]; I=np.zeros(Wd.shape,'f4')
         for q,c in L: v=q.astype('f4')-Wd; r2=(v*v).sum(-1); I+=(np.clip((v*Nn).sum(-1)/np.sqrt(r2),0,1)/(1+r2/150**2))[...,None]*c.astype('f4')
@@ -186,8 +199,8 @@ def kembang(x,s): h,w=x.shape[:2]; a=cv2.resize(x,(w//4,h//4),interpolation=cv2.
 def akhir(nm,t):   # -> RGB layar 0..1
     C,bu,malam=tampil(nm,t); b1=cv2.GaussianBlur(bu,(0,0),.75)*2.6
     if nm=='akhir':
-        x=C+b1+kembang(bu,5)*2.6+kembang(bu,16)*4.2; br=np.maximum(C+b1*.6-.75,0); br=br/(1+br*.12); x=x+kembang(br,7)*.16+kembang(br,26)*.14+kembang(br,80)*.10; x=x*VG*1.48; hj=np.clip((x[...,1]-np.maximum(x[...,0],x[...,2]))/(x[...,1]+.02),0,1)[...,None]; x=x*(1-hj*np.array([-.10,.34,-.16],'f4')); x=aces(x*.80); x=x**(1/2.2); l=x.mean(-1,keepdims=True); x=l+(x-l)*1.14; x=x+(1-l)**2*np.array([-.010,-.002,.022],'f4')+l**2*np.array([.018,.006,-.014],'f4'); s=(x-.5)*1.07+.495; r=np.random.default_rng(int(t*30)); g=r.normal(0,1,(H//2+1,W//2+1)).astype('f4'); g=cv2.resize(g,(W,H),interpolation=1); return np.clip(s+g[...,None]*.014,0,1)
-    x=C+b1*(1.7 if nm=='hujan' else .8)
+        x=C+b1+kembang(bu,5)*2.6+kembang(bu,16)*4.2; br=np.maximum(C+b1*.6-.75,0); br=br/(1+br*.12); x=x+kembang(br,7)*.11+kembang(br,26)*.08+kembang(br,80)*.05; x=x*VG*1.48; hj=np.clip((x[...,1]-np.maximum(x[...,0],x[...,2]))/(x[...,1]+.02),0,1)[...,None]; x=x*(1-hj*np.array([-.10,.34,-.16],'f4')); x=aces(x*.80); x=x**(1/2.2); l=x.mean(-1,keepdims=True); x=l+(x-l)*1.14; x=x+(1-l)**2*np.array([-.010,-.002,.022],'f4')+l**2*np.array([.018,.006,-.014],'f4'); s=(x-.5)*1.07+.495; r=np.random.default_rng(int(t*30)); g=r.normal(0,1,(H//2+1,W//2+1)).astype('f4'); g=cv2.resize(g,(W,H),interpolation=1); return np.clip(s+g[...,None]*.014,0,1)
+    x=C+b1*(1.7 if nm=='hujan' else 1.3)
     if malam: x=x*1.25; x=x/(1+x*.32)*1.12; return np.clip(x,0,1)**(1/2.2)
     if nm=='kasar': return np.clip(x,0,1)**(1/2.0)
     x=x*1.12; return np.clip(x/(1+x*.22)*1.08,0,1)**(1/2.2)
